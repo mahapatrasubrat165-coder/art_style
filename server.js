@@ -310,7 +310,13 @@ app.post('/api/media/publish', requireCloudinary, requireOwner, async (req, res)
         return res.status(400).json({ error: 'This portfolio section accepts video files only.' });
       }
       const existing = await cloudinary.api.resource(publicId, { resource_type: resourceType });
-      if (existing.resource_type !== resourceType || !String(existing.folder || '').startsWith(MEDIA_ROOT + '/' + category)) {
+      // Validate the canonical Cloudinary public_id, not the legacy "folder" field.
+      // Dynamic-folder accounts may omit or normalize "folder" even when the asset
+      // was uploaded under the correct public_id path.
+      const expectedPrefix = MEDIA_ROOT + '/' + category + '/';
+      if (existing.resource_type !== resourceType ||
+          existing.public_id !== publicId ||
+          !String(existing.public_id || '').startsWith(expectedPrefix)) {
         return res.status(400).json({ error: 'One of the selected files is not stored in the correct portfolio section.' });
       }
       validated.push({ publicId, resourceType });
