@@ -331,7 +331,7 @@ app.post('/api/media/publish', requireCloudinary, requireOwner, async (req, res)
       });
       published.push({ public_id: result.public_id, secure_url: result.secure_url, resource_type: asset.resourceType, title });
     }
-    res.json({ ok: true, published, count: existingCount + published.length, limit: 5 });
+    res.json({ ok: true, published, count: existingCount + published.length, limit: 10 });
   } catch (error) {
     console.error('Media publish failed:', error.message);
     res.status(502).json({ error: 'The files uploaded, but publishing did not finish. Refresh and try again.' });
