@@ -30,7 +30,7 @@ app.use(rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: 'draft-7',
 
 // Fail closed: owner accounts must be configured explicitly in Render.
 const OWNER_EMAILS = (process.env.OWNER_EMAILS || '')
-  .split(',').map(v => v.trim().toLowerCase()).filter(v => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v));
+  .split(',').map(v => v.trim().toLowerCase()).filter(v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
 const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID || 'as-editz-website';
 const CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME;
 const CLOUD_KEY = process.env.CLOUDINARY_API_KEY;
