@@ -920,7 +920,26 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <div class="owner-library-head"><div><span>YOUR CLOUD LIBRARY</span><h4 id="mediaLibraryTitle">Video Editing Portfolio</h4><small id="mediaCountLabel">0 / 5 published</small></div><button type="button" class="owner-refresh-btn" id="refreshMediaButton">Refresh</button></div>
 <div class="owner-video-library" id="ownerMediaLibrary"><div class="owner-library-empty">Sign in as an owner to load your portfolio.</div></div>
 </section>
-<section class="owner-tab-panel" id="ownerTabLinks"><div class="owner-panel-heading"><span>04 / PROJECT DIRECTORY</span><h3>Website &amp; App Links</h3><p>Add a public project link. Published links will appear in the project directory on your website.</p></div><form id="projectLinkForm" class="owner-upload-form"><label class="owner-field-label" for="projectLinkTitle">Project name</label><input class="form-input" id="projectLinkTitle" maxlength="90" placeholder="Project name" required type="text"/><label class="owner-field-label" for="projectLinkType">Project type</label><select class="form-input" id="projectLinkType" required><option value="Website">Website</option><option value="Android App">Android App</option><option value="Web App">Web App</option><option value="Other">Other</option></select><label class="owner-field-label" for="projectLinkUrl">Public URL</label><input class="form-input" id="projectLinkUrl" maxlength="500" type="url" placeholder="https://example.com" required/><label class="owner-field-label" for="projectLinkDescription">Description</label><textarea class="form-input" id="projectLinkDescription" maxlength="500" rows="3" placeholder="Short project description"></textarea><button class="action-btn gold" id="projectLinkSaveButton" type="submit">Publish Project Link ↗</button><div class="owner-feedback" id="projectLinkStatus" role="status" aria-live="polite"></div></form><div class="owner-library-head"><div><span>PUBLIC DIRECTORY</span><h4>Published projects</h4></div><button type="button" class="owner-refresh-btn" id="refreshProjectLinksButton">Refresh</button></div><div class="owner-links-library" id="ownerProjectLinks"><div class="owner-library-empty">No published project links loaded.</div></div></section>
+<section class="owner-tab-panel" id="ownerTabLinks">
+<div class="owner-panel-heading"><span>04 / PROJECT DIRECTORY</span><h3>Website &amp; App Portfolios</h3><p>Choose a portfolio, add a live domain or app link, and publish it. Add more entries any time; existing entries stay published.</p></div>
+<div class="media-category-tabs" role="group" aria-label="Project portfolio type">
+<button type="button" class="project-kind-btn active" data-project-kind="Website">Website Portfolio</button>
+<button type="button" class="project-kind-btn" data-project-kind="Android App">App Portfolio</button>
+</div>
+<form id="projectLinkForm" class="owner-upload-form">
+<label class="owner-field-label" for="projectLinkUrl">Website domain or public app link</label>
+<input class="form-input" id="projectLinkUrl" maxlength="500" type="url" placeholder="https://example.com" required/>
+<label class="owner-field-label" for="projectLinkTitle">Display name (optional)</label>
+<input class="form-input" id="projectLinkTitle" maxlength="90" placeholder="Automatically use the domain if left blank" type="text"/>
+<label class="owner-field-label" for="projectLinkDescription">Short note (optional)</label>
+<textarea class="form-input" id="projectLinkDescription" maxlength="500" rows="2" placeholder="Optional project description"></textarea>
+<input id="projectLinkType" type="hidden" value="Website"/>
+<button class="action-btn gold" id="projectLinkSaveButton" type="submit">Publish to Website Portfolio ↗</button>
+<div class="owner-feedback" id="projectLinkStatus" role="status" aria-live="polite"></div>
+</form>
+<div class="owner-library-head"><div><span>PUBLIC DIRECTORY</span><h4 id="ownerProjectLibraryTitle">Website Portfolio</h4></div><button type="button" class="owner-refresh-btn" id="refreshProjectLinksButton">Refresh</button></div>
+<div class="owner-links-library" id="ownerProjectLinks"><div class="owner-library-empty">No project links loaded.</div></div>
+</section>
 <section class="owner-tab-panel" id="ownerTabHosting"><div class="owner-panel-heading"><span>05 / FUTURE SERVICE</span><h3>Website Hosting</h3><p>Hosting management is intentionally not being changed in this release.</p></div><div class="owner-hosting-coming"><span>COMING SOON</span><b>Hosting controls are not active yet.</b><p>We will design this section separately after the media and project publishing system is stable.</p></div></section>
 </div></div>
 <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div><div class="side-drawer" id="storyDrawer"><button aria-label="Close" class="close-modal" onclick="closeDrawer()" style="position:relative;top:0;right:0;margin-bottom:15px" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="drawerTitle" style="font-family:Cinzel,serif;color:var(--gold);font-size:22px;margin-bottom:12px">Story Title</h2><p id="drawerDesc" style="color:var(--muted);line-height:1.7;font-size:14px;margin-bottom:25px">Story Description</p><a class="action-btn green" href="#" id="buyStoryBtn" rel="noopener" style="justify-content:center;font-size:14px" target="_blank">Buy Story Episode &nearrow;</a></div>
@@ -1080,6 +1099,17 @@ const categories={
  'ads-banners':{label:'Ads & Banners',desc:'Promotional video ads, campaign graphics and banners.',accept:'image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime',resource:'mixed',hint:'Select up to five image or video files.'}
 };
 let activeOwnerCategory='video-editing',activePublicCategory='video-editing',ownerMediaItems=[];
+
+let activeProjectKind='Website';
+function setProjectKind(kind){
+ activeProjectKind=kind;$id('projectLinkType').value=kind;
+ document.querySelectorAll('.project-kind-btn').forEach(b=>b.classList.toggle('active',b.dataset.projectKind===kind));
+ $id('projectLinkSaveButton').textContent='Publish to '+(kind==='Website'?'Website':'App')+' Portfolio ↗';
+ $id('ownerProjectLibraryTitle').textContent=kind==='Website'?'Website Portfolio':'App Portfolio';
+ loadOwnerLinks();
+}
+document.querySelectorAll('.project-kind-btn').forEach(b=>b.addEventListener('click',()=>setProjectKind(b.dataset.projectKind)));
+
 const $id=id=>document.getElementById(id);
 function categoryCountLabel(items){return (items||[]).length+' / 5 published'}
 function setMediaStatus(message,type){const el=$id('mediaUploadStatus');if(el){el.textContent=message;el.className='owner-feedback'+(type?' '+type:'')}}
