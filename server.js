@@ -160,6 +160,148 @@ app.delete('/api/portfolio', requireCloudinary, requireOwner, async (req, res) =
   }
 });
 
+
+const MEDIA_ROOT = 'art-style/portfolio';
+const MEDIA_PUBLISHED_TAG = 'artstyle_media_published';
+const MEDIA_CATEGORIES = new Set(['video-editing', 'ai-video', 'image-editing', 'ads-banners']);
+const categoryTag = category => 'artstyle_category_' + category;
+
+async function listCategoryMedia(category, resourceType) {
+  const tag = categoryTag(category);
+  const result = await cloudinary.api.resources_by_tag(tag, {
+    resource_type: resourceType, max_results: 100, context: true, tags: true
+  });
+  return (result.resources || [])
+    .filter(resource => Array.isArray(resource.tags) && resource.tags.includes(MEDIA_PUBLISHED_TAG))
+    .map(resource => ({
+      public_id: resource.public_id,
+      secure_url: resource.secure_url,
+      resource_type: resource.resource_type,
+      title: resource.context && resource.context.custom && resource.context.custom.title || '',
+      created_at: resource.created_at,
+      duration: resource.duration || null,
+      width: resource.width || null,
+      height: resource.height || null
+    }));
+}
+
+app.post('/api/media/signature', requireCloudinary, requireOwner, (req, res) => {
+  const category = String(req.body.category || '');
+  const resourceType = String(req.body.resource_type || '');
+  if (!MEDIA_CATEGORIES.has(category) || !['image', 'video'].includes(resourceType)) {
+    return res.status(400).json({ error: 'Choose a valid portfolio category and media type.' });
+  }
+  if (category === 'image-editing' && resourceType !== 'image') {
+    return res.status(400).json({ error: 'Image Editing accepts image files only.' });
+  }
+  if (['video-editing', 'ai-video'].includes(category) && resourceType !== 'video') {
+    return res.status(400).json({ error: 'This portfolio section accepts video files only.' });
+  }
+  const timestamp = Math.floor(Date.now() / 1000);
+  const folder = MEDIA_ROOT + '/' + category;
+  const tags = [DRAFT_TAG, categoryTag(category)].join(',');
+  const paramsToSign = { folder, tags, timestamp };
+  const signature = cloudinary.utils.api_sign_request(paramsToSign, CLOUD_SECRET);
+  res.set('Cache-Control', 'no-store');
+  res.json({ cloudName: CLOUD_NAME, apiKey: CLOUD_KEY, timestamp, folder, tags, signature, resource_type: resourceType });
+});
+
+app.get('/api/media', requireCloudinary, async (req, res) => {
+  try {
+    const category = String(req.query.category || '');
+    if (!MEDIA_CATEGORIES.has(category)) return res.status(400).json({ error: 'Invalid portfolio category.' });
+    const [videos, images] = await Promise.all([
+      listCategoryMedia(category, 'video'),
+      listCategoryMedia(category, 'image')
+    ]);
+    res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
+    res.json({ items: videos.concat(images).sort((a,b) => String(b.created_at).localeCompare(String(a.created_at))) });
+  } catch (error) {
+    console.error('Media portfolio listing failed:', error.message);
+    res.status(502).json({ error: 'This portfolio is temporarily unavailable.' });
+  }
+});
+
+app.get('/api/media/owner', requireCloudinary, requireOwner, async (req, res) => {
+  try {
+    const category = String(req.query.category || '');
+    if (!MEDIA_CATEGORIES.has(category)) return res.status(400).json({ error: 'Invalid portfolio category.' });
+    const [videos, images] = await Promise.all([
+      listCategoryMedia(category, 'video'),
+      listCategoryMedia(category, 'image')
+    ]);
+    res.set('Cache-Control', 'no-store');
+    res.json({ items: videos.concat(images).sort((a,b) => String(b.created_at).localeCompare(String(a.created_at))), limit: 5 });
+  } catch (error) {
+    console.error('Owner media listing failed:', error.message);
+    res.status(502).json({ error: 'Could not load this portfolio section.' });
+  }
+});
+
+app.post('/api/media/publish', requireCloudinary, requireOwner, async (req, res) => {
+  try {
+    const category = String(req.body.category || '');
+    const assets = Array.isArray(req.body.assets) ? req.body.assets : [];
+    if (!MEDIA_CATEGORIES.has(category) || !assets.length || assets.length > 5) {
+      return res.status(400).json({ error: 'Choose between one and five files for this portfolio section.' });
+    }
+    const [videos, images] = await Promise.all([
+      listCategoryMedia(category, 'video'),
+      listCategoryMedia(category, 'image')
+    ]);
+    const existingCount = videos.length + images.length;
+    if (existingCount + assets.length > 5) {
+      return res.status(409).json({ error: 'This portfolio section is full. Remove an item before adding more.' });
+    }
+    const published = [];
+    for (const asset of assets) {
+      const publicId = String(asset.public_id || '').trim();
+      const resourceType = String(asset.resource_type || '');
+      if (!['image', 'video'].includes(resourceType) || !publicId.startsWith(MEDIA_ROOT + '/' + category + '/')) {
+        return res.status(400).json({ error: 'One of the selected files is not valid for this portfolio section.' });
+      }
+      if (category === 'image-editing' && resourceType !== 'image') {
+        return res.status(400).json({ error: 'Image Editing accepts image files only.' });
+      }
+      if (['video-editing', 'ai-video'].includes(category) && resourceType !== 'video') {
+        return res.status(400).json({ error: 'This portfolio section accepts video files only.' });
+      }
+      const existing = await cloudinary.api.resource(publicId, { resource_type: resourceType });
+      const title = 'Portfolio ' + String(existingCount + published.length + 1).padStart(2, '0');
+      const result = await cloudinary.uploader.explicit(publicId, {
+        resource_type: resourceType, type: 'upload',
+        tags: [MEDIA_PUBLISHED_TAG, categoryTag(category)],
+        context: { title, published_by: req.owner.email }
+      });
+      published.push({ public_id: result.public_id, secure_url: result.secure_url, resource_type: resourceType, title });
+    }
+    res.json({ ok: true, published, count: existingCount + published.length, limit: 5 });
+  } catch (error) {
+    console.error('Media publish failed:', error.message);
+    res.status(502).json({ error: 'The files uploaded, but publishing did not finish. Refresh and try again.' });
+  }
+});
+
+app.delete('/api/media', requireCloudinary, requireOwner, async (req, res) => {
+  try {
+    const publicId = String(req.body.public_id || '').trim();
+    const category = String(req.body.category || '');
+    const resourceType = String(req.body.resource_type || '');
+    if (!MEDIA_CATEGORIES.has(category) || !['image', 'video'].includes(resourceType) ||
+        !publicId.startsWith(MEDIA_ROOT + '/' + category + '/')) {
+      return res.status(400).json({ error: 'Invalid portfolio asset.' });
+    }
+    const result = await cloudinary.uploader.destroy(publicId, { resource_type: resourceType, invalidate: true });
+    if (result.result !== 'ok' && result.result !== 'not found') {
+      return res.status(502).json({ error: 'Cloudinary could not delete this portfolio item.' });
+    }
+    res.json({ ok: true, result: result.result });
+  } catch (error) {
+    console.error('Media deletion failed:', error.message);
+    res.status(502).json({ error: 'Could not delete this portfolio item.' });
+  }
+});
+
 async function readProjectLinks() {
   try {
     const resource = await cloudinary.api.resource(LINKS_PUBLIC_ID, { resource_type: 'raw' });
