@@ -1067,7 +1067,7 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app),db=getFirestore(app);
 window.__fbReady=true;
 const $=id=>document.getElementById(id);
-const API_BASE=String(window.ART_STYLE_API_BASE||'').trim().replace(/\\/+$/,'');
+const API_BASE=String(window.ART_STYLE_API_BASE||'').trim().replace(/\/+$/,'');
 function apiUrl(path){
  if(!API_BASE)throw new Error('The portfolio service is not connected yet.');
  return API_BASE+(String(path).startsWith('/')?String(path):'/'+String(path));
