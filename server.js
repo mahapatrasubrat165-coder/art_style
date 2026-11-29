@@ -265,7 +265,7 @@ app.get('/api/media/owner', requireCloudinary, requireOwner, async (req, res) =>
       listCategoryMedia(category, 'image')
     ]);
     res.set('Cache-Control', 'no-store');
-    res.json({ items: videos.concat(images).sort((a,b) => String(b.created_at).localeCompare(String(a.created_at))), limit: 5 });
+    res.json({ items: videos.concat(images).sort((a,b) => String(b.created_at).localeCompare(String(a.created_at))), limit: 10 });
   } catch (error) {
     console.error('Owner media listing failed:', JSON.stringify({
       name: error && error.name || null,
@@ -280,16 +280,16 @@ app.post('/api/media/publish', requireCloudinary, requireOwner, async (req, res)
   try {
     const category = String(req.body.category || '');
     const assets = Array.isArray(req.body.assets) ? req.body.assets : [];
-    if (!MEDIA_CATEGORIES.has(category) || !assets.length || assets.length > 5) {
-      return res.status(400).json({ error: 'Choose between one and five files for this portfolio section.' });
+    if (!MEDIA_CATEGORIES.has(category) || !assets.length || assets.length > 10) {
+      return res.status(400).json({ error: 'Choose between one and ten files for this portfolio section.' });
     }
     const [videos, images] = await Promise.all([
       listCategoryMedia(category, 'video'),
       listCategoryMedia(category, 'image')
     ]);
     const existingCount = videos.length + images.length;
-    if (existingCount + assets.length > 5) {
-      return res.status(409).json({ error: 'This portfolio section is full. Remove an item before adding more.' });
+    if (existingCount + assets.length > 10) {
+      return res.status(409).json({ error: 'This portfolio section has reached its limit of ten items. Remove an item before adding more.' });
     }
     const validated = [];
     const seenPublicIds = new Set();
