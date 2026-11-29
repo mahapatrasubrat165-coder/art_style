@@ -635,6 +635,62 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 @media(max-width:560px){.owner-dashboard{padding:19px!important;max-height:91vh}.owner-video-library,.owner-links-library,.published-video-grid{grid-template-columns:1fr}.published-work-head{align-items:flex-start;flex-direction:column}.published-work-head .btn{width:100%}.owner-tabs{top:-19px}}
 .as-video-player{background:#03060b}.as-video-player video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#03060b}.as-video-controls{padding:10px 11px 11px;background:linear-gradient(100deg,#0c1524,#111126 55%,#1b1025);border-top:1px solid rgba(120,160,255,.16)}.as-video-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.as-video-play,.as-video-full{border:1px solid rgba(127,160,255,.24);border-radius:8px;background:#111c2c;color:#d9f7ff;padding:6px 9px;font-size:10px;font-weight:900}.as-video-time{font:10px ui-monospace,monospace;color:#a9bbd5;font-variant-numeric:tabular-nums}.as-video-seek{display:block;width:100%;height:8px;margin:0;border-radius:99px;appearance:none;-webkit-appearance:none;outline:none;background:linear-gradient(90deg,#54efff 0%,#4388ff 32%,#a66aff 62%,#e34bdb 82%,#ff9b52 100%);box-shadow:0 0 13px rgba(100,130,255,.16);cursor:pointer}.as-video-seek::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #8c78ff;box-shadow:0 0 0 3px rgba(86,239,255,.15)}.as-video-seek::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid #8c78ff;box-shadow:0 0 0 3px rgba(86,239,255,.15)}.as-video-controls-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
 </style>
+<style id="artStyleLogoAndUploadPolish">
+/* ===== Logo placements (every animated slot) ===== */
+.stage-core .stage-logo{top:50%;left:50%;width:104px;height:104px;margin:-52px 0 0 -52px;object-fit:cover;background:#0a0f1a;border:2px solid rgba(245,189,53,.85);box-shadow:0 0 0 7px rgba(255,255,255,.07),0 0 34px rgba(245,189,53,.45),0 0 64px rgba(120,100,255,.35)}
+.canvas-logo{position:absolute;z-index:3;left:50%;top:44%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;object-fit:cover;background:#0a0f1a;border:2px solid rgba(245,189,53,.8);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 0 30px rgba(245,189,53,.4);animation:stage-logo-float 5s ease-in-out infinite}
+.portfolio-logo{position:absolute;z-index:3;left:13px;top:11px;width:34px;height:34px;border-radius:50%;object-fit:cover;background:#0a0f1a;border:1.5px solid rgba(245,189,53,.75);box-shadow:0 0 14px rgba(245,189,53,.35)}
+.hosting-coming-core .hosting-logo{width:54px;height:54px;border-radius:50%;object-fit:cover;transform:rotate(-45deg);border:1.5px solid rgba(245,189,53,.8);box-shadow:0 0 18px rgba(245,189,53,.35)}
+.frame-front>.story-logo{position:relative;z-index:2;width:96px;height:96px;border-radius:50%;object-fit:cover;transform:rotate(12deg);background:#0a0f1a;border:2px solid rgba(245,189,53,.85);box-shadow:0 0 0 6px rgba(255,255,255,.07),0 0 30px rgba(245,189,53,.4)}
+.empty-state-mark .empty-logo{position:absolute;z-index:2;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;object-fit:cover;transform:rotate(-45deg);border:1px solid rgba(245,189,53,.8)}
+.story-note-mark,.video-hero-index .idx-brand{display:inline-flex;align-items:center;gap:8px}
+.note-logo,.idx-logo{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid rgba(245,189,53,.7)}
+@media(max-width:480px){
+ .stage-core .stage-logo{width:84px;height:84px;margin:-42px 0 0 -42px}
+ .canvas-logo{width:66px;height:66px;margin:-33px 0 0 -33px}
+ .frame-front>.story-logo{width:80px;height:80px}
+}
+/* ===== Owner workspace: section cards + easy upload ===== */
+.owner-steps{display:flex;align-items:center;gap:8px;margin:4px 0 12px;font-size:11px;color:#9eacc1;flex-wrap:wrap}
+.owner-steps span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.owner-steps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(110deg,#58eaff,#4388ff 55%,#a66aff);color:#061018;font-size:11px}
+.owner-steps i{flex:1 1 12px;min-width:12px;max-width:42px;height:1px;background:rgba(164,187,226,.25)}
+.owner-tab-panel .media-section-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 12px}
+.media-section-cards .media-category-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:14px 12px 12px;min-height:116px;border-radius:16px;background:linear-gradient(160deg,#0f1726,#0a0f1a);color:#c7d4e8;border:1px solid rgba(164,187,226,.2);transition:transform .2s,border-color .2s,box-shadow .2s}
+.media-section-cards .media-category-btn:hover{transform:translateY(-2px);border-color:rgba(88,234,255,.45)}
+.media-section-cards .media-category-btn:active{transform:scale(.98)}
+.media-section-cards .media-category-btn.active{color:#fff;border-color:transparent;background:linear-gradient(#0d1424,#0d1424) padding-box,linear-gradient(120deg,#58eaff,#4388ff 55%,#a66aff) border-box;border:1.5px solid transparent;box-shadow:0 10px 30px rgba(67,136,255,.22)}
+.mc-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(88,234,255,.09);color:#6eeaff}
+.mc-ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.media-category-btn.active .mc-ico{background:linear-gradient(120deg,#58eaff,#4388ff 55%,#a66aff);color:#061018}
+.mc-txt{display:flex;flex-direction:column;gap:2px}
+.mc-txt b{font-size:13px;font-weight:850;line-height:1.2}
+.mc-txt small{font-size:10.5px;color:#8f9db3;font-weight:600}
+.mc-count{position:absolute;top:10px;right:10px;font-style:normal;font-size:10px;font-weight:850;padding:3px 7px;border-radius:99px;background:rgba(164,187,226,.12);color:#b8c4d8}
+.mc-count.full{background:rgba(255,141,141,.16);color:#ff9d9d}
+.owner-dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:26px 16px;border:1.5px dashed rgba(88,234,255,.4);border-radius:18px;background:radial-gradient(ellipse at 50% 0,rgba(67,136,255,.14),transparent 70%),#090e17;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.owner-dropzone:hover,.owner-dropzone.drag{border-color:#58eaff;transform:scale(1.01);background:radial-gradient(ellipse at 50% 0,rgba(88,234,255,.22),transparent 70%),#0a1220}
+.owner-dropzone b{font-size:15px;color:#f1f6ff}
+.owner-dropzone .dz-or{font-size:12px;color:#9eacc1}
+.owner-dropzone small{font-size:11px;color:#7f8ea5;margin-top:4px}
+.dz-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(120deg,#58eaff,#4388ff 55%,#a66aff);color:#061018;margin-bottom:4px;box-shadow:0 8px 24px rgba(67,136,255,.3)}
+.dz-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dz-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.media-selected-files{white-space:normal}
+.media-selected-files.has-files{display:grid;gap:8px;padding:10px;border-style:solid}
+.sel-chip{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:#0b111d;border:1px solid rgba(164,187,226,.14)}
+.sel-thumb{width:48px;height:48px;border-radius:9px;object-fit:cover;background:#05080e;flex:0 0 48px}
+.sel-meta{display:flex;flex-direction:column;min-width:0;flex:1}
+.sel-meta b{font-size:12px;color:#e6eefb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel-meta small{font-size:10.5px;color:#8f9db3}
+.sel-remove{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,141,141,.35);background:rgba(255,141,141,.1);color:#ff9d9d;font-size:18px;line-height:1}
+@media(max-width:560px){.owner-tab-panel .media-section-cards{grid-template-columns:1fr 1fr}}
+/* ===== Scroll reveal (added by JS only) ===== */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.canvas-logo{animation:none}}
+</style>
+
 
 <!-- Set this to the exact Render service URL after deployment. Keep secrets out of this file. -->
 <script>window.ART_STYLE_API_BASE = 'https://art-style-fref.onrender.com';</script>
@@ -706,12 +762,12 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
       <div class="stage-grid"></div>
       <div class="stage-glow stage-glow-a"></div><div class="stage-glow stage-glow-b"></div>
       <div class="stage-orbit stage-orbit-a"></div><div class="stage-orbit stage-orbit-b"></div>
-      <div class="stage-core"><span class="stage-core-inner"></span><span class="stage-core-cut"></span><img class="stage-logo" src="/logo.png" alt="ART Style logo" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/></div>
+      <div class="stage-core"><span class="stage-core-inner"></span><span class="stage-core-cut"></span><img class="stage-logo" src="logo.png" alt="ART Style logo" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/></div>
       <div class="stage-crosshair stage-crosshair-a"></div><div class="stage-crosshair stage-crosshair-b"></div>
       <div class="stage-label stage-label-top">VISUAL SYSTEM / 001</div>
       <div class="stage-label stage-label-bottom">MOTION WITH MEANING</div>
     </div>
-    <div class="video-hero-index"><span>AS EDITZ</span><span>CREATIVE DIVISION — 01</span></div>
+    <div class="video-hero-index"><span class="idx-brand"><img class="idx-logo" src="logo.png" alt="" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/>AS EDITZ</span><span>CREATIVE DIVISION — 01</span></div>
   </header>
 
   <section class="video-capabilities" id="services">
@@ -747,7 +803,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
     <div class="workspace-heading"><div><div class="creative-kicker"><span></span> INSIDE THE WORKFLOW</div><h2>A considered<br><em>creative process.</em></h2></div><span class="workspace-index">AS / EDIT SUITE — 2026</span></div>
     <div class="workspace-window">
       <div class="workspace-toolbar"><div class="window-controls"><i></i><i></i><i></i></div><span>SEQUENCE_STUDY_01</span><span class="workspace-state"><i></i> CONCEPT PREVIEW</span></div>
-      <div class="workspace-canvas"><div class="canvas-ruler"></div><div class="canvas-orb canvas-orb-one"></div><div class="canvas-orb canvas-orb-two"></div><div class="canvas-loop"></div><div class="canvas-caption"><small>ART DIRECTION / 001</small><strong>FORM IN<br>MOTION</strong></div><div class="canvas-timecode">00:18:24:08</div></div>
+      <div class="workspace-canvas"><div class="canvas-ruler"></div><div class="canvas-orb canvas-orb-one"></div><div class="canvas-orb canvas-orb-two"></div><div class="canvas-loop"></div><img class="canvas-logo" src="logo.png" alt="ART Style logo" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/><div class="canvas-caption"><small>ART DIRECTION / 001</small><strong>FORM IN<br>MOTION</strong></div><div class="canvas-timecode">00:18:24:08</div></div>
       <div class="workspace-timeline"><div class="timeline-labels"><span>EDIT TIMELINE</span><span>00:00 — 00:32</span></div><div class="timeline-ticks"><span>00:00</span><span>00:08</span><span>00:16</span><span>00:24</span><span>00:32</span></div><div class="timeline-lane"><i class="lane-clip lane-clip-a">OPENING</i><i class="lane-clip lane-clip-b">MAIN SEQUENCE</i><i class="lane-clip lane-clip-c">OUTRO</i><b class="timeline-cursor"></b></div><div class="timeline-audio"><i></i></div></div>
     </div>
     <div class="workspace-foot"><span>CREATIVE DIRECTION</span><span>EDITING PRECISION</span><span>FINAL DELIVERY</span></div>
@@ -756,10 +812,10 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
   <section class="video-portfolio" id="portfolio">
     <div class="creative-section-head"><div><div class="creative-kicker"><span></span> SELECTED CAPABILITIES</div><h2>Different formats.<br><em>One standard.</em></h2></div><p>From quick-turn social edits to campaign-ready creative, the approach stays consistent: clarity, rhythm and detail.</p></div>
     <div class="portfolio-grid">
-      <article class="portfolio-tile portfolio-tile-wide"><div class="portfolio-art portfolio-art-reel"><span class="portfolio-ring"></span><span class="portfolio-shape"></span><span class="portfolio-art-index">01</span></div><div><b>Cinematic Reels &amp; Shorts</b><small>Short-form video / Social storytelling</small></div></article>
-      <article class="portfolio-tile"><div class="portfolio-art portfolio-art-design"><span class="portfolio-shape"></span><span class="portfolio-art-index">02</span></div><div><b>Social Creative Design</b><small>Posters / Thumbnails / Campaign assets</small></div></article>
-      <article class="portfolio-tile"><div class="portfolio-art portfolio-art-ai"><span class="portfolio-ring"></span><span class="portfolio-art-index">03</span></div><div><b>AI Visual Creation</b><small>Visual concepts / Image editing</small></div></article>
-      <article class="portfolio-tile"><div class="portfolio-art portfolio-art-story"><span class="portfolio-shape"></span><span class="portfolio-art-index">04</span></div><div><b>Story-led Content</b><small>Character visuals / Episode formats</small></div></article>
+      <article class="portfolio-tile portfolio-tile-wide"><div class="portfolio-art portfolio-art-reel"><img class="portfolio-logo" src="logo.png" alt="" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/><span class="portfolio-ring"></span><span class="portfolio-shape"></span><span class="portfolio-art-index">01</span></div><div><b>Cinematic Reels &amp; Shorts</b><small>Short-form video / Social storytelling</small></div></article>
+      <article class="portfolio-tile"><div class="portfolio-art portfolio-art-design"><img class="portfolio-logo" src="logo.png" alt="" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/><span class="portfolio-shape"></span><span class="portfolio-art-index">02</span></div><div><b>Social Creative Design</b><small>Posters / Thumbnails / Campaign assets</small></div></article>
+      <article class="portfolio-tile"><div class="portfolio-art portfolio-art-ai"><img class="portfolio-logo" src="logo.png" alt="" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/><span class="portfolio-ring"></span><span class="portfolio-art-index">03</span></div><div><b>AI Visual Creation</b><small>Visual concepts / Image editing</small></div></article>
+      <article class="portfolio-tile"><div class="portfolio-art portfolio-art-story"><img class="portfolio-logo" src="logo.png" alt="" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/><span class="portfolio-shape"></span><span class="portfolio-art-index">04</span></div><div><b>Story-led Content</b><small>Character visuals / Episode formats</small></div></article>
     </div>
     <section class="owner-public-work categorized-public-work" aria-labelledby="mediaPortfolioHeading">
 <div class="published-work-head"><div><div class="creative-kicker"><span></span> STUDIO PORTFOLIOS</div><h3 id="mediaPortfolioHeading">Explore <em>our work.</em></h3><p>Browse each creative service portfolio.</p></div></div>
@@ -795,7 +851,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 </section>
 </div><div class="page-view" id="webAppPage"><section class="page-wrap creative-page web-page">
 <header class="video-hero"><div class="video-hero-copy"><div class="creative-kicker"><span></span> WEBSITES. APPS. EXPERIENCES.</div><h1 class="page-title">Build it<br><em>beautifully.</em></h1><p>Creative digital experiences designed for your brand, business, or project.</p><div class="video-hero-actions"><button class="btn btn-gold" onclick="openModal('clientOrdersModal')" type="button">Order a Website &nearrow;</button><button class="btn btn-quiet" onclick="openModal('webAppJoinModal')" type="button">Join as Developer &nearrow;</button></div></div>
-<div class="video-stage web-stage" aria-hidden="true"><div class="stage-grid"></div><div class="stage-glow stage-glow-a"></div><div class="stage-glow stage-glow-b"></div><div class="stage-orbit"></div><div class="stage-orbit stage-orbit-b"></div><div class="mock-browser"><div class="mb-bar"><i></i><i></i><i></i></div><div class="mb-body"><div class="mb-hero"><img alt="" src="/logo.png" onerror="this.style.display='none'"/></div><b></b><b></b><b></b></div></div><div class="mock-phone"><span><img alt="" src="/logo.png" onerror="this.style.display='none'"/></span><i></i><i></i></div></div></header>
+<div class="video-stage web-stage" aria-hidden="true"><div class="stage-grid"></div><div class="stage-glow stage-glow-a"></div><div class="stage-glow stage-glow-b"></div><div class="stage-orbit"></div><div class="stage-orbit stage-orbit-b"></div><div class="mock-browser"><div class="mb-bar"><i></i><i></i><i></i></div><div class="mb-body"><div class="mb-hero"><img alt="" src="logo.png" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/></div><b></b><b></b><b></b></div></div><div class="mock-phone"><span><img alt="" src="logo.png" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/></span><i></i><i></i></div></div></header>
 <section class="video-capabilities" id="webBuild"><div class="creative-section-head"><div><div class="creative-kicker"><span></span> WHAT WE BUILD</div><h2>Made for screens<br><em>of every size.</em></h2></div></div>
 <div class="capability-grid"><article class="capability-card capability-featured"><div class="capability-top"><span>01 / WEB</span><span class="ico ico-web" aria-hidden="true"><i class="w-win"><i class="w-bar"></i><i class="w-hero"></i><i class="w-l1"></i><i class="w-l2"></i></i></span></div><h3>Website Designing</h3><p>Modern, responsive websites with clean layouts, attractive visuals, and mobile-friendly design.</p><button class="capability-link" onclick="openModal('clientOrdersModal')" type="button">Order a Website <span>&nearrow;</span></button></article>
 <article class="capability-card"><div class="capability-top"><span>02 / APP</span><span class="ico ico-app" aria-hidden="true"><i class="a-body"><i class="a-t a-t1"></i><i class="a-t a-t2"></i><i class="a-t a-t3"></i><i class="a-t a-t4"></i></i></span></div><h3>App Creation</h3><p>Custom app concepts and user-friendly app interfaces tailored to your project needs.</p><button class="capability-link" onclick="openModal('clientOrdersModal')" type="button">Order an App <span>&nearrow;</span></button></article></div></section>
@@ -803,22 +859,22 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <section class="owner-public-work public-project-directory" aria-labelledby="publicProjectDirectoryTitle"><div class="published-work-head"><div><div class="creative-kicker"><span></span> PROJECT DIRECTORY</div><h3 id="publicProjectDirectoryTitle">Websites &amp; <em>apps.</em></h3><p>Explore projects published by ART Style.</p></div></div><div class="published-video-grid" id="publicProjectLinks"><div class="published-empty">Published projects will appear here.</div></div></section>
 <article class="creative-join-card"><div><div class="creative-kicker"><span></span> DIGITAL PROJECT</div><h2>Have a digital project in mind?</h2><p>Contact ART Style to discuss your website or app requirements.</p></div><div class="webapp-cta-actions" style="max-width:360px"><button class="btn btn-gold" onclick="openModal('clientOrdersModal')" type="button">Client Order &nearrow;</button><button class="btn btn-quiet" onclick="openModal('webAppJoinModal')" type="button">Join as Developer &#8599;</button></div></article>
 </section></div>
-<div class="page-view" id="hostingPage"><section class="page-wrap creative-page hosting-page"><div class="hosting-coming-panel"><div class="hosting-coming-orbit orbit-one"></div><div class="hosting-coming-orbit orbit-two"></div><div class="hosting-coming-core"><span>AS</span></div><div class="creative-kicker"><span></span> WEBSITE HOSTING</div><h1 class="page-title">Coming<br><em>Soon.</em></h1><p>We are preparing something for the next chapter. Details will be shared when it is ready.</p><div class="hosting-coming-line"><span></span><b>COMING SOON</b><span></span></div></div></section></div><div class="page-view" id="storyPage">
+<div class="page-view" id="hostingPage"><section class="page-wrap creative-page hosting-page"><div class="hosting-coming-panel"><div class="hosting-coming-orbit orbit-one"></div><div class="hosting-coming-orbit orbit-two"></div><div class="hosting-coming-core"><img class="hosting-logo" src="logo.png" alt="ART Style logo" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/></div><div class="creative-kicker"><span></span> WEBSITE HOSTING</div><h1 class="page-title">Coming<br><em>Soon.</em></h1><p>We are preparing something for the next chapter. Details will be shared when it is ready.</p><div class="hosting-coming-line"><span></span><b>COMING SOON</b><span></span></div></div></section></div><div class="page-view" id="storyPage">
 <section class="page-wrap creative-page story-page">
   <header class="story-hero">
     <div class="creative-kicker"><span></span> ORIGINAL STORIES. DISTINCT WORLDS.</div>
     <h1 class="page-title">Stories worth<br><em>staying for.</em></h1>
     <p>A growing library of original episode concepts, characters and visual narratives from ART Style Studio.</p>
-    <div class="story-hero-art" aria-hidden="true"><div class="story-art-glow"></div><div class="story-art-frame frame-back"></div><div class="story-art-frame frame-front"><span>AS</span><i></i></div><div class="story-art-orbit"></div><span class="story-art-coordinate">NARRATIVE / 001</span><span class="story-art-caption">A WORLD IN EVERY STORY</span></div>
+    <div class="story-hero-art" aria-hidden="true"><div class="story-art-glow"></div><div class="story-art-frame frame-back"></div><div class="story-art-frame frame-front"><img class="story-logo" src="logo.png" alt="ART Style logo" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/><i></i></div><div class="story-art-orbit"></div><span class="story-art-coordinate">NARRATIVE / 001</span><span class="story-art-caption">A WORLD IN EVERY STORY</span></div>
     <div class="story-hero-footer"><span>CURATED STORY LIBRARY</span><span>NEW CHAPTERS AS THEY ARRIVE</span></div>
   </header>
   <section class="story-library-section" id="storyArchive">
     <div class="creative-section-head"><div><div class="creative-kicker"><span></span> THE COLLECTION</div><h2>Explore the<br><em>story archive.</em></h2></div><p>Every episode begins with an idea. Published stories will appear here with their details and reading options.</p></div>
     <div id="storyContainer" class="story-library-grid">
-      <article class="story-empty-state"><div class="empty-state-mark"><span></span><i></i></div><div class="creative-kicker"><span></span> THE FIRST CHAPTER IS IN THE MAKING</div><h3>The archive is<br><em>opening soon.</em></h3><p>There are no published story episodes yet. Please check back later for new releases.</p><span class="empty-state-rule"></span><small>ART STYLE / STORY SERIES</small></article>
+      <article class="story-empty-state"><div class="empty-state-mark"><span></span><i></i><img class="empty-logo" src="logo.png" alt="" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/></div><div class="creative-kicker"><span></span> THE FIRST CHAPTER IS IN THE MAKING</div><h3>The archive is<br><em>opening soon.</em></h3><p>There are no published story episodes yet. Please check back later for new releases.</p><span class="empty-state-rule"></span><small>ART STYLE / STORY SERIES</small></article>
     </div>
   </section>
-  <section class="story-note"><span>THE IDEA BEHIND IT</span><p>We believe a good story is not just something you watch. It is a world you remember.</p><span class="story-note-mark">AS / STORIES</span></section>
+  <section class="story-note"><span>THE IDEA BEHIND IT</span><p>We believe a good story is not just something you watch. It is a world you remember.</p><span class="story-note-mark"><img class="note-logo" src="logo.png" alt="" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/>AS / STORIES</span></section>
 </section>
 </div>
 
@@ -901,17 +957,17 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <section class="owner-tab-panel" id="ownerTabWebsite"><div class="owner-panel-heading"><span>02 / WEBSITE</span><h3>Website Management</h3><p>Your live website continues to be hosted through Vercel and connected to GitHub. This panel does not change hosting or deployment settings.</p></div><div class="owner-info-card"><b>Live Website</b><span>ART Style Agency</span><a href="https://artstyleagency.vercel.app/" target="_blank" rel="noopener noreferrer">Open live website ↗</a></div><div class="owner-info-card"><b>Content Storage</b><span>New media and project records are managed through the ART STYLE backend and Cloudinary. Existing Story data remains in Firebase.</span></div></section>
 <section class="owner-tab-panel" id="ownerTabVideo">
 <div class="owner-panel-heading"><span>03 / MEDIA STUDIO</span><h3>Portfolio Publishing</h3><p>Choose a service, select up to five files, and publish them together. Existing portfolio items stay online when you add more.</p></div>
-<div class="media-category-tabs" role="group" aria-label="Portfolio category">
-<button type="button" class="media-category-btn active" data-media-category="video-editing">Video Editing</button>
-<button type="button" class="media-category-btn" data-media-category="ai-video">AI Video</button>
-<button type="button" class="media-category-btn" data-media-category="image-editing">Image Editing</button>
-<button type="button" class="media-category-btn" data-media-category="ads-banners">Ads &amp; Banners</button>
+<div class="owner-steps"><span><b>1</b> Choose section</span><i></i><span><b>2</b> Add files</span><i></i><span><b>3</b> Publish</span></div>
+<div class="media-category-tabs media-section-cards" role="group" aria-label="Portfolio section">
+<button type="button" class="media-category-btn active" data-media-category="video-editing"><span class="mc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></span><span class="mc-txt"><b>Video Editing</b><small>Reels &amp; shorts</small></span><em class="mc-count" data-count-for="video-editing">–/5</em></button>
+<button type="button" class="media-category-btn" data-media-category="ai-video"><span class="mc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="mc-txt"><b>AI Video</b><small>AI-made video</small></span><em class="mc-count" data-count-for="ai-video">–/5</em></button>
+<button type="button" class="media-category-btn" data-media-category="image-editing"><span class="mc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></span><span class="mc-txt"><b>Image Editing</b><small>Photos &amp; design</small></span><em class="mc-count" data-count-for="image-editing">–/5</em></button>
+<button type="button" class="media-category-btn" data-media-category="ads-banners"><span class="mc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17.5 9.5a4 4 0 010 5"/></svg></span><span class="mc-txt"><b>Ads &amp; Banners</b><small>Ads, banners</small></span><em class="mc-count" data-count-for="ads-banners">–/5</em></button>
 </div>
 <div class="media-category-summary" id="mediaCategorySummary">Professional video edits, reels, shorts and motion work.</div>
 <form id="mediaUploadForm" class="owner-upload-form">
-<label class="owner-field-label" for="mediaFiles">Choose files</label>
-<input class="form-input owner-file-input" id="mediaFiles" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" multiple required/>
-<div class="owner-file-hint" id="mediaFileHint">Select up to five video files. You can publish them together.</div>
+<label class="owner-dropzone" id="mediaDropzone" for="mediaFiles"><span class="dz-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5m0 0L8 9m4-4l4 4"/><path d="M5 15v3a2 2 0 002 2h10a2 2 0 002-2v-3"/></svg></span><b>Tap to choose files</b><span class="dz-or">or drag &amp; drop them here</span><small id="mediaFileHint">Select up to five video files. You can publish them together.</small></label>
+<input class="dz-input" id="mediaFiles" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" multiple/>
 <div class="media-selected-files" id="mediaSelectedFiles">No files selected.</div>
 <div class="owner-progress-wrap" id="mediaProgressWrap" hidden><div class="owner-progress-top"><span id="mediaProgressLabel">Preparing upload…</span><b id="mediaProgressPercent">0%</b></div><div class="owner-progress-track"><i id="mediaProgressBar"></i></div></div>
 <button class="action-btn gold owner-publish-button" id="mediaPublishButton" type="submit">Publish Selected Files <span>↗</span></button>
@@ -941,13 +997,12 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <div class="owner-links-library" id="ownerProjectLinks"><div class="owner-library-empty">No project links loaded.</div></div>
 </section>
 <section class="owner-tab-panel" id="ownerTabHosting"><div class="owner-panel-heading"><span>05 / FUTURE SERVICE</span><h3>Website Hosting</h3><p>Hosting management is intentionally not being changed in this release.</p></div><div class="owner-hosting-coming"><span>COMING SOON</span><b>Hosting controls are not active yet.</b><p>We will design this section separately after the media and project publishing system is stable.</p></div></section>
-</div></div>
-<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div><div class="side-drawer" id="storyDrawer"><button aria-label="Close" class="close-modal" onclick="closeDrawer()" style="position:relative;top:0;right:0;margin-bottom:15px" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="drawerTitle" style="font-family:Cinzel,serif;color:var(--gold);font-size:22px;margin-bottom:12px">Story Title</h2><p id="drawerDesc" style="color:var(--muted);line-height:1.7;font-size:14px;margin-bottom:25px">Story Description</p><a class="action-btn green" href="#" id="buyStoryBtn" rel="noopener" style="justify-content:center;font-size:14px" target="_blank">Buy Story Episode &nearrow;</a></div>
+</div></div><div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div><div class="side-drawer" id="storyDrawer"><button aria-label="Close" class="close-modal" onclick="closeDrawer()" style="position:relative;top:0;right:0;margin-bottom:15px" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="drawerTitle" style="font-family:Cinzel,serif;color:var(--gold);font-size:22px;margin-bottom:12px">Story Title</h2><p id="drawerDesc" style="color:var(--muted);line-height:1.7;font-size:14px;margin-bottom:25px">Story Description</p><a class="action-btn green" href="#" id="buyStoryBtn" rel="noopener" style="justify-content:center;font-size:14px" target="_blank">Buy Story Episode &nearrow;</a></div>
 <script>
 function switchOwnerTab(tab){
   document.querySelectorAll('.owner-tab-btn').forEach(function(button){button.classList.toggle('active',button.dataset.ownerTab===tab)});
   document.querySelectorAll('.owner-tab-panel').forEach(function(panel){panel.classList.toggle('active',panel.id==='ownerTab'+tab.charAt(0).toUpperCase()+tab.slice(1))});
-  if(tab==='video'&&window.__artStyleLoadOwnerPortfolio)window.__artStyleLoadOwnerPortfolio();
+  if(tab==='video'&&window.__artStyleLoadOwnerPortfolio){window.__artStyleLoadOwnerPortfolio();if(window.__artStyleLoadOwnerCounts)window.__artStyleLoadOwnerCounts();}
   if(tab==='links'&&window.__artStyleLoadOwnerLinks)window.__artStyleLoadOwnerLinks();
 }
 </script>
@@ -1012,23 +1067,6 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app),db=getFirestore(app);
 window.__fbReady=true;
 const $=id=>document.getElementById(id);
-const API_BASE=String(window.ART_STYLE_API_BASE||'').trim().replace(/\/+$/,'');
-function apiUrl(path){
- if(!API_BASE)throw new Error('The portfolio service is not connected yet.');
- return API_BASE+(String(path).startsWith('/')?String(path):'/'+String(path));
-}
-async function ownerApi(path,options={}){
- if(!currentUser)throw new Error('Sign in with an owner account to continue.');
- const token=await currentUser.getIdToken();
- const headers=new Headers(options.headers||{});
- headers.set('Authorization','Bearer '+token);
- if(options.body&&!headers.has('Content-Type'))headers.set('Content-Type','application/json');
- const response=await fetch(apiUrl(path),{...options,headers,cache:'no-store'});
- let data={};
- try{data=await response.json()}catch(_){data={}}
- if(!response.ok)throw new Error(data.error||'The request could not be completed. Please try again.');
- return data;
-}
 function isOwner(u){return !!u&&OWNER_EMAILS.includes((u.email||'').toLowerCase())}
 function closeAccount(){const p=$('accountPopover');p.classList.remove('show');p.setAttribute('aria-hidden','true')}
 function renderAccount(user){
@@ -1100,7 +1138,7 @@ onAuthStateChanged(auth,user=>{currentUser=user||null;renderAccount(currentUser)
 const q=query(collection(db,'stories'),orderBy('createdAt','desc'));
 function renderStories(snapshot){
  const container=$('storyContainer');if(!container||!snapshot)return;
- if(snapshot.empty){container.innerHTML='<article class="story-empty-state"><div class="empty-state-mark"><span></span><i></i></div><div class="creative-kicker"><span></span> THE FIRST CHAPTER IS IN THE MAKING</div><h3>The archive is<br><em>opening soon.</em></h3><p>There are no published story episodes yet. Please check back later for new releases.</p><span class="empty-state-rule"></span><small>ART STYLE / STORY SERIES</small></article>';return}
+ if(snapshot.empty){container.innerHTML='<article class="story-empty-state"><div class="empty-state-mark"><span></span><i></i><img class="empty-logo" src="logo.png" alt="" decoding="async" onerror="this.onerror=null;this.src=\'https://artstyleagency.vercel.app/logo.png\'"/></div><div class="creative-kicker"><span></span> THE FIRST CHAPTER IS IN THE MAKING</div><h3>The archive is<br><em>opening soon.</em></h3><p>There are no published story episodes yet. Please check back later for new releases.</p><span class="empty-state-rule"></span><small>ART STYLE / STORY SERIES</small></article>';return}
  container.replaceChildren();snapshot.docs.forEach(docSnap=>{const data=docSnap.data(),article=document.createElement('article');article.className='story-card';article.style.marginBottom='15px';const title=document.createElement('h2');title.style.color='#eaf6ff';title.textContent=data.title||'Untitled Story';const desc=document.createElement('p');desc.textContent=data.description||'';const actions=document.createElement('div');actions.className='story-actions';const read=document.createElement('button');read.className='btn btn-gold';read.type='button';read.textContent='Read Story ↗';read.addEventListener('click',e=>{e.stopPropagation();openStoryDrawer(data.title||'Untitled Story',data.description||'')});actions.append(read);if(isOwner(currentUser)){const del=document.createElement('button');del.className='btn btn-outline delete-story-btn';del.type='button';del.textContent='Delete';del.addEventListener('click',async e=>{e.stopPropagation();if(confirm('Delete this story episode?'))try{await deleteDoc(doc(db,'stories',docSnap.id))}catch(err){alert('Could not delete the story. Please try again.')}});actions.append(del)}article.append(title,desc,actions);article.addEventListener('click',()=>openStoryDrawer(data.title||'Untitled Story',data.description||''));container.append(article)})
 }
 onSnapshot(q,snapshot=>{lastSnapshot=snapshot;renderStories(snapshot)},err=>{console.error(err);const sc=$('storyContainer');if(sc)sc.innerHTML='<article class="card"><h2>Stories unavailable</h2><p>Please try again later.</p></article>'});
@@ -1144,7 +1182,7 @@ async function fetchOwnerCategory(category){
  const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not load this portfolio.');return d;
 }
 function renderOwnerCategory(items){
- ownerMediaItems=items||[];$id('mediaCountLabel').textContent=categoryCountLabel(ownerMediaItems);
+ ownerMediaItems=items||[];$id('mediaCountLabel').textContent=categoryCountLabel(ownerMediaItems);const _b=document.querySelector('[data-count-for="'+activeOwnerCategory+'"]');if(_b){_b.textContent=ownerMediaItems.length+'/5';_b.classList.toggle('full',ownerMediaItems.length>=5)}
  const root=$id('ownerMediaLibrary');root.replaceChildren();
  if(!ownerMediaItems.length){root.innerHTML='<div class="owner-library-empty">No published items in this section yet.</div>';return}
  ownerMediaItems.forEach((item,index)=>{
@@ -1177,7 +1215,7 @@ async function uploadToCloudinary(file,category){
  const resourceType=file.type.startsWith('image/')?'image':'video';
  const signed=await ownerApi('/api/media/signature',{method:'POST',body:JSON.stringify({category,resource_type:resourceType})});
  const form=new FormData();form.append('file',file);form.append('api_key',signed.apiKey);form.append('timestamp',String(signed.timestamp));form.append('folder',signed.folder);form.append('tags',signed.tags);form.append('signature',signed.signature);
- return await new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();xhr.open('POST','https://api.cloudinary.com/v1_1/'+encodeURIComponent(signed.cloudName)+'/'+resourceType+'/upload');xhr.onload=()=>{let d={};try{d=JSON.parse(xhr.responseText)}catch(e){}if(xhr.status>=200&&xhr.status<300)resolve({public_id:d.public_id,resource_type:resourceType});else reject(new Error(d.error&&d.error.message||'A file upload failed.'))};xhr.timeout=180000;xhr.ontimeout=()=>reject(new Error('The upload took too long. Check your connection and try again.'));xhr.onerror=()=>reject(new Error('Network error during upload.'));xhr.send(form)});
+ return await new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();xhr.open('POST','https://api.cloudinary.com/v1_1/'+encodeURIComponent(signed.cloudName)+'/'+resourceType+'/upload');xhr.onload=()=>{let d={};try{d=JSON.parse(xhr.responseText)}catch(e){}if(xhr.status>=200&&xhr.status<300)resolve({public_id:d.public_id,resource_type:resourceType});else reject(new Error(d.error&&d.error.message||'A file upload failed.'))};xhr.onerror=()=>reject(new Error('Network error during upload.'));xhr.send(form)});
 }
 $id('mediaUploadForm').addEventListener('submit',async e=>{
  e.preventDefault();const files=Array.from($id('mediaFiles').files||[]),category=activeOwnerCategory,cfg=categories[category],button=$id('mediaPublishButton');
@@ -1279,6 +1317,46 @@ async function loadPublicLinks(){
 loadPublicLinks();
 
 window.__artStyleLoadOwnerPortfolio=()=>loadOwnerCategory(activeOwnerCategory);
+
+window.__artStyleLoadOwnerCounts=async()=>{
+ if(!isOwner(currentUser))return;
+ for(const key of Object.keys(categories)){
+  try{const d=await fetchOwnerCategory(key);const b=document.querySelector('[data-count-for="'+key+'"]');if(b){const n=(d.items||[]).length;b.textContent=n+'/5';b.classList.toggle('full',n>=5)}}catch(e){}
+ }
+};
+(function(){
+ const input=$id('mediaFiles'),zone=$id('mediaDropzone'),list=$id('mediaSelectedFiles');
+ if(!input||!zone||!list)return;
+ let urls=[];
+ function paint(){
+  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+  const files=Array.from(input.files||[]);
+  list.classList.toggle('has-files',files.length>0);
+  if(!files.length){list.textContent='No files selected.';return}
+  list.textContent='';
+  files.forEach((f,i)=>{
+   const chip=document.createElement('div');chip.className='sel-chip';
+   const th=document.createElement(f.type.startsWith('image/')?'img':'video');
+   const u=URL.createObjectURL(f);urls.push(u);th.src=u;th.className='sel-thumb';if(th.tagName==='VIDEO'){th.muted=true;th.preload='metadata';th.playsInline=true}
+   const meta=document.createElement('span');meta.className='sel-meta';
+   const nm=document.createElement('b');nm.textContent=f.name;
+   const sz=document.createElement('small');sz.textContent=(f.size/1024/1024).toFixed(1)+' MB';
+   meta.append(nm,sz);
+   const rm=document.createElement('button');rm.type='button';rm.className='sel-remove';rm.setAttribute('aria-label','Remove '+f.name);rm.textContent='×';
+   rm.addEventListener('click',()=>{const dt=new DataTransfer();files.forEach((x,j)=>{if(j!==i)dt.items.add(x)});input.files=dt.files;paint()});
+   chip.append(th,meta,rm);list.append(chip);
+  });
+ }
+ input.addEventListener('change',paint);
+ ['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add('drag')}));
+ ['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove('drag')}));
+ zone.addEventListener('drop',e=>{
+  const dropped=e.dataTransfer&&e.dataTransfer.files;if(!dropped||!dropped.length)return;
+  try{const dt=new DataTransfer();Array.from(dropped).forEach(f=>dt.items.add(f));input.files=dt.files}catch(err){return}
+  input.dispatchEvent(new Event('change',{bubbles:true}));
+ });
+ document.querySelectorAll('.media-category-btn').forEach(b=>b.addEventListener('click',()=>setTimeout(paint,0)));
+})();
 })();
 
 </script>
@@ -1901,6 +1979,15 @@ window.addEventListener('popstate',function(e){
   if(id!==curPage){depth=Math.max(0,depth-1);swap(id)}
 });
 try{history.replaceState({p:'homePage'},'')}catch(e){}
+})();
+</script>
+
+<script>
+/* scroll-reveal polish */
+(function(){
+ if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('.capability-card,.portfolio-tile,.story-note,.creative-join-card,.agency-intro,.workspace-window,.video-about,.step,.card').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
 })();
 </script>
 </body>
