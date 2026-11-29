@@ -28,8 +28,10 @@ app.use(cors({
 app.use(express.json({ limit: '256kb' }));
 app.use(rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false }));
 
-const OWNER_EMAILS = (process.env.OWNER_EMAILS || 'mahapatrasubrat165@gmail.com,jagankumarnayakamit@gmail.com')
-  .split(',').map(v => v.trim().toLowerCase()).filter(Boolean);
+// Fail closed: owner accounts must be configured explicitly in Render.
+const OWNER_EMAILS = (process.env.OWNER_EMAILS || '')
+  .split(',').map(v => v.trim().toLowerCase()).filter(v => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v));
+const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID || 'as-editz-website';
 const CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME;
 const CLOUD_KEY = process.env.CLOUDINARY_API_KEY;
 const CLOUD_SECRET = process.env.CLOUDINARY_API_SECRET;
@@ -46,6 +48,11 @@ let firebaseReady = false;
 try {
   if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
     const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+    if (!serviceAccount || serviceAccount.type !== 'service_account' ||
+        serviceAccount.project_id !== FIREBASE_PROJECT_ID ||
+        !serviceAccount.client_email || !serviceAccount.private_key) {
+      throw new Error('Firebase service account does not match the configured project.');
+    }
     if (!admin.apps.length) admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
     firebaseReady = true;
   }
@@ -60,7 +67,7 @@ const requireCloudinary = (req, res, next) => {
 
 async function requireOwner(req, res, next) {
   try {
-    if (!firebaseReady) return res.status(503).json({ error: 'Owner authentication is not configured on the backend yet.' });
+    if (!firebaseReady || OWNER_EMAILS.length === 0) return res.status(503).json({ error: 'Owner authentication is not fully configured on the backend yet.' });
     const header = req.headers.authorization || '';
     const match = header.match(/^Bearer\s+(.+)$/i);
     if (!match) return res.status(401).json({ error: 'Sign in is required.' });
@@ -78,7 +85,8 @@ app.get('/', (req, res) => res.json({ service: 'ART STYLE API', status: 'online'
 app.get('/api/health', (req, res) => res.json({
   status: 'ok', service: 'ART STYLE API',
   cloudinaryConfigured: Boolean(CLOUD_NAME && CLOUD_KEY && CLOUD_SECRET),
-  ownerAuthConfigured: firebaseReady,
+  ownerAuthConfigured: firebaseReady && OWNER_EMAILS.length > 0,
+  ownerAllowlistConfigured: OWNER_EMAILS.length > 0,
   timestamp: new Date().toISOString()
 }));
 
