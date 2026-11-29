@@ -1210,6 +1210,57 @@ async function loadPublicCategory(category){
 }
 document.querySelectorAll('.public-media-tab').forEach(b=>b.addEventListener('click',()=>loadPublicCategory(b.dataset.publicCategory)));
 loadPublicCategory(activePublicCategory);
+
+function renderOwnerLinks(items){
+ const root=$id('ownerProjectLinks');if(!root)return;root.replaceChildren();
+ if(!items.length){root.innerHTML='<div class="owner-library-empty">No entries in this portfolio yet.</div>';return}
+ items.forEach(item=>{
+  const card=document.createElement('article');card.className='owner-link-item';
+  const title=document.createElement('b');title.textContent=item.title||'Project';
+  const type=document.createElement('p');type.textContent=item.type||'Website';
+  const url=document.createElement('p');url.textContent=item.url;
+  const actions=document.createElement('div');actions.className='owner-item-actions';
+  const open=document.createElement('button');open.type='button';open.textContent='Open';open.addEventListener('click',()=>window.open(item.url,'_blank','noopener'));
+  const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='Delete';del.addEventListener('click',async()=>{if(!confirm('Remove this portfolio link?'))return;del.disabled=true;try{await ownerApi('/api/links/'+encodeURIComponent(item.id),{method:'DELETE'});await loadOwnerLinks();await loadPublicLinks()}catch(e){alert(e.message)}finally{del.disabled=false}});
+  actions.append(open,del);card.append(title,type,url,actions);root.append(card);
+ });
+}
+async function loadOwnerLinks(){
+ if(!isOwner(currentUser)){const root=$id('ownerProjectLinks');if(root)root.innerHTML='<div class="owner-library-empty">Sign in with an authorized owner account to manage project links.</div>';return}
+ const root=$id('ownerProjectLinks');if(root)root.innerHTML='<div class="owner-library-empty">Loading portfolio links…</div>';
+ try{const data=await ownerApi('/api/links?owner=1');const items=(data.items||[]).filter(item=>activeProjectKind==='Website'?item.type==='Website':item.type!=='Website');renderOwnerLinks(items)}
+ catch(e){if(root)root.textContent=e.message}
+}
+window.__artStyleLoadOwnerLinks=loadOwnerLinks;
+const projectLinkForm=$id('projectLinkForm');
+if(projectLinkForm)projectLinkForm.addEventListener('submit',async e=>{
+ e.preventDefault();if(!isOwner(currentUser)){setOwnerFeedback('projectLinkStatus','Owner access required.','error');return}
+ const button=$id('projectLinkSaveButton');button.disabled=true;setOwnerFeedback('projectLinkStatus','Publishing portfolio link…');
+ try{
+  const url=$id('projectLinkUrl').value.trim();let title=$id('projectLinkTitle').value.trim();
+  if(!title){try{title=new URL(url).hostname.replace(/^www\./,'')}catch(e){title='ART Style Project'}}
+  const payload={title,type:activeProjectKind,url,description:$id('projectLinkDescription').value.trim()};
+  await ownerApi('/api/links',{method:'POST',body:JSON.stringify(payload)});
+  projectLinkForm.reset();$id('projectLinkType').value=activeProjectKind;
+  setOwnerFeedback('projectLinkStatus','Added to '+(activeProjectKind==='Website'?'Website':'App')+' Portfolio.','success');
+  await loadOwnerLinks();await loadPublicLinks();
+ }catch(e){setOwnerFeedback('projectLinkStatus',e.message,'error')}
+ finally{button.disabled=false}
+});
+const refreshProjectLinksButton=$id('refreshProjectLinksButton');
+if(refreshProjectLinksButton)refreshProjectLinksButton.addEventListener('click',loadOwnerLinks);
+function renderPublicLinks(items){
+ const root=$id('publicProjectLinks');if(!root)return;root.replaceChildren();
+ const visible=(items||[]).filter(item=>item.type==='Website'||item.type!=='Website');
+ if(!visible.length){root.innerHTML='<div class="published-empty">New website and app projects will appear here.</div>';return}
+ visible.forEach(item=>{const card=document.createElement('article');card.className='public-media-card';const art=document.createElement('div');art.className='public-media-art';const mark=document.createElement('span');mark.className='portfolio-number';mark.textContent=item.type==='Website'?'WEBSITE':'APP';art.append(mark);const body=document.createElement('div');body.className='public-media-card-body';const title=document.createElement('b');title.textContent=item.title||'ART Style Project';const note=document.createElement('small');note.textContent=item.type||'Website';const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.className='public-media-play';link.textContent='OPEN PROJECT ↗';body.append(title,note,link);card.append(art,body);root.append(card)});
+}
+async function loadPublicLinks(){
+ try{const r=await fetch(apiUrl('/api/links'),{cache:'no-store'});const d=await r.json();if(r.ok)renderPublicLinks(d.items||[])}
+ catch(e){console.warn('Public project directory is temporarily unavailable.')}
+}
+loadPublicLinks();
+
 window.__artStyleLoadOwnerPortfolio=()=>loadOwnerCategory(activeOwnerCategory);
 })();
 
