@@ -1201,7 +1201,7 @@ async function fetchOwnerCategory(category){
  const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not load this portfolio.');return d;
 }
 function renderOwnerCategory(items){
- ownerMediaItems=items||[];$id('mediaCountLabel').textContent=categoryCountLabel(ownerMediaItems);const _b=document.querySelector('[data-count-for="'+activeOwnerCategory+'"]');if(_b){_b.textContent=ownerMediaItems.length+'/10';_b.classList.toggle('full',ownerMediaItems.length>=5)}
+ ownerMediaItems=items||[];$id('mediaCountLabel').textContent=categoryCountLabel(ownerMediaItems);const _b=document.querySelector('[data-count-for="'+activeOwnerCategory+'"]');if(_b){_b.textContent=ownerMediaItems.length+'/10';_b.classList.toggle('full',ownerMediaItems.length>=10)}
  const root=$id('ownerMediaLibrary');root.replaceChildren();
  if(!ownerMediaItems.length){root.innerHTML='<div class="owner-library-empty">No published items in this section yet.</div>';return}
  ownerMediaItems.forEach((item,index)=>{
