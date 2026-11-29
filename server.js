@@ -261,13 +261,18 @@ app.post('/api/media/publish', requireCloudinary, requireOwner, async (req, res)
     if (existingCount + assets.length > 5) {
       return res.status(409).json({ error: 'This portfolio section is full. Remove an item before adding more.' });
     }
-    const published = [];
+    const validated = [];
+    const seenPublicIds = new Set();
     for (const asset of assets) {
       const publicId = String(asset.public_id || '').trim();
       const resourceType = String(asset.resource_type || '');
       if (!['image', 'video'].includes(resourceType) || !publicId.startsWith(MEDIA_ROOT + '/' + category + '/')) {
         return res.status(400).json({ error: 'One of the selected files is not valid for this portfolio section.' });
       }
+      if (seenPublicIds.has(publicId)) {
+        return res.status(400).json({ error: 'The same file cannot be published more than once.' });
+      }
+      seenPublicIds.add(publicId);
       if (category === 'image-editing' && resourceType !== 'image') {
         return res.status(400).json({ error: 'Image Editing accepts image files only.' });
       }
@@ -275,13 +280,20 @@ app.post('/api/media/publish', requireCloudinary, requireOwner, async (req, res)
         return res.status(400).json({ error: 'This portfolio section accepts video files only.' });
       }
       const existing = await cloudinary.api.resource(publicId, { resource_type: resourceType });
+      if (existing.resource_type !== resourceType || !String(existing.folder || '').startsWith(MEDIA_ROOT + '/' + category)) {
+        return res.status(400).json({ error: 'One of the selected files is not stored in the correct portfolio section.' });
+      }
+      validated.push({ publicId, resourceType });
+    }
+    const published = [];
+    for (const asset of validated) {
       const title = 'Portfolio ' + String(existingCount + published.length + 1).padStart(2, '0');
-      const result = await cloudinary.uploader.explicit(publicId, {
-        resource_type: resourceType, type: 'upload',
+      const result = await cloudinary.uploader.explicit(asset.publicId, {
+        resource_type: asset.resourceType, type: 'upload',
         tags: [MEDIA_PUBLISHED_TAG, categoryTag(category)],
         context: { title, published_by: req.owner.email }
       });
-      published.push({ public_id: result.public_id, secure_url: result.secure_url, resource_type: resourceType, title });
+      published.push({ public_id: result.public_id, secure_url: result.secure_url, resource_type: asset.resourceType, title });
     }
     res.json({ ok: true, published, count: existingCount + published.length, limit: 5 });
   } catch (error) {
@@ -350,7 +362,8 @@ app.get('/api/links', requireCloudinary, async (req, res) => {
 app.post('/api/links', requireCloudinary, requireOwner, async (req, res) => {
   try {
     const title = String(req.body.title || '').trim().slice(0, 90);
-    const type = String(req.body.type || 'Website').trim().slice(0, 30);
+    const type = String(req.body.type || 'Website').trim();
+    if (!['Website', 'App'].includes(type)) return res.status(400).json({ error: 'Choose Website or App as the project type.' });
     const url = String(req.body.url || '').trim();
     const description = String(req.body.description || '').trim().slice(0, 500);
     let parsed;
@@ -360,11 +373,18 @@ app.post('/api/links', requireCloudinary, requireOwner, async (req, res) => {
     const item = { id: crypto.randomUUID(), title, type, url: parsed.toString(), description, created_at: new Date().toISOString() };
     await withLinksLock(async () => {
       const items = await readProjectLinks();
+      const typeCount = items.filter(entry => entry.type === type).length;
+      if (typeCount >= 5) {
+        const error = new Error('You can publish up to five Website links and five App links.');
+        error.statusCode = 409;
+        throw error;
+      }
       items.unshift(item);
       await writeProjectLinks(items.slice(0, 200));
     });
     res.json({ ok: true, item });
   } catch (error) {
+    if (error.statusCode === 409) return res.status(409).json({ error: error.message });
     console.error('Project link publish failed:', error.message);
     res.status(502).json({ error: 'Could not publish this project link.' });
   }
