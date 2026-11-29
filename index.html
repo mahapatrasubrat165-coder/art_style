@@ -1067,6 +1067,24 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app),db=getFirestore(app);
 window.__fbReady=true;
 const $=id=>document.getElementById(id);
+const API_BASE=String(window.ART_STYLE_API_BASE||'').trim().replace(/\\/+$/,'');
+function apiUrl(path){
+ if(!API_BASE)throw new Error('The portfolio service is not connected yet.');
+ return API_BASE+(String(path).startsWith('/')?String(path):'/'+String(path));
+}
+async function ownerApi(path,options={}){
+ if(!currentUser)throw new Error('Sign in with an owner account to continue.');
+ const token=await currentUser.getIdToken();
+ const headers=new Headers(options.headers||{});
+ headers.set('Authorization','Bearer '+token);
+ if(options.body&&!headers.has('Content-Type'))headers.set('Content-Type','application/json');
+ const response=await fetch(apiUrl(path),{...options,headers,cache:'no-store'});
+ let data={};
+ try{data=await response.json()}catch(_){data={}}
+ if(!response.ok)throw new Error(data.error||'The request could not be completed. Please try again.');
+ return data;
+}
+
 function isOwner(u){return !!u&&OWNER_EMAILS.includes((u.email||'').toLowerCase())}
 function closeAccount(){const p=$('accountPopover');p.classList.remove('show');p.setAttribute('aria-hidden','true')}
 function renderAccount(user){
