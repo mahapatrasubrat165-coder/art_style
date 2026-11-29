@@ -600,6 +600,29 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .hero{text-align:center}
 .hero h1{font-family:Cinzel,serif;font-weight:900;letter-spacing:-.5px;line-height:1.13;white-space:nowrap;font-size:clamp(22px,8.2vw,64px);background-image:linear-gradient(100deg,#fff 0%,#f5bd35 30%,#ffd98a 46%,#b58aff 72%,#fff 100%);background-size:300% 100%}
 .hero p{margin:18px auto 0}.hero-actions{justify-content:center}
+
+/* ART STYLE categorized portfolio */
+.stage-logo{position:absolute;z-index:4;width:88px;height:88px;object-fit:contain;border-radius:50%;transform:rotate(-28deg);filter:drop-shadow(0 0 16px rgba(255,255,255,.35));animation:stage-logo-float 5s ease-in-out infinite}
+@keyframes stage-logo-float{0%,100%{translate:0 0;scale:1}50%{translate:0 -7px;scale:1.04}}
+.media-category-tabs,.public-media-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.media-category-btn,.public-media-tab{border:1px solid rgba(164,187,226,.2);background:#0b111d;color:#c7d4e8;border-radius:12px;padding:11px 13px;font-size:11px;font-weight:850}
+.media-category-btn.active,.public-media-tab.active{background:linear-gradient(110deg,#58eaff,#4388ff 55%,#a66aff);color:#07101b;border-color:transparent}
+.media-category-summary{padding:12px 14px;border:1px solid rgba(164,187,226,.14);border-radius:12px;color:#a9b8cd;background:#0b111d;font-size:12px;line-height:1.6;margin-bottom:12px}
+.media-selected-files{padding:11px 13px;border:1px dashed rgba(164,187,226,.22);border-radius:11px;color:#9eacc1;font-size:11px;line-height:1.7;margin:8px 0 14px;overflow-wrap:anywhere}
+#mediaFiles{min-height:48px}
+#mediaCountLabel{display:block;color:#8fa1bb;font-size:10px;margin-top:5px}
+.public-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.public-media-card{overflow:hidden;border:1px solid rgba(164,187,226,.16);border-radius:17px;background:linear-gradient(145deg,#111a29,#080d16)}
+.public-media-art{position:relative;aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,rgba(91,128,255,.3),transparent 65%),linear-gradient(145deg,#111b2c,#080d16);overflow:hidden}
+.public-media-art img,.public-media-art video{width:100%;height:100%;object-fit:cover}
+.public-media-art .portfolio-number{position:absolute;left:13px;top:12px;font:10px monospace;letter-spacing:.15em;color:#d7eaff;background:#07101bcc;border:1px solid #ffffff22;padding:6px 8px;border-radius:7px}
+.public-media-card-body{padding:13px}
+.public-media-card-body b{display:block;font-size:13px;color:#f3f6ff}
+.public-media-card-body small{display:block;color:#8594aa;font-size:10px;margin-top:5px}
+.public-media-play{margin-top:11px;border:1px solid #526a91;background:#111d31;color:#eaf6ff;border-radius:9px;padding:8px 12px;font-size:10px;font-weight:900;letter-spacing:.08em}
+.public-media-play:hover{border-color:#6ceaff;background:#142a40}
+@media(max-width:600px){.public-media-grid{grid-template-columns:1fr}.media-category-tabs,.public-media-tabs{display:grid;grid-template-columns:1fr 1fr}.media-category-btn,.public-media-tab{min-height:42px}}
+
 </style>
 
 <style id="artStyleOwnerWorkspaceStyles">
@@ -683,7 +706,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
       <div class="stage-grid"></div>
       <div class="stage-glow stage-glow-a"></div><div class="stage-glow stage-glow-b"></div>
       <div class="stage-orbit stage-orbit-a"></div><div class="stage-orbit stage-orbit-b"></div>
-      <div class="stage-core"><span class="stage-core-inner"></span><span class="stage-core-cut"></span></div>
+      <div class="stage-core"><span class="stage-core-inner"></span><span class="stage-core-cut"></span><img class="stage-logo" src="/logo.png" alt="ART Style logo" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/></div>
       <div class="stage-crosshair stage-crosshair-a"></div><div class="stage-crosshair stage-crosshair-b"></div>
       <div class="stage-label stage-label-top">VISUAL SYSTEM / 001</div>
       <div class="stage-label stage-label-bottom">MOTION WITH MEANING</div>
@@ -738,7 +761,18 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
       <article class="portfolio-tile"><div class="portfolio-art portfolio-art-ai"><span class="portfolio-ring"></span><span class="portfolio-art-index">03</span></div><div><b>AI Visual Creation</b><small>Visual concepts / Image editing</small></div></article>
       <article class="portfolio-tile"><div class="portfolio-art portfolio-art-story"><span class="portfolio-shape"></span><span class="portfolio-art-index">04</span></div><div><b>Story-led Content</b><small>Character visuals / Episode formats</small></div></article>
     </div>
-    <section class="owner-public-work" aria-labelledby="publishedWorkTitle">
+    <section class="owner-public-work categorized-public-work" aria-labelledby="mediaPortfolioHeading">
+<div class="published-work-head"><div><div class="creative-kicker"><span></span> STUDIO PORTFOLIOS</div><h3 id="mediaPortfolioHeading">Explore <em>our work.</em></h3><p>Browse each creative service portfolio.</p></div></div>
+<div class="public-media-tabs" role="group" aria-label="Public portfolio categories">
+<button type="button" class="public-media-tab active" data-public-category="video-editing">Video Editing</button>
+<button type="button" class="public-media-tab" data-public-category="ai-video">AI Video</button>
+<button type="button" class="public-media-tab" data-public-category="image-editing">Image Editing</button>
+<button type="button" class="public-media-tab" data-public-category="ads-banners">Ads &amp; Banners</button>
+</div>
+<div class="public-media-grid" id="publicMediaGrid"><div class="published-empty">Published work will appear here.</div></div>
+<div class="published-work-status" id="publicMediaStatus" aria-live="polite"></div>
+</section>
+<section class="owner-public-work" aria-labelledby="publishedWorkTitle">
       <div class="published-work-head">
         <div><div class="creative-kicker"><span></span> FROM THE ART STYLE STUDIO</div><h3 id="publishedWorkTitle">Published <em>video work.</em></h3><p>Selected edits uploaded by the studio.</p></div>
         <button class="btn btn-spectrum" id="publicPortfolioButton" type="button" disabled>View Portfolio <span aria-hidden="true">↗</span></button>
@@ -865,9 +899,27 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <section class="owner-tab-panel active" id="ownerTabStory"><div class="owner-panel-heading"><span>01 / FIREBASE</span><h3>Story Publishing</h3><p>This is your existing Story system. It remains connected to Firebase and is not moved to Cloudinary.</p></div>
 <form id="publishForm" method="post" onsubmit="event.preventDefault()"><input class="form-input" id="storyTitle" maxlength="100" placeholder="Story Episode Title" required="" type="text"/><textarea class="form-input" id="storyDesc" maxlength="1200" placeholder="Story Description / Brief" required="" rows="4"></textarea><button class="action-btn gold" style="justify-content:center" type="submit">Publish Story Episode</button></form><div id="ownerMsg" role="status" style="font-size:12px;margin-top:10px"></div></section>
 <section class="owner-tab-panel" id="ownerTabWebsite"><div class="owner-panel-heading"><span>02 / WEBSITE</span><h3>Website Management</h3><p>Your live website continues to be hosted through Vercel and connected to GitHub. This panel does not change hosting or deployment settings.</p></div><div class="owner-info-card"><b>Live Website</b><span>ART Style Agency</span><a href="https://artstyleagency.vercel.app/" target="_blank" rel="noopener noreferrer">Open live website ↗</a></div><div class="owner-info-card"><b>Content Storage</b><span>New media and project records are managed through the ART STYLE backend and Cloudinary. Existing Story data remains in Firebase.</span></div></section>
-<section class="owner-tab-panel" id="ownerTabVideo"><div class="owner-panel-heading"><span>03 / CLOUDINARY MEDIA</span><h3>Video Editing Publish</h3><p>Upload a finished video, add its title and description, then publish it to the public video portfolio.</p></div>
-<form id="portfolioUploadForm" class="owner-upload-form"><label class="owner-field-label" for="portfolioVideoTitle">Video title</label><input class="form-input" id="portfolioVideoTitle" maxlength="100" placeholder="Enter video title" required type="text"/><label class="owner-field-label" for="portfolioVideoDescription">Description</label><textarea class="form-input" id="portfolioVideoDescription" maxlength="1200" rows="3" placeholder="Write a short description"></textarea><label class="owner-field-label" for="portfolioVideoFile">Choose video</label><input class="form-input owner-file-input" id="portfolioVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" required/><div class="owner-file-hint" id="portfolioFileHint">MP4, WebM or MOV. The available upload size depends on your Cloudinary plan.</div><div class="owner-progress-wrap" id="portfolioProgressWrap" hidden><div class="owner-progress-top"><span id="portfolioProgressLabel">Preparing upload…</span><b id="portfolioProgressPercent">0%</b></div><div class="owner-progress-track"><i id="portfolioProgressBar"></i></div></div><button class="action-btn gold owner-publish-button" id="portfolioUploadButton" type="submit">Upload &amp; Publish Video <span>↗</span></button><div class="owner-feedback" id="portfolioUploadStatus" role="status" aria-live="polite"></div></form>
-<div class="owner-library-head"><div><span>YOUR CLOUD LIBRARY</span><h4>Published videos</h4></div><button type="button" class="owner-refresh-btn" id="refreshPortfolioButton">Refresh</button></div><div class="owner-video-library" id="ownerVideoLibrary"><div class="owner-library-empty">Sign in as an owner to load your media library.</div></div></section>
+<section class="owner-tab-panel" id="ownerTabVideo">
+<div class="owner-panel-heading"><span>03 / MEDIA STUDIO</span><h3>Portfolio Publishing</h3><p>Choose a service, select up to five files, and publish them together. Existing portfolio items stay online when you add more.</p></div>
+<div class="media-category-tabs" role="group" aria-label="Portfolio category">
+<button type="button" class="media-category-btn active" data-media-category="video-editing">Video Editing</button>
+<button type="button" class="media-category-btn" data-media-category="ai-video">AI Video</button>
+<button type="button" class="media-category-btn" data-media-category="image-editing">Image Editing</button>
+<button type="button" class="media-category-btn" data-media-category="ads-banners">Ads &amp; Banners</button>
+</div>
+<div class="media-category-summary" id="mediaCategorySummary">Professional video edits, reels, shorts and motion work.</div>
+<form id="mediaUploadForm" class="owner-upload-form">
+<label class="owner-field-label" for="mediaFiles">Choose files</label>
+<input class="form-input owner-file-input" id="mediaFiles" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" multiple required/>
+<div class="owner-file-hint" id="mediaFileHint">Select up to five video files. You can publish them together.</div>
+<div class="media-selected-files" id="mediaSelectedFiles">No files selected.</div>
+<div class="owner-progress-wrap" id="mediaProgressWrap" hidden><div class="owner-progress-top"><span id="mediaProgressLabel">Preparing upload…</span><b id="mediaProgressPercent">0%</b></div><div class="owner-progress-track"><i id="mediaProgressBar"></i></div></div>
+<button class="action-btn gold owner-publish-button" id="mediaPublishButton" type="submit">Publish Selected Files <span>↗</span></button>
+<div class="owner-feedback" id="mediaUploadStatus" role="status" aria-live="polite"></div>
+</form>
+<div class="owner-library-head"><div><span>YOUR CLOUD LIBRARY</span><h4 id="mediaLibraryTitle">Video Editing Portfolio</h4><small id="mediaCountLabel">0 / 5 published</small></div><button type="button" class="owner-refresh-btn" id="refreshMediaButton">Refresh</button></div>
+<div class="owner-video-library" id="ownerMediaLibrary"><div class="owner-library-empty">Sign in as an owner to load your portfolio.</div></div>
+</section>
 <section class="owner-tab-panel" id="ownerTabLinks"><div class="owner-panel-heading"><span>04 / PROJECT DIRECTORY</span><h3>Website &amp; App Links</h3><p>Add a public project link. Published links will appear in the project directory on your website.</p></div><form id="projectLinkForm" class="owner-upload-form"><label class="owner-field-label" for="projectLinkTitle">Project name</label><input class="form-input" id="projectLinkTitle" maxlength="90" placeholder="Project name" required type="text"/><label class="owner-field-label" for="projectLinkType">Project type</label><select class="form-input" id="projectLinkType" required><option value="Website">Website</option><option value="Android App">Android App</option><option value="Web App">Web App</option><option value="Other">Other</option></select><label class="owner-field-label" for="projectLinkUrl">Public URL</label><input class="form-input" id="projectLinkUrl" maxlength="500" type="url" placeholder="https://example.com" required/><label class="owner-field-label" for="projectLinkDescription">Description</label><textarea class="form-input" id="projectLinkDescription" maxlength="500" rows="3" placeholder="Short project description"></textarea><button class="action-btn gold" id="projectLinkSaveButton" type="submit">Publish Project Link ↗</button><div class="owner-feedback" id="projectLinkStatus" role="status" aria-live="polite"></div></form><div class="owner-library-head"><div><span>PUBLIC DIRECTORY</span><h4>Published projects</h4></div><button type="button" class="owner-refresh-btn" id="refreshProjectLinksButton">Refresh</button></div><div class="owner-links-library" id="ownerProjectLinks"><div class="owner-library-empty">No published project links loaded.</div></div></section>
 <section class="owner-tab-panel" id="ownerTabHosting"><div class="owner-panel-heading"><span>05 / FUTURE SERVICE</span><h3>Website Hosting</h3><p>Hosting management is intentionally not being changed in this release.</p></div><div class="owner-hosting-coming"><span>COMING SOON</span><b>Hosting controls are not active yet.</b><p>We will design this section separately after the media and project publishing system is stable.</p></div></section>
 </div></div>
@@ -1018,77 +1070,118 @@ function renderStories(snapshot){
 onSnapshot(q,snapshot=>{lastSnapshot=snapshot;renderStories(snapshot)},err=>{console.error(err);const sc=$('storyContainer');if(sc)sc.innerHTML='<article class="card"><h2>Stories unavailable</h2><p>Please try again later.</p></article>'});
 $('publishForm').addEventListener('submit',async e=>{e.preventDefault();if(!isOwner(currentUser)){$('ownerMsg').textContent='Owner access required.';$('ownerMsg').style.color='#ff8d8d';return}const sendBtn=e.target.querySelector('[type="submit"]');sendBtn.disabled=true;try{await addDoc(collection(db,'stories'),{title:$('storyTitle').value.trim(),description:$('storyDesc').value.trim(),createdAt:serverTimestamp(),createdBy:currentUser.email});$('publishForm').reset();$('ownerMsg').textContent='Story published successfully.';$('ownerMsg').style.color='#a7f3c2'}catch(err){$('ownerMsg').textContent='Could not publish the story. Please try again.';$('ownerMsg').style.color='#ff8d8d'}finally{sendBtn.disabled=false}});
 
-/* ART STYLE Cloudinary media + project manager. Existing Firebase Story logic above is intentionally untouched. */
-const ART_STYLE_API_BASE = (window.ART_STYLE_API_BASE || 'https://art-style-fref.onrender.com').replace(/\/$/, '');
-const API_NOT_CONFIGURED = ART_STYLE_API_BASE.includes('YOUR-ART-STYLE-BACKEND');
-const apiUrl = path => ART_STYLE_API_BASE + path;
-async function ownerApi(path, options={}){
- if(API_NOT_CONFIGURED)throw new Error('Add your Render backend URL in ART_STYLE_API_BASE before using media publishing.');
- if(!currentUser)throw new Error('Please sign in with an owner account first.');
- const token=await currentUser.getIdToken();
- const headers=new Headers(options.headers||{});headers.set('Authorization','Bearer '+token);
- if(options.body && !(options.body instanceof FormData) && !headers.has('Content-Type'))headers.set('Content-Type','application/json');
- const response=await fetch(apiUrl(path),{...options,headers,cache:'no-store'});
- let data={};try{data=await response.json()}catch(e){}
- if(!response.ok)throw new Error(data.error||'The request could not be completed.');
- return data;
-}
-function setOwnerFeedback(id,message,type){const el=$(id);if(!el)return;el.textContent=message;el.className='owner-feedback'+(type?' '+type:'')}
-function setPortfolioProgress(percent,label){const wrap=$('portfolioProgressWrap');if(wrap)wrap.hidden=false;$('portfolioProgressBar').style.width=Math.max(0,Math.min(100,percent))+'%';$('portfolioProgressPercent').textContent=Math.round(percent)+'%';$('portfolioProgressLabel').textContent=label||'Uploading video…'}
-function createArtStyleVideoPlayer(src){
- const wrap=document.createElement('div');wrap.className='as-video-player';
- const video=document.createElement('video');video.src=src;video.preload='metadata';video.playsInline=true;video.setAttribute('controlsList','nodownload');
- const controls=document.createElement('div');controls.className='as-video-controls';
- const top=document.createElement('div');top.className='as-video-topline';
- const play=document.createElement('button');play.type='button';play.className='as-video-play';play.textContent='PLAY';
- const time=document.createElement('span');time.className='as-video-time';time.textContent='00:00 / --:--';
- top.append(play,time);
- const seek=document.createElement('input');seek.className='as-video-seek';seek.type='range';seek.min='0';seek.max='1000';seek.value='0';seek.setAttribute('aria-label','Video timeline');
- const bottom=document.createElement('div');bottom.className='as-video-controls-bottom';
- const hint=document.createElement('span');hint.className='as-video-time';hint.textContent='ART STYLE PLAYER';
- const full=document.createElement('button');full.type='button';full.className='as-video-full';full.textContent='FULL SCREEN';bottom.append(hint,full);
- controls.append(top,seek,bottom);wrap.append(video,controls);
- const fmt=v=>{if(!Number.isFinite(v))return '--:--';const n=Math.max(0,Math.floor(v));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
- const update=()=>{const d=video.duration||0,p=d?video.currentTime/d*100:0;seek.value=String(Math.round(p*10));time.textContent=fmt(video.currentTime)+' / '+fmt(d);seek.style.background='linear-gradient(90deg,#54efff 0%,#4388ff 32%,#a66aff 62%,#e34bdb 82%,#ff9b52 100%)'};
- play.addEventListener('click',async()=>{try{if(video.paused)await video.play();else video.pause()}catch(e){hint.textContent='Playback unavailable'}});
- video.addEventListener('play',()=>{play.textContent='PAUSE'});video.addEventListener('pause',()=>{play.textContent='PLAY'});video.addEventListener('timeupdate',update);video.addEventListener('loadedmetadata',update);video.addEventListener('durationchange',update);
- seek.addEventListener('input',()=>{if(video.duration)video.currentTime=(Number(seek.value)/1000)*video.duration});
- full.addEventListener('click',()=>{if(wrap.requestFullscreen)wrap.requestFullscreen().catch(()=>{});else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()});
- video.addEventListener('click',()=>{if(video.paused)video.play().catch(()=>{});else video.pause()});
- return wrap;
-}
-function renderOwnerVideoLibrary(items){const root=$('ownerVideoLibrary');if(!root)return;root.replaceChildren();if(!items||!items.length){root.innerHTML='<div class="owner-library-empty">No published videos yet. Upload your first video above.</div>';return}items.forEach(item=>{const card=document.createElement('article');card.className='owner-video-item';const player=createArtStyleVideoPlayer(item.secure_url);const body=document.createElement('div');body.className='owner-video-item-body';const title=document.createElement('b');title.textContent=item.title||item.public_id;const desc=document.createElement('p');desc.textContent=item.description||'Published video';const actions=document.createElement('div');actions.className='owner-item-actions';const open=document.createElement('button');open.type='button';open.textContent='Open';open.addEventListener('click',()=>window.open(item.secure_url,'_blank','noopener'));const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='Delete';del.addEventListener('click',async()=>{if(!confirm('Delete this video from Cloudinary and the public portfolio?'))return;del.disabled=true;try{await ownerApi('/api/portfolio',{method:'DELETE',body:JSON.stringify({public_id:item.public_id})});await loadOwnerPortfolio();await loadPublicPortfolio();}catch(err){alert(err.message)}finally{del.disabled=false}});actions.append(open,del);body.append(title,desc,actions);card.append(player,body);root.append(card)})}
-async function loadOwnerPortfolio(){if(!isOwner(currentUser))return;const root=$('ownerVideoLibrary');if(root)root.innerHTML='<div class="owner-library-empty">Loading your Cloudinary library…</div>';try{const data=await ownerApi('/api/portfolio/owner');renderOwnerVideoLibrary(data.items||[])}catch(err){if(root)root.innerHTML='';if(root){const msg=document.createElement('div');msg.className='owner-library-empty';msg.textContent=err.message;root.append(msg)}}}
-window.__artStyleLoadOwnerPortfolio=loadOwnerPortfolio;
-function renderPublicVideos(items){const root=$('publishedVideoGrid'),button=$('publicPortfolioButton');if(!root)return;root.replaceChildren();const list=Array.isArray(items)?items:[];if(button){button.disabled=list.length===0;button.classList.toggle('portfolio-ready',list.length>0)}if(!list.length){root.innerHTML='<div class="published-empty">Our published video work will appear here soon.</div>';return}list.forEach(item=>{const card=document.createElement('article');card.className='published-video-card';const player=createArtStyleVideoPlayer(item.secure_url);const info=document.createElement('div');info.className='published-video-info';const title=document.createElement('b');title.textContent=item.title||'ART Style Video';const desc=document.createElement('p');desc.textContent=item.description||'';info.append(title,desc);card.append(player,info);root.append(card)})}
-async function loadPublicPortfolio(){const status=$('publicPortfolioStatus');try{if(API_NOT_CONFIGURED)throw new Error('Portfolio service is being prepared.');const r=await fetch(apiUrl('/api/portfolio'),{cache:'no-store'});const data=await r.json();if(!r.ok)throw new Error(data.error||'Could not load portfolio.');renderPublicVideos(data.items||[]);if(status)status.textContent=''}catch(err){renderPublicVideos([]);if(status)status.textContent='Video portfolio is temporarily unavailable.'}}
-const publicPortfolioButton=$('publicPortfolioButton');if(publicPortfolioButton)publicPortfolioButton.addEventListener('click',()=>{if(publicPortfolioButton.disabled)return;$('publishedVideoGrid').scrollIntoView({behavior:'smooth',block:'start'})});
-function renderPublicLinks(items){const root=$('publicProjectLinks');if(!root)return;root.replaceChildren();if(!items||!items.length){root.innerHTML='<div class="published-empty">New website and app projects will be added here.</div>';return}items.forEach(item=>{const card=document.createElement('article');card.className='published-video-card';const art=document.createElement('div');art.style.cssText='aspect-ratio:16/9;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,rgba(91,128,255,.28),transparent 65%),linear-gradient(145deg,#111b2c,#080d16);color:#9ceeff;font-size:13px;font-weight:900;letter-spacing:.14em';art.textContent=(item.type||'PROJECT').toUpperCase();const info=document.createElement('div');info.className='published-video-info';const title=document.createElement('b');title.textContent=item.title||'ART Style Project';const desc=document.createElement('p');desc.textContent=item.description||item.type||'';const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open Project ↗';link.style.cssText='display:inline-flex;margin-top:10px;color:#70eaff;font-size:11px;font-weight:800';info.append(title,desc,link);card.append(art,info);root.append(card)})}
-async function loadPublicLinks(){try{if(API_NOT_CONFIGURED)return;const r=await fetch(apiUrl('/api/links'),{cache:'no-store'});const data=await r.json();if(r.ok)renderPublicLinks(data.items||[])}catch(e){console.warn('Public project directory is temporarily unavailable.')}}
-const uploadForm=$('portfolioUploadForm');if(uploadForm)uploadForm.addEventListener('submit',async event=>{
- event.preventDefault();const button=$('portfolioUploadButton'),file=$('portfolioVideoFile').files[0],title=$('portfolioVideoTitle').value.trim(),description=$('portfolioVideoDescription').value.trim();
- if(!isOwner(currentUser)){setOwnerFeedback('portfolioUploadStatus','Owner access required.','error');return}
- if(!file){setOwnerFeedback('portfolioUploadStatus','Choose a video file first.','error');return}
- if(!file.type.startsWith('video/')){setOwnerFeedback('portfolioUploadStatus','Please choose a valid video file.','error');return}
- button.disabled=true;setOwnerFeedback('portfolioUploadStatus','Checking owner access and preparing secure upload…');setPortfolioProgress(0,'Preparing secure upload…');
- try{
-  const signed=await ownerApi('/api/cloudinary/signature',{method:'POST',body:JSON.stringify({resourceType:'video'})});
-  const form=new FormData();form.append('file',file);form.append('api_key',signed.apiKey);form.append('timestamp',String(signed.timestamp));form.append('folder',signed.folder);form.append('tags',signed.tags);form.append('signature',signed.signature);
-  setOwnerFeedback('portfolioUploadStatus','Secure upload ready. Uploading directly to Cloudinary…');
-  const uploadResult=await new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();xhr.open('POST','https://api.cloudinary.com/v1_1/'+encodeURIComponent(signed.cloudName)+'/video/upload');xhr.upload.addEventListener('progress',e=>{if(e.lengthComputable)setPortfolioProgress((e.loaded/e.total)*90,'Uploading video to Cloudinary…')});xhr.onload=()=>{let result={};try{result=JSON.parse(xhr.responseText)}catch(e){}if(xhr.status>=200&&xhr.status<300)resolve(result);else reject(new Error(result.error&&result.error.message||'Cloudinary upload failed.'))};xhr.onerror=()=>reject(new Error('Network error during video upload.'));xhr.onabort=()=>reject(new Error('Upload cancelled.'));xhr.send(form)});
-  setPortfolioProgress(94,'Saving portfolio details…');await ownerApi('/api/portfolio/publish',{method:'POST',body:JSON.stringify({public_id:uploadResult.public_id,title,description,resource_type:'video'})});setPortfolioProgress(100,'Published successfully');setOwnerFeedback('portfolioUploadStatus','Video uploaded and published. It is now available in the public portfolio.','success');uploadForm.reset();$('portfolioFileHint').textContent='Upload complete. Choose another video whenever you are ready.';await loadOwnerPortfolio();await loadPublicPortfolio();
- }catch(err){setOwnerFeedback('portfolioUploadStatus',err.message||'Upload failed. Please try again.','error');setPortfolioProgress(0,'Upload did not complete')}
- finally{button.disabled=false;setTimeout(()=>{const w=$('portfolioProgressWrap');if(w)w.hidden=true},2600)}
-});
-const refreshPortfolioButton=$('refreshPortfolioButton');if(refreshPortfolioButton)refreshPortfolioButton.addEventListener('click',loadOwnerPortfolio);
 
-function renderOwnerLinks(items){const root=$('ownerProjectLinks');if(!root)return;root.replaceChildren();if(!items.length){root.innerHTML='<div class="owner-library-empty">No project links published yet.</div>';return}items.forEach(item=>{const card=document.createElement('article');card.className='owner-link-item';const title=document.createElement('b');title.textContent=item.title||'Project';const type=document.createElement('p');type.textContent=item.type||'Project';const desc=document.createElement('p');desc.textContent=item.description||item.url;const actions=document.createElement('div');actions.className='owner-item-actions';const open=document.createElement('button');open.type='button';open.textContent='Open';open.addEventListener('click',()=>window.open(item.url,'_blank','noopener'));const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='Delete';del.addEventListener('click',async()=>{if(!confirm('Delete this project link?'))return;del.disabled=true;try{await ownerApi('/api/links/'+encodeURIComponent(item.id),{method:'DELETE'});await loadOwnerLinks();await loadPublicLinks()}catch(err){alert(err.message)}finally{del.disabled=false}});actions.append(open,del);card.append(title,type,desc,actions);root.append(card)})}
-async function loadOwnerLinks(){if(!isOwner(currentUser))return;const root=$('ownerProjectLinks');if(root)root.innerHTML='<div class="owner-library-empty">Loading project links…</div>';try{const data=await ownerApi('/api/links?owner=1');renderOwnerLinks(data.items||[])}catch(err){if(root){root.replaceChildren();const msg=document.createElement('div');msg.className='owner-library-empty';msg.textContent=err.message;root.append(msg)}}}
-window.__artStyleLoadOwnerLinks=loadOwnerLinks;
-const linksForm=$('projectLinkForm');if(linksForm)linksForm.addEventListener('submit',async event=>{event.preventDefault();if(!isOwner(currentUser)){setOwnerFeedback('projectLinkStatus','Owner access required.','error');return}const button=$('projectLinkSaveButton');button.disabled=true;setOwnerFeedback('projectLinkStatus','Verifying and publishing project link…');try{const payload={title:$('projectLinkTitle').value.trim(),type:$('projectLinkType').value,url:$('projectLinkUrl').value.trim(),description:$('projectLinkDescription').value.trim()};await ownerApi('/api/links',{method:'POST',body:JSON.stringify(payload)});linksForm.reset();setOwnerFeedback('projectLinkStatus','Project link published successfully.','success');await loadOwnerLinks();await loadPublicLinks()}catch(err){setOwnerFeedback('projectLinkStatus',err.message,'error')}finally{button.disabled=false}});
-const refreshLinks=$('refreshProjectLinksButton');if(refreshLinks)refreshLinks.addEventListener('click',loadOwnerLinks);
-loadPublicPortfolio();
-loadPublicLinks();
+/* Categorized media upload and public portfolio */
+(function(){
+const categories={
+ 'video-editing':{label:'Video Editing',desc:'Professional video edits, reels, shorts and motion work.',accept:'video/mp4,video/webm,video/quicktime,video/x-m4v',resource:'video',hint:'Select up to five video files.'},
+ 'ai-video':{label:'AI Video',desc:'AI-generated and AI-assisted video portfolio.',accept:'video/mp4,video/webm,video/quicktime,video/x-m4v',resource:'video',hint:'Select up to five AI video files.'},
+ 'image-editing':{label:'Image Editing',desc:'Image retouching, creative edits and visual design.',accept:'image/jpeg,image/png,image/webp,image/gif',resource:'image',hint:'Select up to five image files.'},
+ 'ads-banners':{label:'Ads & Banners',desc:'Promotional video ads, campaign graphics and banners.',accept:'image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime',resource:'mixed',hint:'Select up to five image or video files.'}
+};
+let activeOwnerCategory='video-editing',activePublicCategory='video-editing',ownerMediaItems=[];
+const $id=id=>document.getElementById(id);
+function categoryCountLabel(items){return (items||[]).length+' / 5 published'}
+function setMediaStatus(message,type){const el=$id('mediaUploadStatus');if(el){el.textContent=message;el.className='owner-feedback'+(type?' '+type:'')}}
+function setMediaProgress(percent,label){const wrap=$id('mediaProgressWrap');if(wrap)wrap.hidden=false;$id('mediaProgressBar').style.width=Math.max(0,Math.min(100,percent))+'%';$id('mediaProgressPercent').textContent=Math.round(percent)+'%';$id('mediaProgressLabel').textContent=label}
+function updateOwnerCategory(category){
+ activeOwnerCategory=category;const cfg=categories[category];if(!cfg)return;
+ document.querySelectorAll('.media-category-btn').forEach(b=>b.classList.toggle('active',b.dataset.mediaCategory===category));
+ $id('mediaCategorySummary').textContent=cfg.desc;$id('mediaFileHint').textContent=cfg.hint+' A section holds a maximum of five published items.';
+ $id('mediaFiles').accept=cfg.accept;$id('mediaFiles').value='';$id('mediaSelectedFiles').textContent='No files selected.';
+ $id('mediaLibraryTitle').textContent=cfg.label+' Portfolio';loadOwnerCategory(category);
+}
+async function fetchOwnerCategory(category){
+ const token=await currentUser.getIdToken();
+ const r=await fetch(apiUrl('/api/media/owner?category='+encodeURIComponent(category)),{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+ const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not load this portfolio.');return d;
+}
+function renderOwnerCategory(items){
+ ownerMediaItems=items||[];$id('mediaCountLabel').textContent=categoryCountLabel(ownerMediaItems);
+ const root=$id('ownerMediaLibrary');root.replaceChildren();
+ if(!ownerMediaItems.length){root.innerHTML='<div class="owner-library-empty">No published items in this section yet.</div>';return}
+ ownerMediaItems.forEach((item,index)=>{
+  const card=document.createElement('article');card.className='owner-video-item';
+  const preview=item.resource_type==='image'?document.createElement('img'):document.createElement('video');
+  preview.src=item.secure_url;preview.style.cssText='width:100%;max-height:220px;object-fit:cover;border-radius:12px';if(preview.tagName==='VIDEO'){preview.controls=true;preview.playsInline=true;preview.preload='metadata'}
+  const body=document.createElement('div');body.className='owner-video-item-body';
+  const title=document.createElement('b');title.textContent='Portfolio '+(index+1);
+  const actions=document.createElement('div');actions.className='owner-item-actions';
+  const open=document.createElement('button');open.type='button';open.textContent='Open';open.addEventListener('click',()=>window.open(item.secure_url,'_blank','noopener'));
+  const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='Delete';del.addEventListener('click',async()=>{if(!confirm('Remove this item from the portfolio?'))return;del.disabled=true;try{await ownerApi('/api/media',{method:'DELETE',body:JSON.stringify({public_id:item.public_id,category:activeOwnerCategory,resource_type:item.resource_type})});await loadOwnerCategory(activeOwnerCategory);loadPublicCategory(activePublicCategory)}catch(e){alert(e.message)}finally{del.disabled=false}});
+  actions.append(open,del);body.append(title,actions);card.append(preview,body);root.append(card);
+ });
+}
+async function loadOwnerCategory(category){
+ if(!isOwner(currentUser)){const root=$id('ownerMediaLibrary');if(root)root.innerHTML='<div class="owner-library-empty">Sign in with an authorized owner account to manage portfolios.</div>';return}
+ const root=$id('ownerMediaLibrary');root.innerHTML='<div class="owner-library-empty">Loading portfolio…</div>';
+ try{const data=await fetchOwnerCategory(category);renderOwnerCategory(data.items||[]);if((data.items||[]).length>=5){$id('mediaFileHint').textContent='This section has been full. Delete an item to make space.';$id('mediaFiles').disabled=true;$id('mediaPublishButton').disabled=true}else{$id('mediaFiles').disabled=false;$id('mediaPublishButton').disabled=false}}
+ catch(e){root.textContent=e.message}
+}
+document.querySelectorAll('.media-category-btn').forEach(b=>b.addEventListener('click',()=>updateOwnerCategory(b.dataset.mediaCategory)));
+$id('mediaFiles').addEventListener('change',()=>{
+ const files=Array.from($id('mediaFiles').files||[]),cfg=categories[activeOwnerCategory];
+ $id('mediaSelectedFiles').textContent=files.length?files.map(f=>f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB').join('\n'):'No files selected.';
+ if(files.length>5){setMediaStatus('Select no more than five files at a time.','error');$id('mediaFiles').value=''}
+ else if(files.some(f=>cfg.resource==='video'&&!f.type.startsWith('video/')||cfg.resource==='image'&&!f.type.startsWith('image/')||cfg.resource==='mixed'&&!/^(image|video)\//.test(f.type))){setMediaStatus('One or more files do not match this service category.','error');$id('mediaFiles').value=''}
+ else setMediaStatus('', '');
+});
+async function uploadToCloudinary(file,category){
+ const resourceType=file.type.startsWith('image/')?'image':'video';
+ const signed=await ownerApi('/api/media/signature',{method:'POST',body:JSON.stringify({category,resource_type:resourceType})});
+ const form=new FormData();form.append('file',file);form.append('api_key',signed.apiKey);form.append('timestamp',String(signed.timestamp));form.append('folder',signed.folder);form.append('tags',signed.tags);form.append('signature',signed.signature);
+ return await new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();xhr.open('POST','https://api.cloudinary.com/v1_1/'+encodeURIComponent(signed.cloudName)+'/'+resourceType+'/upload');xhr.onload=()=>{let d={};try{d=JSON.parse(xhr.responseText)}catch(e){}if(xhr.status>=200&&xhr.status<300)resolve({public_id:d.public_id,resource_type:resourceType});else reject(new Error(d.error&&d.error.message||'A file upload failed.'))};xhr.onerror=()=>reject(new Error('Network error during upload.'));xhr.send(form)});
+}
+$id('mediaUploadForm').addEventListener('submit',async e=>{
+ e.preventDefault();const files=Array.from($id('mediaFiles').files||[]),category=activeOwnerCategory,cfg=categories[category],button=$id('mediaPublishButton');
+ if(!isOwner(currentUser)){setMediaStatus('Owner access required.','error');return}
+ if(!files.length){setMediaStatus('Choose at least one file.','error');return}
+ if(files.length>5){setMediaStatus('A maximum of five files can be selected at once.','error');return}
+ button.disabled=true;setMediaStatus('Preparing secure uploads…');setMediaProgress(0,'Preparing files…');
+ try{
+  const current=await fetchOwnerCategory(category);
+  if(current.items.length+files.length>5)throw new Error('This section has been full. Remove an item before adding more.');
+  const assets=[];
+  for(let i=0;i<files.length;i++){setMediaProgress((i/files.length)*85,'Uploading '+(i+1)+' of '+files.length+'…');assets.push(await uploadToCloudinary(files[i],category))}
+  setMediaProgress(92,'Publishing portfolio items…');
+  await ownerApi('/api/media/publish',{method:'POST',body:JSON.stringify({category,assets})});
+  setMediaProgress(100,'Published');setMediaStatus('Published successfully. Your previous portfolio items have been kept.','success');
+  $id('mediaFiles').value='';$id('mediaSelectedFiles').textContent='No files selected.';
+  await loadOwnerCategory(category);await loadPublicCategory(category);
+ }catch(err){setMediaStatus(err.message||'Publishing failed.','error')}
+ finally{button.disabled=false;setTimeout(()=>{$id('mediaProgressWrap').hidden=true},2400)}
+});
+$id('refreshMediaButton').addEventListener('click',()=>loadOwnerCategory(activeOwnerCategory));
+function renderPublicCategory(items){
+ const root=$id('publicMediaGrid');root.replaceChildren();
+ if(!items.length){root.innerHTML='<div class="published-empty">No work has been published in this portfolio yet.</div>';return}
+ items.forEach((item,index)=>{
+  const card=document.createElement('article');card.className='public-media-card';
+  const art=document.createElement('div');art.className='public-media-art';
+  const number=document.createElement('span');number.className='portfolio-number';number.textContent='PORTFOLIO '+(index+1);
+  let media;
+  if(item.resource_type==='image'){media=document.createElement('img');media.src=item.secure_url;media.alt='ART Style portfolio '+(index+1)}
+  else {media=document.createElement('video');media.src=item.secure_url;media.preload='metadata';media.playsInline=true}
+  art.append(media,number);
+  const body=document.createElement('div');body.className='public-media-card-body';
+  const title=document.createElement('b');title.textContent='Portfolio '+(index+1);
+  const sub=document.createElement('small');sub.textContent=categories[activePublicCategory].label;
+  const play=document.createElement('button');play.type='button';play.className='public-media-play';play.textContent=item.resource_type==='image'?'VIEW IMAGE':'PLAY VIDEO';
+  play.addEventListener('click',()=>{if(item.resource_type==='image')window.open(item.secure_url,'_blank','noopener');else{media.controls=true;media.play().catch(()=>{media.controls=true})}});
+  body.append(title,sub,play);card.append(art,body);root.append(card);
+ });
+}
+async function loadPublicCategory(category){
+ activePublicCategory=category;
+ document.querySelectorAll('.public-media-tab').forEach(b=>b.classList.toggle('active',b.dataset.publicCategory===category));
+ const root=$id('publicMediaGrid');root.innerHTML='<div class="published-empty">Loading portfolio…</div>';
+ try{const r=await fetch(apiUrl('/api/media?category='+encodeURIComponent(category)),{cache:'no-store'});const d=await r.json();if(!r.ok)throw new Error(d.error||'Unavailable');renderPublicCategory(d.items||[]);$id('publicMediaStatus').textContent=''}
+ catch(e){root.innerHTML='<div class="published-empty">This portfolio is temporarily unavailable.</div>';$id('publicMediaStatus').textContent='Please try again later.'}
+}
+document.querySelectorAll('.public-media-tab').forEach(b=>b.addEventListener('click',()=>loadPublicCategory(b.dataset.publicCategory)));
+loadPublicCategory(activePublicCategory);
+window.__artStyleLoadOwnerPortfolio=()=>loadOwnerCategory(activeOwnerCategory);
+})();
 
 </script>
 <script>
