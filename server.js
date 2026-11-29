@@ -1,0 +1,247 @@
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const admin = require('firebase-admin');
+const cloudinary = require('cloudinary').v2;
+const crypto = require('crypto');
+
+const app = express();
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+
+const allowedOrigins = new Set([
+  'https://artstyleagency.vercel.app',
+  ...(process.env.FRONTEND_ORIGIN || '').split(',').map(v => v.trim()).filter(Boolean),
+  ...(process.env.EXTRA_ALLOWED_ORIGINS || '').split(',').map(v => v.trim()).filter(Boolean)
+]);
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+    return callback(new Error('Origin is not allowed by CORS.'));
+  },
+  methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  maxAge: 600
+}));
+app.use(express.json({ limit: '256kb' }));
+app.use(rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false }));
+
+const OWNER_EMAILS = (process.env.OWNER_EMAILS || 'mahapatrasubrat165@gmail.com,jagankumarnayakamit@gmail.com')
+  .split(',').map(v => v.trim().toLowerCase()).filter(Boolean);
+const CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME;
+const CLOUD_KEY = process.env.CLOUDINARY_API_KEY;
+const CLOUD_SECRET = process.env.CLOUDINARY_API_SECRET;
+const LINKS_PUBLIC_ID = 'art-style-data/website-app-links.json';
+const VIDEO_FOLDER = 'art-style/portfolio';
+const VIDEO_TAG = 'artstyle_portfolio_published';
+const DRAFT_TAG = 'artstyle_portfolio_draft';
+
+if (CLOUD_NAME && CLOUD_KEY && CLOUD_SECRET) {
+  cloudinary.config({ cloud_name: CLOUD_NAME, api_key: CLOUD_KEY, api_secret: CLOUD_SECRET, secure: true });
+}
+
+let firebaseReady = false;
+try {
+  if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
+    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+    if (!admin.apps.length) admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
+    firebaseReady = true;
+  }
+} catch (error) {
+  console.error('Firebase Admin initialization failed. Check FIREBASE_SERVICE_ACCOUNT_JSON format.');
+}
+
+const requireCloudinary = (req, res, next) => {
+  if (!CLOUD_NAME || !CLOUD_KEY || !CLOUD_SECRET) return res.status(503).json({ error: 'Media service is not configured.' });
+  next();
+};
+
+async function requireOwner(req, res, next) {
+  try {
+    if (!firebaseReady) return res.status(503).json({ error: 'Owner authentication is not configured on the backend yet.' });
+    const header = req.headers.authorization || '';
+    const match = header.match(/^Bearer\s+(.+)$/i);
+    if (!match) return res.status(401).json({ error: 'Sign in is required.' });
+    const decoded = await admin.auth().verifyIdToken(match[1], true);
+    const email = String(decoded.email || '').toLowerCase();
+    if (!decoded.uid || !email || decoded.email_verified !== true || !OWNER_EMAILS.includes(email)) return res.status(403).json({ error: 'Owner access required.' });
+    req.owner = { uid: decoded.uid, email };
+    next();
+  } catch (error) {
+    return res.status(401).json({ error: 'Your session could not be verified. Please sign in again.' });
+  }
+}
+
+app.get('/', (req, res) => res.json({ service: 'ART STYLE API', status: 'online', message: 'API service is running.' }));
+app.get('/api/health', (req, res) => res.json({
+  status: 'ok', service: 'ART STYLE API',
+  cloudinaryConfigured: Boolean(CLOUD_NAME && CLOUD_KEY && CLOUD_SECRET),
+  ownerAuthConfigured: firebaseReady,
+  timestamp: new Date().toISOString()
+}));
+
+app.post('/api/cloudinary/signature', requireCloudinary, requireOwner, (req, res) => {
+  const timestamp = Math.floor(Date.now() / 1000);
+  const paramsToSign = { folder: VIDEO_FOLDER, tags: DRAFT_TAG, timestamp };
+  const signature = cloudinary.utils.api_sign_request(paramsToSign, CLOUD_SECRET);
+  res.set('Cache-Control', 'no-store');
+  res.json({ cloudName: CLOUD_NAME, apiKey: CLOUD_KEY, timestamp, folder: VIDEO_FOLDER, tags: DRAFT_TAG, signature });
+});
+
+async function listPublishedVideos() {
+  const result = await cloudinary.api.resources_by_tag(VIDEO_TAG, { resource_type: 'video', max_results: 100, context: true, tags: true });
+  return (result.resources || []).map(resource => ({
+    public_id: resource.public_id,
+    secure_url: resource.secure_url,
+    title: resource.context && resource.context.custom && resource.context.custom.title || 'ART Style Video',
+    description: resource.context && resource.context.custom && resource.context.custom.description || '',
+    duration: resource.duration || null,
+    width: resource.width || null,
+    height: resource.height || null,
+    created_at: resource.created_at
+  }));
+}
+
+app.get('/api/portfolio', requireCloudinary, async (req, res) => {
+  try {
+    const items = await listPublishedVideos();
+    res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
+    res.json({ items });
+  } catch (error) {
+    console.error('Portfolio listing failed:', error.message);
+    res.status(502).json({ error: 'The video portfolio is temporarily unavailable.' });
+  }
+});
+
+app.get('/api/portfolio/owner', requireCloudinary, requireOwner, async (req, res) => {
+  try {
+    const items = await listPublishedVideos();
+    res.set('Cache-Control', 'no-store');
+    res.json({ items });
+  } catch (error) {
+    console.error('Owner portfolio listing failed:', error.message);
+    res.status(502).json({ error: 'Could not load the Cloudinary media library.' });
+  }
+});
+
+app.post('/api/portfolio/publish', requireCloudinary, requireOwner, async (req, res) => {
+  try {
+    const publicId = String(req.body.public_id || '').trim();
+    const title = String(req.body.title || '').trim().slice(0, 100);
+    const description = String(req.body.description || '').trim().slice(0, 1200);
+    if (!publicId || !title) return res.status(400).json({ error: 'A video and title are required.' });
+    if (!publicId.startsWith(VIDEO_FOLDER + '/')) return res.status(400).json({ error: 'The selected media is outside the portfolio folder.' });
+    const existing = await cloudinary.api.resource(publicId, { resource_type: 'video' });
+    if (existing.resource_type !== 'video') return res.status(400).json({ error: 'Only video assets can be published.' });
+    const result = await cloudinary.uploader.explicit(publicId, {
+      resource_type: 'video', type: 'upload',
+      tags: [VIDEO_TAG],
+      context: { title, description, published_by: req.owner.email }
+    });
+    res.json({ ok: true, public_id: result.public_id, secure_url: result.secure_url });
+  } catch (error) {
+    console.error('Video publish failed:', error.message);
+    res.status(502).json({ error: 'The video uploaded, but publishing did not finish. Refresh and try again.' });
+  }
+});
+
+app.delete('/api/portfolio', requireCloudinary, requireOwner, async (req, res) => {
+  try {
+    const publicId = String(req.body.public_id || '').trim();
+    if (!publicId.startsWith(VIDEO_FOLDER + '/')) return res.status(400).json({ error: 'Invalid portfolio asset.' });
+    const result = await cloudinary.uploader.destroy(publicId, { resource_type: 'video', invalidate: true });
+    if (result.result !== 'ok' && result.result !== 'not found') return res.status(502).json({ error: 'Cloudinary could not delete this video.' });
+    res.json({ ok: true, result: result.result });
+  } catch (error) {
+    console.error('Video deletion failed:', error.message);
+    res.status(502).json({ error: 'Could not delete the video.' });
+  }
+});
+
+async function readProjectLinks() {
+  try {
+    const resource = await cloudinary.api.resource(LINKS_PUBLIC_ID, { resource_type: 'raw' });
+    const response = await fetch(resource.secure_url, { cache: 'no-store' });
+    if (!response.ok) throw new Error('Could not read project directory.');
+    const json = await response.json();
+    return Array.isArray(json.items) ? json.items : [];
+  } catch (error) {
+    const status = error.http_code || (error.error && error.error.http_code);
+    if (status === 404 || /not found/i.test(error.message || '')) return [];
+    throw error;
+  }
+}
+async function writeProjectLinks(items) {
+  const payload = Buffer.from(JSON.stringify({ version: 1, updated_at: new Date().toISOString(), items }), 'utf8').toString('base64');
+  const dataUri = 'data:application/json;base64,' + payload;
+  await cloudinary.uploader.upload(dataUri, {
+    resource_type: 'raw', public_id: LINKS_PUBLIC_ID, overwrite: true, invalidate: true,
+    tags: 'artstyle_project_links'
+  });
+}
+let linksQueue = Promise.resolve();
+function withLinksLock(task) {
+  const run = linksQueue.then(task, task);
+  linksQueue = run.catch(() => {});
+  return run;
+}
+app.get('/api/links', requireCloudinary, async (req, res) => {
+  try {
+    const items = await readProjectLinks();
+    res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
+    res.json({ items });
+  } catch (error) {
+    console.error('Project links read failed:', error.message);
+    res.status(502).json({ error: 'Project links are temporarily unavailable.' });
+  }
+});
+app.post('/api/links', requireCloudinary, requireOwner, async (req, res) => {
+  try {
+    const title = String(req.body.title || '').trim().slice(0, 90);
+    const type = String(req.body.type || 'Website').trim().slice(0, 30);
+    const url = String(req.body.url || '').trim();
+    const description = String(req.body.description || '').trim().slice(0, 500);
+    let parsed;
+    try { parsed = new URL(url); } catch (_) { return res.status(400).json({ error: 'Enter a valid public URL.' }); }
+    if (!['https:', 'http:'].includes(parsed.protocol)) return res.status(400).json({ error: 'Only HTTP or HTTPS links are allowed.' });
+    if (!title) return res.status(400).json({ error: 'Project name is required.' });
+    const item = { id: crypto.randomUUID(), title, type, url: parsed.toString(), description, created_at: new Date().toISOString() };
+    await withLinksLock(async () => {
+      const items = await readProjectLinks();
+      items.unshift(item);
+      await writeProjectLinks(items.slice(0, 200));
+    });
+    res.json({ ok: true, item });
+  } catch (error) {
+    console.error('Project link publish failed:', error.message);
+    res.status(502).json({ error: 'Could not publish this project link.' });
+  }
+});
+app.delete('/api/links/:id', requireCloudinary, requireOwner, async (req, res) => {
+  try {
+    const found = await withLinksLock(async () => {
+      const items = await readProjectLinks();
+      const next = items.filter(item => item.id !== req.params.id);
+      if (next.length === items.length) return false;
+      await writeProjectLinks(next);
+      return true;
+    });
+    if (!found) return res.status(404).json({ error: 'Project link not found.' });
+    res.json({ ok: true });
+  } catch (error) {
+    console.error('Project link delete failed:', error.message);
+    res.status(502).json({ error: 'Could not delete this project link.' });
+  }
+});
+
+app.use((error, req, res, next) => {
+  if (error && error.message && error.message.includes('CORS')) return res.status(403).json({ error: 'This website origin is not allowed.' });
+  if (error && (error.status === 400 || error.status === 413) && error.type) return res.status(error.status).json({ error: 'Invalid request body.' });
+  console.error('Unhandled API error:', error && error.message);
+  res.status(500).json({ error: 'The request could not be completed.' });
+});
+
+const port = Number(process.env.PORT || 10000);
+app.listen(port, () => console.log(`ART STYLE API listening on port ${port}`));
