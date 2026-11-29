@@ -611,17 +611,22 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .media-selected-files{padding:11px 13px;border:1px dashed rgba(164,187,226,.22);border-radius:11px;color:#9eacc1;font-size:11px;line-height:1.7;margin:8px 0 14px;overflow-wrap:anywhere}
 #mediaFiles{min-height:48px}
 #mediaCountLabel{display:block;color:#8fa1bb;font-size:10px;margin-top:5px}
+.video-portfolio-modal{width:min(920px,calc(100vw - 28px));max-height:90vh;overflow:auto;padding:clamp(18px,3vw,30px)!important}
+.video-portfolio-modal h2{font-size:clamp(23px,4vw,34px);margin:9px 42px 7px 0;color:#f4f7fc;letter-spacing:-.045em}
+.video-portfolio-modal h2 em{font-style:normal;background:linear-gradient(100deg,#60edff,#8b7bff,#ff9b62);color:transparent;background-clip:text;-webkit-background-clip:text}
+.portfolio-modal-intro{font-size:11px;color:#98a5ba;line-height:1.6;margin-bottom:12px}
+.video-portfolio-modal .public-media-tabs{position:sticky;top:-30px;z-index:3;padding:9px 0;background:linear-gradient(180deg,#111827 88%,rgba(17,24,39,.92))}
 .public-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .public-media-card{overflow:hidden;border:1px solid rgba(164,187,226,.16);border-radius:17px;background:linear-gradient(145deg,#111a29,#080d16)}
-.public-media-art{position:relative;aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,rgba(91,128,255,.3),transparent 65%),linear-gradient(145deg,#111b2c,#080d16);overflow:hidden}
-.public-media-art img,.public-media-art video{width:100%;height:100%;object-fit:cover}
+.public-media-art{position:relative;width:100%;max-height:70vh;display:block;background:#03060b;overflow:hidden}
+.public-media-art img,.public-media-art video{display:block;width:100%;height:100%;max-height:70vh;object-fit:contain;object-position:center;background:#03060b}
 .public-media-art .portfolio-number{position:absolute;left:13px;top:12px;font:10px monospace;letter-spacing:.15em;color:#d7eaff;background:#07101bcc;border:1px solid #ffffff22;padding:6px 8px;border-radius:7px}
 .public-media-card-body{padding:13px}
 .public-media-card-body b{display:block;font-size:13px;color:#f3f6ff}
 .public-media-card-body small{display:block;color:#8594aa;font-size:10px;margin-top:5px}
 .public-media-play{margin-top:11px;border:1px solid #526a91;background:#111d31;color:#eaf6ff;border-radius:9px;padding:8px 12px;font-size:10px;font-weight:900;letter-spacing:.08em}
 .public-media-play:hover{border-color:#6ceaff;background:#142a40}
-@media(max-width:600px){.public-media-grid{grid-template-columns:1fr}.media-category-tabs,.public-media-tabs{display:grid;grid-template-columns:1fr 1fr}.media-category-btn,.public-media-tab{min-height:42px}}
+@media(max-width:600px){.public-media-grid{grid-template-columns:1fr}.media-category-tabs,.public-media-tabs{display:grid;grid-template-columns:1fr 1fr}.media-category-btn,.public-media-tab{min-height:42px}.video-portfolio-modal{width:calc(100vw - 18px);max-height:94vh;padding:16px!important}.video-portfolio-modal .public-media-tabs{top:-16px}}
 
 </style>
 
@@ -754,6 +759,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
       <p>Precision editing, expressive motion and visual storytelling — shaped around the feeling your project needs to leave behind.</p>
       <div class="video-hero-actions">
         <button class="btn btn-spectrum" onclick="openModal('clientOrdersModal')" type="button">Place Order <span aria-hidden="true">&nearrow;</span></button>
+        <button class="btn btn-quiet portfolio-trigger" onclick="openModal('videoPortfolioModal')" type="button">Portfolio <span aria-hidden="true">&nearrow;</span></button>
         <button class="btn btn-quiet" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" type="button">See Services <span aria-hidden="true">&darr;</span></button>
       </div>
       <div class="video-proofline"><span>01 / STORY</span><i></i><span>02 / CRAFT</span><i></i><span>03 / IMPACT</span></div>
@@ -817,28 +823,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
       <article class="portfolio-tile"><div class="portfolio-art portfolio-art-ai"><img class="portfolio-logo" src="logo.png" alt="" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/><span class="portfolio-ring"></span><span class="portfolio-art-index">03</span></div><div><b>AI Visual Creation</b><small>Visual concepts / Image editing</small></div></article>
       <article class="portfolio-tile"><div class="portfolio-art portfolio-art-story"><img class="portfolio-logo" src="logo.png" alt="" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/><span class="portfolio-shape"></span><span class="portfolio-art-index">04</span></div><div><b>Story-led Content</b><small>Character visuals / Episode formats</small></div></article>
     </div>
-    <section class="owner-public-work categorized-public-work" aria-labelledby="mediaPortfolioHeading">
-<div class="published-work-head"><div><div class="creative-kicker"><span></span> STUDIO PORTFOLIOS</div><h3 id="mediaPortfolioHeading">Explore <em>our work.</em></h3><p>Browse each creative service portfolio.</p></div></div>
-<div class="public-media-tabs" role="group" aria-label="Public portfolio categories">
-<button type="button" class="public-media-tab active" data-public-category="video-editing">Video Editing</button>
-<button type="button" class="public-media-tab" data-public-category="ai-video">AI Video</button>
-<button type="button" class="public-media-tab" data-public-category="image-editing">Image Editing</button>
-<button type="button" class="public-media-tab" data-public-category="ads-banners">Ads &amp; Banners</button>
-</div>
-<div class="public-media-grid" id="publicMediaGrid"><div class="published-empty">Published work will appear here.</div></div>
-<div class="published-work-status" id="publicMediaStatus" aria-live="polite"></div>
-</section>
-<section class="owner-public-work" aria-labelledby="publishedWorkTitle">
-      <div class="published-work-head">
-        <div><div class="creative-kicker"><span></span> FROM THE ART STYLE STUDIO</div><h3 id="publishedWorkTitle">Published <em>video work.</em></h3><p>Selected edits uploaded by the studio.</p></div>
-        <button class="btn btn-spectrum" id="publicPortfolioButton" type="button" disabled>View Portfolio <span aria-hidden="true">↗</span></button>
-      </div>
-      <div class="published-video-grid" id="publishedVideoGrid"><div class="published-empty">Published videos will appear here.</div></div>
-      <div class="published-work-status" id="publicPortfolioStatus" aria-live="polite"></div>
-    </section>
-  </section>
-
-  <section class="video-about">
+      <section class="video-about">
     <div class="creative-kicker"><span></span> THE STUDIO STANDARD</div><h2>Not more effects.<br><em>More intention.</em></h2>
     <p>AS Editz is the video and visual production division of ART Style Agency. We combine editing applications, design tools and AI-assisted software where appropriate, assigning each project according to its brief and the skills of the available creative professionals.</p>
     <div class="video-about-bottom"><span>BRIEF FIRST</span><span>DETAIL ALWAYS</span><span>DELIVERY WITH CARE</span></div>
@@ -929,7 +914,23 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <a class="action-btn green" href="https://t.me/+917377497098" rel="noopener" target="_blank"><span>Telegram</span><span>Open ↗</span></a>
 </div></div>
 
-<div aria-labelledby="contactHeading" aria-modal="true" class="modal" id="mainContactModal" role="dialog"><div class="modalbox"><button aria-label="Close" class="close-modal" onclick="closeModal('mainContactModal')" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="contactHeading" style="font-size:22px;margin-bottom:8px">Contact Department</h2><p style="color:var(--muted);font-size:13px;margin-bottom:15px">Choose how you would like to connect with ART Style:</p><div class="contact-choice-grid"><button class="action-btn gold" onclick="switchModal('mainContactModal','clientOrdersModal')" type="button"><span>Client Order</span><span>&rarr;</span></button><button class="action-btn" onclick="switchModal('mainContactModal','editorInfoModal')" type="button"><span>Editor and Developer Apply</span><span>&rarr;</span></button></div><button class="action-btn" onclick="switchModal('mainContactModal','editorGroupModal')" type="button"><span>Editor &amp; Developer Groups</span><span>&rarr;</span></button></div></div>
+<div aria-labelledby="contactHeading" aria-modal="true" class="modal" <div aria-modal="true" class="modal" id="videoPortfolioModal" role="dialog" aria-labelledby="videoPortfolioHeading">
+  <div class="modalbox video-portfolio-modal">
+    <button aria-label="Close" class="close-modal" onclick="closeModal('videoPortfolioModal')" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="creative-kicker"><span></span> ART STYLE STUDIO</div>
+    <h2 id="videoPortfolioHeading">Explore <em>our portfolio.</em></h2>
+    <p class="portfolio-modal-intro">Choose a creative category to view published work in its original format.</p>
+    <div class="public-media-tabs" role="group" aria-label="Portfolio categories">
+      <button type="button" class="public-media-tab active" data-public-category="video-editing">Video Editing</button>
+      <button type="button" class="public-media-tab" data-public-category="ai-video">AI Video</button>
+      <button type="button" class="public-media-tab" data-public-category="image-editing">Image Editing</button>
+      <button type="button" class="public-media-tab" data-public-category="ads-banners">Ads &amp; Banners</button>
+    </div>
+    <div class="public-media-grid" id="publicMediaGrid"><div class="published-empty">Published work will appear here.</div></div>
+    <div class="published-work-status" id="publicMediaStatus" aria-live="polite"></div>
+  </div>
+</div>
+id="mainContactModal" role="dialog"><div class="modalbox"><button aria-label="Close" class="close-modal" onclick="closeModal('mainContactModal')" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="contactHeading" style="font-size:22px;margin-bottom:8px">Contact Department</h2><p style="color:var(--muted);font-size:13px;margin-bottom:15px">Choose how you would like to connect with ART Style:</p><div class="contact-choice-grid"><button class="action-btn gold" onclick="switchModal('mainContactModal','clientOrdersModal')" type="button"><span>Client Order</span><span>&rarr;</span></button><button class="action-btn" onclick="switchModal('mainContactModal','editorInfoModal')" type="button"><span>Editor and Developer Apply</span><span>&rarr;</span></button></div><button class="action-btn" onclick="switchModal('mainContactModal','editorGroupModal')" type="button"><span>Editor &amp; Developer Groups</span><span>&rarr;</span></button></div></div>
 <div aria-modal="true" class="modal" id="clientOrdersModal" role="dialog"><div class="modalbox"><button aria-label="Close" class="close-modal" onclick="closeModal('clientOrdersModal')" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button aria-label="Back" class="back-btn icon-back" onclick="switchModal('clientOrdersModal','mainContactModal')" style="padding:6px 10px;font-size:11px;margin-bottom:12px" title="Back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="clientOrdersHeading" style="font-size:20px;margin-bottom:6px">New Project Contacts</h2><p id="clientOrdersDescription" style="color:var(--muted);font-size:12px;margin-bottom:12px">Client orders &amp; project inquiries:</p>
 <a class="action-btn gold" href="tel:+918658989103" id="callBtn"><span>Urgent Direct Call</span><span class="status-badge">Call Now &nearrow;</span></a>
 <a class="action-btn" href="https://wa.me/918658989103" id="waClientBtn" rel="noopener" target="_blank"><span>WhatsApp Direct Message</span><span class="status-badge">Message &nearrow;</span></a>
@@ -1184,13 +1185,13 @@ function setProjectKind(kind){
 document.querySelectorAll('.project-kind-btn').forEach(b=>b.addEventListener('click',()=>setProjectKind(b.dataset.projectKind)));
 
 const $id=id=>document.getElementById(id);
-function categoryCountLabel(items){return (items||[]).length+' / 5 published'}
+function categoryCountLabel(items){return (items||[]).length+' / 10 published'}
 function setMediaStatus(message,type){const el=$id('mediaUploadStatus');if(el){el.textContent=message;el.className='owner-feedback'+(type?' '+type:'')}}
 function setMediaProgress(percent,label){const wrap=$id('mediaProgressWrap');if(wrap)wrap.hidden=false;$id('mediaProgressBar').style.width=Math.max(0,Math.min(100,percent))+'%';$id('mediaProgressPercent').textContent=Math.round(percent)+'%';$id('mediaProgressLabel').textContent=label}
 function updateOwnerCategory(category){
  activeOwnerCategory=category;const cfg=categories[category];if(!cfg)return;
  document.querySelectorAll('.media-category-btn').forEach(b=>b.classList.toggle('active',b.dataset.mediaCategory===category));
- $id('mediaCategorySummary').textContent=cfg.desc;$id('mediaFileHint').textContent=cfg.hint+' A section holds a maximum of five published items.';
+ $id('mediaCategorySummary').textContent=cfg.desc;$id('mediaFileHint').textContent=cfg.hint+' A section holds a maximum of ten published items.';
  $id('mediaFiles').accept=cfg.accept;$id('mediaFiles').value='';$id('mediaSelectedFiles').textContent='No files selected.';
  $id('mediaLibraryTitle').textContent=cfg.label+' Portfolio';loadOwnerCategory(category);
 }
@@ -1200,13 +1201,13 @@ async function fetchOwnerCategory(category){
  const d=await r.json();if(!r.ok)throw new Error(d.error||'Could not load this portfolio.');return d;
 }
 function renderOwnerCategory(items){
- ownerMediaItems=items||[];$id('mediaCountLabel').textContent=categoryCountLabel(ownerMediaItems);const _b=document.querySelector('[data-count-for="'+activeOwnerCategory+'"]');if(_b){_b.textContent=ownerMediaItems.length+'/5';_b.classList.toggle('full',ownerMediaItems.length>=5)}
+ ownerMediaItems=items||[];$id('mediaCountLabel').textContent=categoryCountLabel(ownerMediaItems);const _b=document.querySelector('[data-count-for="'+activeOwnerCategory+'"]');if(_b){_b.textContent=ownerMediaItems.length+'/10';_b.classList.toggle('full',ownerMediaItems.length>=5)}
  const root=$id('ownerMediaLibrary');root.replaceChildren();
  if(!ownerMediaItems.length){root.innerHTML='<div class="owner-library-empty">No published items in this section yet.</div>';return}
  ownerMediaItems.forEach((item,index)=>{
   const card=document.createElement('article');card.className='owner-video-item';
   const preview=item.resource_type==='image'?document.createElement('img'):document.createElement('video');
-  preview.src=item.secure_url;preview.style.cssText='width:100%;max-height:220px;object-fit:cover;border-radius:12px';if(preview.tagName==='VIDEO'){preview.controls=true;preview.playsInline=true;preview.preload='metadata'}
+  preview.src=item.secure_url;preview.style.cssText='display:block;width:100%;height:auto;max-height:340px;object-fit:contain;object-position:center;background:#03060b;border-radius:12px';if(preview.tagName==='VIDEO'){preview.controls=true;preview.playsInline=true;preview.preload='metadata'}
   const body=document.createElement('div');body.className='owner-video-item-body';
   const title=document.createElement('b');title.textContent='Portfolio '+(index+1);
   const actions=document.createElement('div');actions.className='owner-item-actions';
@@ -1218,14 +1219,14 @@ function renderOwnerCategory(items){
 async function loadOwnerCategory(category){
  if(!isOwner(currentUser)){const root=$id('ownerMediaLibrary');if(root)root.innerHTML='<div class="owner-library-empty">Sign in with an authorized owner account to manage portfolios.</div>';return}
  const root=$id('ownerMediaLibrary');root.innerHTML='<div class="owner-library-empty">Loading portfolio…</div>';
- try{const data=await fetchOwnerCategory(category);renderOwnerCategory(data.items||[]);if((data.items||[]).length>=5){$id('mediaFileHint').textContent='This section has been full. Delete an item to make space.';$id('mediaFiles').disabled=true;$id('mediaPublishButton').disabled=true}else{$id('mediaFiles').disabled=false;$id('mediaPublishButton').disabled=false}}
+ try{const data=await fetchOwnerCategory(category);renderOwnerCategory(data.items||[]);if((data.items||[]).length>=10){$id('mediaFileHint').textContent='This section has been full. Delete an item to make space.';$id('mediaFiles').disabled=true;$id('mediaPublishButton').disabled=true}else{$id('mediaFiles').disabled=false;$id('mediaPublishButton').disabled=false}}
  catch(e){root.textContent=e.message}
 }
 document.querySelectorAll('.media-category-btn').forEach(b=>b.addEventListener('click',()=>updateOwnerCategory(b.dataset.mediaCategory)));
 $id('mediaFiles').addEventListener('change',()=>{
  const files=Array.from($id('mediaFiles').files||[]),cfg=categories[activeOwnerCategory];
  $id('mediaSelectedFiles').textContent=files.length?files.map(f=>f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB').join('\n'):'No files selected.';
- if(files.length>5){setMediaStatus('Select no more than five files at a time.','error');$id('mediaFiles').value=''}
+ if(files.length>10){setMediaStatus('Select no more than ten files at a time.','error');$id('mediaFiles').value=''}
  else if(files.some(f=>cfg.resource==='video'&&!f.type.startsWith('video/')||cfg.resource==='image'&&!f.type.startsWith('image/')||cfg.resource==='mixed'&&!/^(image|video)\//.test(f.type))){setMediaStatus('One or more files do not match this service category.','error');$id('mediaFiles').value=''}
  else setMediaStatus('', '');
 });
@@ -1239,11 +1240,11 @@ $id('mediaUploadForm').addEventListener('submit',async e=>{
  e.preventDefault();const files=Array.from($id('mediaFiles').files||[]),category=activeOwnerCategory,cfg=categories[category],button=$id('mediaPublishButton');
  if(!isOwner(currentUser)){setMediaStatus('Owner access required.','error');return}
  if(!files.length){setMediaStatus('Choose at least one file.','error');return}
- if(files.length>5){setMediaStatus('A maximum of five files can be selected at once.','error');return}
+ if(files.length>10){setMediaStatus('A maximum of ten files can be selected at once.','error');return}
  button.disabled=true;setMediaStatus('Preparing secure uploads…');setMediaProgress(0,'Preparing files…');
  try{
   const current=await fetchOwnerCategory(category);
-  if(current.items.length+files.length>5)throw new Error('This section has been full. Remove an item before adding more.');
+  if(current.items.length+files.length>10)throw new Error('This section has reached its limit of ten items. Remove an item before adding more.');
   const assets=[];
   for(let i=0;i<files.length;i++){setMediaProgress((i/files.length)*85,'Uploading '+(i+1)+' of '+files.length+'…');assets.push(await uploadToCloudinary(files[i],category))}
   setMediaProgress(92,'Publishing portfolio items…');
@@ -1261,17 +1262,21 @@ function renderPublicCategory(items){
  items.forEach((item,index)=>{
   const card=document.createElement('article');card.className='public-media-card';
   const art=document.createElement('div');art.className='public-media-art';
+  if(item.width&&item.height)art.style.aspectRatio=String(item.width)+' / '+String(item.height);
   const number=document.createElement('span');number.className='portfolio-number';number.textContent='PORTFOLIO '+(index+1);
   let media;
-  if(item.resource_type==='image'){media=document.createElement('img');media.src=item.secure_url;media.alt='ART Style portfolio '+(index+1)}
-  else {media=document.createElement('video');media.src=item.secure_url;media.preload='metadata';media.playsInline=true}
+  if(item.resource_type==='image'){
+   media=document.createElement('img');media.src=item.secure_url;media.alt='ART Style portfolio '+(index+1);
+   media.addEventListener('load',()=>{if(media.naturalWidth&&media.naturalHeight)art.style.aspectRatio=media.naturalWidth+' / '+media.naturalHeight});
+  }else{
+   media=document.createElement('video');media.src=item.secure_url;media.preload='metadata';media.playsInline=true;media.controls=true;
+   media.addEventListener('loadedmetadata',()=>{if(media.videoWidth&&media.videoHeight)art.style.aspectRatio=media.videoWidth+' / '+media.videoHeight});
+  }
   art.append(media,number);
   const body=document.createElement('div');body.className='public-media-card-body';
-  const title=document.createElement('b');title.textContent='Portfolio '+(index+1);
+  const title=document.createElement('b');title.textContent=item.title||('Portfolio '+(index+1));
   const sub=document.createElement('small');sub.textContent=categories[activePublicCategory].label;
-  const play=document.createElement('button');play.type='button';play.className='public-media-play';play.textContent=item.resource_type==='image'?'VIEW IMAGE':'PLAY VIDEO';
-  play.addEventListener('click',()=>{if(item.resource_type==='image')window.open(item.secure_url,'_blank','noopener');else{media.controls=true;media.play().catch(()=>{media.controls=true})}});
-  body.append(title,sub,play);card.append(art,body);root.append(card);
+  body.append(title,sub);card.append(art,body);root.append(card);
  });
 }
 async function loadPublicCategory(category){
