@@ -174,11 +174,33 @@ const MEDIA_PUBLISHED_TAG = 'artstyle_media_published';
 const MEDIA_CATEGORIES = new Set(['video-editing', 'ai-video', 'image-editing', 'ads-banners']);
 const categoryTag = category => 'artstyle_category_' + category;
 
+function safeCloudinaryError(error) {
+  const value = error && typeof error === 'object' ? error : { value: String(error) };
+  const nested = value.error && typeof value.error === 'object' ? value.error : {};
+  return {
+    name: typeof value.name === 'string' ? value.name : null,
+    message: typeof value.message === 'string' ? value.message : null,
+    http_code: value.http_code || value.statusCode || value.status || null,
+    cloudinary_message: typeof value.error === 'string' ? value.error :
+      (typeof nested.message === 'string' ? nested.message : null),
+    error_keys: Object.keys(value).filter(key => !/key|secret|token|authorization|signature|credential/i.test(key)).slice(0, 20)
+  };
+}
+
 async function listCategoryMedia(category, resourceType) {
   const tag = categoryTag(category);
-  const result = await cloudinary.api.resources_by_tag(tag, {
-    resource_type: resourceType, max_results: 100, context: true, tags: true
-  });
+  let result;
+  try {
+    result = await cloudinary.api.resources_by_tag(tag, {
+      resource_type: resourceType, max_results: 100, context: true, tags: true
+    });
+  } catch (error) {
+    const details = safeCloudinaryError(error);
+    const wrapped = new Error('Cloudinary ' + resourceType + ' resource listing failed: ' +
+      (details.message || details.cloudinary_message || 'No error message returned.'));
+    wrapped.details = details;
+    throw wrapped;
+  }
   return (result.resources || [])
     .filter(resource => Array.isArray(resource.tags) && resource.tags.includes(MEDIA_PUBLISHED_TAG))
     .map(resource => ({
@@ -225,7 +247,11 @@ app.get('/api/media', requireCloudinary, async (req, res) => {
     res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
     res.json({ items: videos.concat(images).sort((a,b) => String(b.created_at).localeCompare(String(a.created_at))) });
   } catch (error) {
-    console.error('Media portfolio listing failed:', error.message);
+    console.error('Media portfolio listing failed:', JSON.stringify({
+      name: error && error.name || null,
+      message: error && error.message || null,
+      details: error && error.details || safeCloudinaryError(error)
+    }));
     res.status(502).json({ error: 'This portfolio is temporarily unavailable.' });
   }
 });
@@ -241,7 +267,11 @@ app.get('/api/media/owner', requireCloudinary, requireOwner, async (req, res) =>
     res.set('Cache-Control', 'no-store');
     res.json({ items: videos.concat(images).sort((a,b) => String(b.created_at).localeCompare(String(a.created_at))), limit: 5 });
   } catch (error) {
-    console.error('Owner media listing failed:', error.message);
+    console.error('Owner media listing failed:', JSON.stringify({
+      name: error && error.name || null,
+      message: error && error.message || null,
+      details: error && error.details || safeCloudinaryError(error)
+    }));
     res.status(502).json({ error: 'Could not load this portfolio section.' });
   }
 });
