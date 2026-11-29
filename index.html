@@ -614,7 +614,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 </style>
 
 <!-- Set this to the exact Render service URL after deployment. Keep secrets out of this file. -->
-<script>window.ART_STYLE_API_BASE = 'https://YOUR-ART-STYLE-BACKEND.onrender.com';</script>
+<script>window.ART_STYLE_API_BASE = 'https://art-style-fref.onrender.com';</script>
 </head>
 <body>
 <nav aria-label="Main navigation"><div class="navin"><div class="nav-left"><button aria-label="Back" class="nav-back" id="navBack" onclick="goBack()" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="ART Style Home" class="logo-btn" onclick="showPage('homePage')" type="button">
@@ -1019,7 +1019,7 @@ onSnapshot(q,snapshot=>{lastSnapshot=snapshot;renderStories(snapshot)},err=>{con
 $('publishForm').addEventListener('submit',async e=>{e.preventDefault();if(!isOwner(currentUser)){$('ownerMsg').textContent='Owner access required.';$('ownerMsg').style.color='#ff8d8d';return}const sendBtn=e.target.querySelector('[type="submit"]');sendBtn.disabled=true;try{await addDoc(collection(db,'stories'),{title:$('storyTitle').value.trim(),description:$('storyDesc').value.trim(),createdAt:serverTimestamp(),createdBy:currentUser.email});$('publishForm').reset();$('ownerMsg').textContent='Story published successfully.';$('ownerMsg').style.color='#a7f3c2'}catch(err){$('ownerMsg').textContent='Could not publish the story. Please try again.';$('ownerMsg').style.color='#ff8d8d'}finally{sendBtn.disabled=false}});
 
 /* ART STYLE Cloudinary media + project manager. Existing Firebase Story logic above is intentionally untouched. */
-const ART_STYLE_API_BASE = (window.ART_STYLE_API_BASE || 'https://YOUR-ART-STYLE-BACKEND.onrender.com').replace(/\/$/, '');
+const ART_STYLE_API_BASE = (window.ART_STYLE_API_BASE || 'https://art-style-fref.onrender.com').replace(/\/$/, '');
 const API_NOT_CONFIGURED = ART_STYLE_API_BASE.includes('YOUR-ART-STYLE-BACKEND');
 const apiUrl = path => ART_STYLE_API_BASE + path;
 async function ownerApi(path, options={}){
