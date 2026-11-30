@@ -1502,6 +1502,7 @@ function renderPublicCategory(items){
 }
 async function loadPublicCategory(category){
  activePublicCategory=category;
+ watchPublicMedia(category);
  document.querySelectorAll('.public-media-tab').forEach(b=>b.classList.toggle('active',b.dataset.publicCategory===category));
  const root=$id('publicMediaGrid');root.innerHTML='<div class="published-empty">Loading portfolio…</div>';
  try{const r=await fetch(apiUrl('/api/media?category='+encodeURIComponent(category)),{cache:'no-store'});const d=await r.json();if(!r.ok)throw new Error(d.error||'Unavailable');renderPublicCategory(d.items||[]);$id('publicMediaStatus').textContent=''}
@@ -1526,7 +1527,6 @@ window.openCapabilityPortfolio=async function(category){
  const heading=$id('videoPortfolioHeading');
  if(heading)heading.innerHTML='Explore <em>'+categories[category].label+' portfolio.</em>';
  openModal('videoPortfolioModal');
- watchPublicMedia(category);
  await loadPublicCategory(category);
 };
 refreshCapabilityPortfolioButtons();
