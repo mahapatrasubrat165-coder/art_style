@@ -633,6 +633,90 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .public-media-play:hover{border-color:#6ceaff;background:#142a40}
 @media(max-width:600px){.capability-actions{gap:7px}.capability-portfolio{padding:0 10px;min-height:32px}.public-media-grid{grid-template-columns:1fr}.media-category-tabs,.public-media-tabs{display:grid;grid-template-columns:1fr 1fr}.media-category-btn,.public-media-tab{min-height:42px}.video-portfolio-modal{width:calc(100vw - 18px);max-height:94vh;padding:16px!important}.video-portfolio-modal .public-media-tabs{top:-16px}}
 
+
+/* ART Style hosting plans — responsive two-card layout */
+.hosting-page{max-width:1040px}
+.hosting-hero{position:relative;overflow:hidden;padding:34px 30px 28px;border:1px solid rgba(245,189,53,.23);border-radius:26px;background:radial-gradient(ellipse at 95% 0%,rgba(154,107,255,.17),transparent 42%),linear-gradient(145deg,#1a1225,#0d0b14 75%);text-align:left}
+.hosting-hero .creative-kicker{margin-bottom:16px}
+.hosting-hero .page-title{font-size:clamp(32px,6vw,58px)}
+.hosting-hero>p{max-width:660px;color:var(--muted);font-size:14px;line-height:1.85;margin-top:15px}
+.hosting-hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.hosting-hero-meta span,.hosting-count{font-size:9px;font-weight:900;letter-spacing:1.25px;color:#d8c9ed;border:1px solid #3d304d;background:#171020;padding:8px 10px;border-radius:999px}
+.hosting-plan-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 17px}
+.hosting-overline{font-size:10px;letter-spacing:1.8px;font-weight:900;color:var(--gold)}
+.hosting-plan-heading h2,.hosting-terms-head h2{font-family:Cinzel,serif;font-size:clamp(23px,4vw,32px);margin-top:5px}
+.hosting-plan-heading h2 em,.hosting-terms-head h2 em{color:var(--gold);font-style:normal}
+.hosting-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hosting-plan-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:20px;border-radius:20px;border:1px solid #352842;background:linear-gradient(150deg,#191222,#0e0b14 76%);box-shadow:inset 0 1px rgba(255,255,255,.035);transition:transform .22s,border-color .22s,box-shadow .22s}
+.hosting-plan-card:hover{transform:translateY(-3px);border-color:#876438;box-shadow:0 15px 35px #0005}
+.hosting-plan-card.is-popular{border-color:rgba(245,189,53,.7);background:radial-gradient(ellipse at 100% 0%,rgba(245,189,53,.13),transparent 50%),linear-gradient(150deg,#21172a,#100c16 78%);box-shadow:0 0 0 1px rgba(245,189,53,.12),0 15px 35px #0004}
+.hosting-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;min-height:25px}
+.hosting-plan-type{font-size:9px;letter-spacing:1.3px;font-weight:900;color:#b9a8d0;text-transform:uppercase}
+.hosting-plan-badge{display:inline-flex;align-items:center;max-width:100%;font-size:8px;line-height:1.35;font-weight:900;letter-spacing:.55px;text-align:right;color:#f5d98e;background:rgba(245,189,53,.1);border:1px solid rgba(245,189,53,.3);border-radius:999px;padding:5px 7px}
+.hosting-plan-card h3{font-size:clamp(14px,2.3vw,19px);line-height:1.3;margin:11px 0 8px;overflow-wrap:anywhere}
+.hosting-price{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;margin:4px 0 3px}
+.hosting-price strong{font-size:clamp(24px,4vw,34px);letter-spacing:-1.2px;color:#fff;font-weight:900}
+.hosting-price span{font-size:10px;color:#b8afc4;font-weight:700}
+.hosting-duration{font-size:10px;color:var(--muted);margin-bottom:16px}
+.hosting-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto}
+.hosting-card-actions button{min-width:0;padding:10px 5px;border-radius:11px;font-size:10px;letter-spacing:.25px}
+.hosting-card-actions .hosting-view{background:#1b1425;border:1px solid #49385d;color:#f4eafa}
+.hosting-card-actions .hosting-buy{background:linear-gradient(135deg,var(--gold),var(--gold2));border:0;color:#160f03;font-weight:900}
+.hosting-setup-hint{font-size:9px;color:#b9afc6;line-height:1.5;margin-top:12px}
+.hosting-setup-hint b{color:#f3d48a}
+.hosting-terms{margin-top:34px;padding:25px;border:1px solid #34283f;border-radius:22px;background:linear-gradient(145deg,#171020,#0d0b13)}
+.hosting-terms-head p{font-size:12px;line-height:1.7;color:var(--muted);margin-top:8px}
+.hosting-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.hosting-terms-grid article{padding:14px;border:1px solid #33273e;border-radius:14px;background:#120e19}
+.hosting-terms-grid b{font-size:12px;color:#f1d28a}
+.hosting-terms-grid p{font-size:11px;line-height:1.7;color:var(--muted);margin-top:6px}
+.hosting-manual-note{display:flex;align-items:flex-start;gap:9px;margin-top:17px;padding:12px 13px;border:1px solid rgba(37,211,102,.24);border-radius:12px;background:rgba(37,211,102,.055);font-size:10px;line-height:1.65;color:#c6e9d3}
+.hosting-manual-note span{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#25d366;margin-top:4px;box-shadow:0 0 10px #25d366}
+.hosting-modal{z-index:2100}
+.hosting-modalbox{width:min(520px,100%);max-height:88dvh;overflow:auto;padding:26px}
+.hosting-modal-kicker{font-size:9px;letter-spacing:1.8px;font-weight:900;color:var(--gold);margin-bottom:10px}
+.hosting-modal-title{font-size:clamp(20px,4vw,26px);line-height:1.25;margin:0 35px 8px 0}
+.hosting-modal-sub{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.hosting-detail-list{display:grid;gap:9px;margin:16px 0}
+.hosting-detail-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;padding-bottom:9px;border-bottom:1px solid #30263a;font-size:11px;line-height:1.6}
+.hosting-detail-row b{color:#e9cf91}
+.hosting-detail-row span{color:#d0c8d8}
+.hosting-modal-price{font-size:26px;font-weight:900;color:#fff;margin:8px 0}
+.hosting-total-box{padding:14px;border:1px solid rgba(245,189,53,.28);border-radius:14px;background:rgba(245,189,53,.06);margin:14px 0}
+.hosting-total-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);padding:5px 0}
+.hosting-total-line strong{color:#fff}
+.hosting-total-line.total{border-top:1px solid #59452b;margin-top:6px;padding-top:11px;color:#f6d58a;font-weight:900}
+.hosting-modal-actions{display:flex;gap:9px;margin-top:16px}
+.hosting-modal-actions button{flex:1;min-width:0}
+.hosting-modal-foot{font-size:10px;color:#a9a0b3;line-height:1.65;margin-top:12px}
+@media(max-width:480px){
+ .hosting-page{padding-left:12px;padding-right:12px}
+ .hosting-hero{padding:22px 17px;border-radius:20px}
+ .hosting-hero>p{font-size:12px}
+ .hosting-hero-meta{gap:6px}
+ .hosting-hero-meta span{font-size:7px;padding:7px}
+ .hosting-plan-grid{gap:9px}
+ .hosting-plan-card{padding:12px 10px;border-radius:16px}
+ .hosting-plan-card h3{font-size:13px;margin-top:9px}
+ .hosting-plan-badge{font-size:7px;padding:4px 5px;letter-spacing:0}
+ .hosting-plan-type{font-size:7px;letter-spacing:.8px}
+ .hosting-price strong{font-size:24px}
+ .hosting-price span,.hosting-duration{font-size:9px}
+ .hosting-card-actions{gap:5px}
+ .hosting-card-actions button{font-size:9px;padding:9px 3px}
+ .hosting-setup-hint{font-size:8px}
+ .hosting-terms{padding:17px 13px}
+ .hosting-terms-grid{gap:8px}
+ .hosting-terms-grid article{padding:10px}
+ .hosting-terms-grid b{font-size:10px}
+ .hosting-terms-grid p{font-size:9px}
+ .hosting-count{font-size:8px;padding:7px}
+ .hosting-detail-row{grid-template-columns:92px minmax(0,1fr);font-size:10px}
+ .hosting-modalbox{padding:22px 17px}
+ .hosting-modal-actions{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.hosting-plan-card{transition:none}}
+
 </style>
 
 <style id="artStyleOwnerWorkspaceStyles">
@@ -867,7 +951,36 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <section class="owner-public-work public-project-directory" aria-labelledby="publicProjectDirectoryTitle"><div class="published-work-head"><div><div class="creative-kicker"><span></span> PROJECT DIRECTORY</div><h3 id="publicProjectDirectoryTitle">Websites &amp; <em>apps.</em></h3><p>Explore projects published by ART Style.</p></div></div><div class="published-video-grid" id="publicProjectLinks"><div class="published-empty">Published projects will appear here.</div></div></section>
 <article class="creative-join-card"><div><div class="creative-kicker"><span></span> DIGITAL PROJECT</div><h2>Have a digital project in mind?</h2><p>Contact ART Style to discuss your website or app requirements.</p></div><div class="webapp-cta-actions" style="max-width:360px"><button class="btn btn-gold" onclick="openModal('clientOrdersModal')" type="button">Client Order &nearrow;</button><button class="btn btn-quiet" onclick="openModal('webAppJoinModal')" type="button">Join as Developer &#8599;</button></div></article>
 </section></div>
-<div class="page-view" id="hostingPage"><section class="page-wrap creative-page hosting-page"><div class="hosting-coming-panel"><div class="hosting-coming-orbit orbit-one"></div><div class="hosting-coming-orbit orbit-two"></div><div class="hosting-coming-core"><img class="hosting-logo" src="logo.png" alt="ART Style logo" decoding="async" onerror="this.onerror=null;this.src='https://artstyleagency.vercel.app/logo.png'"/></div><div class="creative-kicker"><span></span> WEBSITE HOSTING</div><h1 class="page-title">Coming<br><em>Soon.</em></h1><p>We are preparing something for the next chapter. Details will be shared when it is ready.</p><div class="hosting-coming-line"><span></span><b>COMING SOON</b><span></span></div></div></section></div><div class="page-view" id="storyPage">
+<div class="page-view" id="hostingPage">
+<section class="page-wrap creative-page hosting-page">
+  <header class="hosting-hero">
+    <div class="creative-kicker"><span></span> ART STYLE / WEBSITE HOSTING</div>
+    <h1 class="page-title">Hosting that<br><em>keeps you live.</em></h1>
+    <p>Choose a hosting and website-care plan that fits your needs. Select a plan, review its details, and send a manual recharge request directly to our team.</p>
+    <div class="hosting-hero-meta"><span>01 / CHOOSE A PLAN</span><span>02 / REVIEW DETAILS</span><span>03 / SEND REQUEST</span></div>
+  </header>
+  <div class="hosting-plan-heading"><div><span class="hosting-overline">FLEXIBLE HOSTING</span><h2>Find your <em>plan.</em></h2></div><span class="hosting-count">09 PLANS</span></div>
+  <div class="hosting-plan-grid" id="hostingPlanGrid" aria-live="polite"></div>
+  <section class="hosting-terms">
+    <div class="hosting-terms-head"><span class="hosting-overline">PLEASE READ</span><h2>Plan terms &amp; <em>add-ons.</em></h2><p>Clear pricing and service boundaries, before you send a request.</p></div>
+    <div class="hosting-terms-grid">
+      <article><b>Extra updates</b><p>₹70 for one update on Host-Only plans. Active Care plans can add 3 updates for ₹149.</p></article>
+      <article><b>One-time setup</b><p>₹29 is charged only on the first activation of a Care / Plus update plan for repository and auto-deployment setup. It is not charged again on renewals.</p></article>
+      <article><b>Normal updates</b><p>Text edits, contact or address changes, price updates, and replacement of existing images or banners.</p></article>
+      <article><b>Major changes</b><p>Full UI/UX redesigns, theme or colour overhauls, new pages, and custom feature development are quoted separately.</p></article>
+      <article><b>Renewal &amp; expiry</b><p>Renew before expiry to keep the website live. If not renewed, the live website link will be paused until recharge is arranged.</p></article>
+      <article><b>Refund policy</b><p>All hosting and management recharges are non-refundable once activated.</p></article>
+    </div>
+    <p class="hosting-manual-note"><span></span> MANUAL RECHARGE REQUESTS · No online payment or automatic activation. Our team will review your WhatsApp request and confirm the next steps.</p>
+  </section>
+  <div aria-modal="true" class="modal hosting-modal" id="hostingPlanModal" role="dialog" aria-labelledby="hostingModalTitle">
+    <div class="modalbox hosting-modalbox">
+      <button aria-label="Close" class="close-modal" onclick="closeModal('hostingPlanModal')" type="button">×</button>
+      <div id="hostingModalContent"></div>
+    </div>
+  </div>
+</section>
+</div><div class="page-view" id="storyPage">
 <section class="page-wrap creative-page story-page">
   <header class="story-hero">
     <div class="creative-kicker"><span></span> ORIGINAL STORIES. DISTINCT WORLDS.</div>
@@ -2072,6 +2185,69 @@ try{history.replaceState({p:'homePage'},'')}catch(e){}
  if(!('IntersectionObserver' in window))return;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
  document.querySelectorAll('.capability-card,.portfolio-tile,.story-note,.creative-join-card,.agency-intro,.workspace-window,.video-about,.step,.card').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+})();
+</script>
+
+<script>
+(function(){
+  const plans=[
+    {id:'weekly-starter',group:'WEEKLY · 7 DAYS',name:'Weekly Starter',price:49,period:'/ 7 Days',validity:'7 Days (1 Week)',badge:'HOST-ONLY · NO UPDATES',updates:'0 updates included (hosting only)',setup:0,extra:'₹70 per single update, if needed',best:'Short events, college or school projects, demos, and temporary live links.',live:'Active high-speed cloud hosting with an instant live link.',note:'Non-refundable once activated. The link automatically pauses if it is not renewed before expiry.'},
+    {id:'monthly-host',group:'MONTHLY · 30 DAYS',name:'Monthly Host-Only',price:99,period:'/ Month',validity:'30 Days (1 Month)',badge:'NO UPDATES INCLUDED',updates:'0 updates included (pure hosting plan)',setup:0,extra:'₹70 per single update, without an update pipeline',best:'Static websites that do not require content changes during the month.',live:'24/7 active live link with fast global loading.',note:'Non-refundable after recharge activation.'},
+    {id:'monthly-basic',group:'MONTHLY · 30 DAYS',name:'Monthly Basic Care',price:199,period:'/ Month',validity:'30 Days (1 Month)',badge:'3 UPDATES INCLUDED',updates:'Up to 3 normal content updates per month',setup:29,extra:'₹149 for 3 additional updates',best:'Small businesses, portfolios, and local shops needing occasional updates.',live:'24/7 active live website hosting.',note:'Major UI redesigns, theme colour overhauls, or new pages are charged separately. Non-refundable.'},
+    {id:'monthly-pro',group:'MONTHLY · 30 DAYS',name:'Monthly Pro Care',price:299,period:'/ Month',validity:'30 Days (1 Month)',badge:'7 UPDATES · PRIORITY SUPPORT',updates:'Up to 7 normal content updates per month, with faster priority turnaround',setup:29,extra:'₹149 for 3 additional updates',best:'Active businesses and creators updating offers, banners, or sections every week.',live:'24/7 active live website hosting.',note:'Normal content and media updates only. Major UI or layout redesigns are billed separately. Non-refundable.',popular:true},
+    {id:'monthly-plus',group:'MONTHLY · 30 DAYS',name:'Monthly Plus',price:449,period:'/ Month',validity:'30 Days (1 Month)',badge:'15 UPDATES · VIP SUPPORT',updates:'Up to 15 normal content updates per month, with top-priority support',setup:29,extra:'₹149 for 3 additional updates',best:'High-activity brands needing frequent price, catalogue, or content updates throughout the month.',live:'24/7 active live website hosting.',note:'Normal updates only. Full UI redesigns or new features require a separate quotation. Non-refundable.'},
+    {id:'yearly-host',group:'YEARLY · 365 DAYS',name:'Yearly Host-Only',price:999,period:'/ Year',validity:'365 Days (1 Full Year)',badge:'0 UPDATES · BEST VALUE HOSTING',updates:'0 updates included (pure hosting plan)',setup:0,extra:'₹70 per single update, without an update pipeline',best:'Long-term static websites that do not need regular content edits.',live:'Uninterrupted live website hosting for 12 months.',note:'Non-refundable once activated.'},
+    {id:'yearly-basic',group:'YEARLY · 365 DAYS',name:'Yearly Basic Care',price:1999,period:'/ Year',validity:'365 Days (1 Full Year)',badge:'36 UPDATES / YEAR',updates:'36 normal content updates across the year (about 3 per month on average)',setup:29,extra:'₹149 for 3 additional updates',best:'Small businesses wanting worry-free annual hosting with basic monthly maintenance.',live:'Live website hosting for 12 months.',note:'Major UI redesigns, colour theme changes, or new page additions are charged separately. Non-refundable.'},
+    {id:'yearly-pro',group:'YEARLY · 365 DAYS',name:'Yearly Pro Care',price:2999,period:'/ Year',validity:'365 Days (1 Full Year)',badge:'85 UPDATES · PRIORITY SUPPORT',updates:'85 normal content updates across the year (about 7 per month on average), plus priority support',setup:29,extra:'₹149 for 3 additional updates',best:'Growing brands and agencies needing consistent year-round website management.',live:'Live website hosting for 12 months.',note:'Normal content and image updates only. Full UI redesigns are billed separately. Non-refundable.'},
+    {id:'yearly-plus',group:'YEARLY · 365 DAYS',name:'Yearly Plus',price:4499,period:'/ Year',validity:'365 Days (1 Full Year)',badge:'180 UPDATES · VIP SUPPORT',updates:'180 normal content updates across the year (about 15 per month on average), plus VIP priority handling',setup:29,extra:'₹149 for 3 additional updates',best:'High-activity businesses requiring frequent content updates all year without monthly renewal hassle.',live:'Live website hosting for 12 months.',note:'Normal updates only. Major UI or code changes are charged separately. Non-refundable.'}
+  ];
+  const grid=document.getElementById('hostingPlanGrid');
+  const modalContent=document.getElementById('hostingModalContent');
+  if(!grid||!modalContent)return;
+  const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+  function detailRows(p){
+    return [
+      ['Validity',p.validity],['Live website link',p.live],['Included updates',p.updates],
+      ['First-time setup',p.setup? '₹29 one-time repository and auto-deployment setup fee':'₹0 — no setup charge'],
+      ['Extra updates',p.extra],['Best for',p.best],['Important note',p.note]
+    ].map(x=>'<div class="hosting-detail-row"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+  }
+  function openDetails(id){
+    const p=plans.find(x=>x.id===id);if(!p)return;
+    modalContent.innerHTML='<div class="hosting-modal-kicker">'+p.group+' / PLAN DETAILS</div><h2 class="hosting-modal-title" id="hostingModalTitle">'+p.name+'</h2><div class="hosting-modal-price">'+money(p.price)+' <span style="font-size:11px;color:#aaa">'+p.period+'</span></div><div class="hosting-detail-list">'+detailRows(p)+'</div><div class="hosting-modal-foot">All recharges are manually reviewed. No automatic payment or activation is performed through this page.</div>';
+    openModal('hostingPlanModal');
+  }
+  function openBuy(id){
+    const p=plans.find(x=>x.id===id);if(!p)return;
+    const first=p.price+p.setup;
+    const lines='<div class="hosting-total-line"><span>Selected plan</span><strong>'+p.name+'</strong></div><div class="hosting-total-line"><span>Plan price</span><strong>'+money(p.price)+'</strong></div><div class="hosting-total-line"><span>One-time setup'+(p.setup?' (first activation)':'')+'</span><strong>'+money(p.setup)+'</strong></div><div class="hosting-total-line total"><span>First-time total</span><strong>'+money(first)+'</strong></div>';
+    modalContent.innerHTML='<div class="hosting-modal-kicker">MANUAL RECHARGE / REQUEST</div><h2 class="hosting-modal-title" id="hostingModalTitle">Continue with '+p.name+'</h2><p class="hosting-modal-sub">Review the first-time amount before sending your request to ART Style on WhatsApp.</p><div class="hosting-total-box">'+lines+'</div>'+(p.setup?'<p class="hosting-modal-foot">Renewal after the one-time setup is '+money(p.price)+' per '+(p.period.indexOf('Year')>-1?'year':'month')+'. The ₹29 setup fee is not charged again on renewals.</p>':'<p class="hosting-modal-foot">No setup fee applies to this hosting-only plan.</p>')+'<div class="hosting-modal-actions"><button class="btn btn-outline" type="button" onclick="closeModal(\'hostingPlanModal\')">Go Back</button><button class="btn btn-gold" type="button" id="hostingSendRequest">Send Recharge Request ↗</button></div><p class="hosting-modal-foot">This sends a pre-filled WhatsApp message only. Payment, plan activation, and hosting setup are handled manually after our team reviews your request.</p>';
+    document.getElementById('hostingSendRequest').addEventListener('click',function(){
+      const msg=[
+        'Hello ART Style, I want to send a manual website hosting recharge request.',
+        '',
+        'Plan: '+p.name,
+        'Validity: '+p.validity,
+        'Plan price: '+money(p.price),
+        'One-time setup fee: '+money(p.setup)+(p.setup?' (first activation only)':' (not applicable)'),
+        'First-time total: '+money(first),
+        'Included updates: '+p.updates,
+        'Extra update option: '+p.extra,
+        '',
+        'Website URL / current hosting details: (I will share here)',
+        'Request type: (First-time activation / Renewal)',
+        'Please confirm the next steps. Thank you.'
+      ].join('\n');
+      window.open('https://wa.me/918658989103?text='+encodeURIComponent(msg),'_blank','noopener');
+    });
+    openModal('hostingPlanModal');
+  }
+  grid.innerHTML=plans.map(p=>'<article class="hosting-plan-card '+(p.popular?'is-popular':'')+'"><div class="hosting-card-top"><span class="hosting-plan-type">'+p.group+'</span>'+(p.popular?'<span class="hosting-plan-badge">MOST POPULAR</span>':'<span class="hosting-plan-badge">'+p.badge+'</span>')+'</div><h3>'+p.name+'</h3><div class="hosting-price"><strong>'+money(p.price)+'</strong><span>'+p.period+'</span></div><div class="hosting-duration">'+p.validity+'</div><div class="hosting-card-actions"><button class="hosting-view" type="button" data-details="'+p.id+'">VIEW DETAILS</button><button class="hosting-buy" type="button" data-buy="'+p.id+'">BUY ↗</button></div><p class="hosting-setup-hint">'+(p.setup?'<b>First time:</b> '+money(p.price+p.setup)+' total incl. ₹29 setup':'<b>No setup fee.</b>')+'</p></article>').join('');
+  grid.addEventListener('click',function(e){
+    const d=e.target.closest('[data-details]'),b=e.target.closest('[data-buy]');
+    if(d)openDetails(d.dataset.details);
+    if(b)openBuy(b.dataset.buy);
+  });
 })();
 </script>
 </body>
