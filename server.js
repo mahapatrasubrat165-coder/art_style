@@ -174,6 +174,18 @@ const MEDIA_PUBLISHED_TAG = 'artstyle_media_published';
 const MEDIA_CATEGORIES = new Set(['video-editing', 'ai-video', 'image-editing', 'ads-banners']);
 const categoryTag = category => 'artstyle_category_' + category;
 
+// In-process SSE fan-out for live portfolio updates.
+const mediaEventClients = new Map();
+function broadcastMediaChange(category, payload) {
+  const clients = mediaEventClients.get(category);
+  if (!clients) return;
+  const message = 'event: media-changed\\ndata: ' + JSON.stringify(payload) + '\\n\\n';
+  for (const response of clients) {
+    try { response.write(message); } catch (_) { clients.delete(response); }
+  }
+}
+
+
 function safeCloudinaryError(error) {
   const value = error && typeof error === 'object' ? error : { value: String(error) };
   const nested = value.error && typeof value.error === 'object' ? value.error : {};
@@ -234,6 +246,31 @@ app.post('/api/media/signature', requireCloudinary, requireOwner, (req, res) => 
   const signature = cloudinary.utils.api_sign_request(paramsToSign, CLOUD_SECRET);
   res.set('Cache-Control', 'no-store');
   res.json({ cloudName: CLOUD_NAME, apiKey: CLOUD_KEY, timestamp, folder, tags, signature, resource_type: resourceType });
+});
+
+app.get('/api/media/events', (req, res) => {
+  const category = String(req.query.category || '');
+  if (!MEDIA_CATEGORIES.has(category)) return res.status(400).end();
+  res.status(200);
+  res.set({
+    'Content-Type': 'text/event-stream; charset=utf-8',
+    'Cache-Control': 'no-cache, no-transform',
+    'Connection': 'keep-alive',
+    'X-Accel-Buffering': 'no'
+  });
+  res.flushHeaders();
+  res.write('retry: 3000\\n\\n');
+  let clients = mediaEventClients.get(category);
+  if (!clients) { clients = new Set(); mediaEventClients.set(category, clients); }
+  clients.add(res);
+  const heartbeat = setInterval(() => {
+    if (!res.destroyed) res.write(': keep-alive\\n\\n');
+  }, 20000);
+  req.on('close', () => {
+    clearInterval(heartbeat);
+    clients.delete(res);
+    if (clients.size === 0) mediaEventClients.delete(category);
+  });
 });
 
 app.get('/api/media', requireCloudinary, async (req, res) => {
@@ -351,6 +388,7 @@ app.delete('/api/media', requireCloudinary, requireOwner, async (req, res) => {
     if (result.result !== 'ok' && result.result !== 'not found') {
       return res.status(502).json({ error: 'Cloudinary could not delete this portfolio item.' });
     }
+    broadcastMediaChange(category, { action: 'deleted', public_id: publicId, resource_type: resourceType, at: new Date().toISOString() });
     res.json({ ok: true, result: result.result });
   } catch (error) {
     console.error('Media deletion failed:', error.message);
