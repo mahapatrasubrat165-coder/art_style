@@ -1353,6 +1353,23 @@ const categories={
  'ads-banners':{label:'Ads & Banners',desc:'Promotional video ads, campaign graphics and banners.',accept:'image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime',resource:'mixed',hint:'Select up to ten image or video files.'}
 };
 let activeOwnerCategory='video-editing',activePublicCategory='video-editing',ownerMediaItems=[];
+let publicMediaEvents=null;
+function watchPublicMedia(category){
+ if(publicMediaEvents){publicMediaEvents.close();publicMediaEvents=null;}
+ try{
+  publicMediaEvents=new EventSource(apiUrl('/api/media/events?category='+encodeURIComponent(category)));
+  publicMediaEvents.addEventListener('media-changed',event=>{
+   let change;try{change=JSON.parse(event.data)}catch(_){return}
+   if(change.action==='deleted'&&activePublicCategory===category){
+    const root=$id('publicMediaGrid');
+    if(root)root.querySelectorAll('video').forEach(video=>{video.pause();video.removeAttribute('src');video.load()});
+    loadPublicCategory(category);
+   }
+  });
+  publicMediaEvents.onerror=()=>{}; // EventSource reconnects automatically.
+ }catch(error){console.warn('Live portfolio updates are unavailable:',error)}
+}
+
 
 let activeProjectKind='Website';
 function setProjectKind(kind){
@@ -1509,6 +1526,7 @@ window.openCapabilityPortfolio=async function(category){
  const heading=$id('videoPortfolioHeading');
  if(heading)heading.innerHTML='Explore <em>'+categories[category].label+' portfolio.</em>';
  openModal('videoPortfolioModal');
+ watchPublicMedia(category);
  await loadPublicCategory(category);
 };
 refreshCapabilityPortfolioButtons();
