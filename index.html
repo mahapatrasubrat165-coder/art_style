@@ -5,18 +5,18 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#08070c" name="theme-color"/>
 <meta content="ART Style Agency &mdash; Online creative services, video editing, digital design, web development and creative production." name="description"/>
-<meta content="ART Intelligence" property="og:site_name"/>
-<meta content="ART Intelligence" name="application-name"/>
-<meta content="ART Intelligence" name="apple-mobile-web-app-title"/>
+<meta content="ART Style" property="og:site_name"/>
+<meta content="ART Style" name="application-name"/>
+<meta content="ART Style" name="apple-mobile-web-app-title"/>
 
 <link href="https://artstyleagency.vercel.app/" rel="canonical"/>
-<meta content="ART Intelligence — Creative Studio &amp; Digital Services" property="og:title"/>
+<meta content="ART Style Agency — Creative Studio &amp; Digital Services" property="og:title"/>
 <meta content="An online creative agency delivering video editing, digital design, web development and creative production." property="og:description"/>
 <meta content="https://artstyleagency.vercel.app/logo.png" property="og:image"/>
 <meta content="website" property="og:type"/>
 <meta content="https://artstyleagency.vercel.app/" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<title>ART Intelligence — Creative Studio &amp; Digital Services</title>
+<title>ART Style Agency — Creative Studio &amp; Digital Services</title>
 <link href="/logo.png" rel="icon" sizes="48x48" type="image/png"/>
 <link href="/site.webmanifest" rel="manifest"/>
 <link href="/logo.png" rel="icon" sizes="192x192" type="image/png"/>
@@ -65,7 +65,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,7,12,.88);backdrop-filter
 .brand-title{font-family:Cinzel,serif;font-weight:900;font-size:clamp(16px,3vw,22px);letter-spacing:.2px;background:linear-gradient(100deg,#fff 15%,var(--gold) 62%,#b58aff);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .nav-actions{display:flex;gap:8px}.round-btn{width:42px;height:42px;border:1px solid #352b43;border-radius:14px;background:#14101b;color:#fff;display:grid;place-items:center;transition:.2s}.round-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
 .svg-icon{width:20px;height:20px;fill:currentColor;display:block}
-.page-view{display:none;min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px);padding-bottom:48px;will-change:transform,opacity,filter;transform-origin:center top}
+.page-view{overflow-x:clip;display:none;min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px);padding-bottom:48px;will-change:transform,opacity,filter;transform-origin:center top}
 .page-view.active-page{display:block;animation:pageCinematicOpen .78s cubic-bezier(.22,1,.36,1) both}
 .page-view.active-page.page-back-anim{animation:pageCinematicBack .72s cubic-bezier(.22,1,.36,1) both}
 .page-view.active-page .back-btn{animation:badgePopIn .45s cubic-bezier(.16,1,.3,1) .05s both}
@@ -147,11 +147,11 @@ footer{max-width:1000px;margin:0 auto;padding:22px 20px 35px;color:#777181;font-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page-view.active-page,.page-view.active-page.page-back-anim,.page-view.active-page .back-btn,.page-view.active-page .page-title,.page-view.active-page .hero,.page-view.active-page .card-grid .card,.page-view.active-page .contact-banner,.page-view.active-page .embedded-as-section,.btn,.action-btn,.round-btn{transition:none!important}}
 
 
-/* service icons */
+
 .ico{--c:var(--gold);--bg:#241535;position:relative;display:block;width:34px;height:34px;flex:none;color:var(--c);transition:transform .35s cubic-bezier(.16,1,.3,1)}
 .ico i,.ico b{position:absolute;display:block;font-style:normal;font-weight:400}
 .card:hover .shape-box>.ico{transform:translateY(-1px) scale(1.07)}
-/* hosting: cloud + two servers */
+
 .ico-host .h-cloud{left:4px;top:10px;width:26px;height:9px;border-radius:5px;background:#ffc23f;filter:drop-shadow(0 0 5px rgba(245,189,53,.45))}
 .ico-host .h-cloud::before,.ico-host .h-cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
 .ico-host .h-cloud::before{width:12px;height:12px;left:4px;top:-6px}
@@ -164,7 +164,7 @@ footer{max-width:1000px;margin:0 auto;padding:22px 20px 35px;color:#777181;font-
 .ico-host .h-srv::before{content:"";position:absolute;left:2px;top:50%;width:9px;height:1px;margin-top:-.5px;background:currentColor;opacity:.55}
 .ico-host .h-srv::after{content:"";position:absolute;right:2px;top:50%;width:2px;height:2px;margin-top:-1px;border-radius:50%;background:#6d5a85;transition:background .25s,box-shadow .25s}
 .ico-host .h-srv.on::after{background:var(--green);box-shadow:0 0 6px var(--green)}
-/* website: browser window */
+
 .ico-web .w-win{left:0;top:2px;width:34px;height:30px;border:2px solid currentColor;border-radius:7px;overflow:hidden;background:var(--bg)}
 .ico-web .w-bar{left:0;top:0;right:0;height:7px;border-bottom:2px solid currentColor}
 .ico-web .w-bar::before{content:"";position:absolute;left:3px;top:1px;width:2px;height:2px;border-radius:50%;background:currentColor;box-shadow:4px 0 currentColor,8px 0 currentColor}
@@ -172,14 +172,14 @@ footer{max-width:1000px;margin:0 auto;padding:22px 20px 35px;color:#777181;font-
 .ico-web .w-l1,.ico-web .w-l2{left:3px;height:2px;border-radius:2px;background:currentColor;transition:width .6s cubic-bezier(.16,1,.3,1)}
 .ico-web .w-l1{top:19px;width:50%}.ico-web .w-l2{top:23px;width:32%;opacity:.6}
 .ico-web.on .w-l1{width:88%}.ico-web.on .w-l2{width:68%}
-/* app: phone with tiles */
+
 .ico-app .a-body{left:7px;top:0;width:20px;height:34px;border:2px solid currentColor;border-radius:7px;background:var(--bg)}
 .ico-app .a-body::before{content:"";position:absolute;top:2px;left:50%;width:6px;height:2px;margin-left:-3px;border-radius:2px;background:currentColor;opacity:.7}
 .ico-app .a-body::after{content:"";position:absolute;bottom:2px;left:50%;width:8px;height:2px;margin-left:-4px;border-radius:2px;background:currentColor;opacity:.45}
 .ico-app .a-t{width:6px;height:6px;border-radius:2px;background:#6d5a85;transition:background .3s,transform .3s,box-shadow .3s}
 .ico-app .a-t1{left:2px;top:8px}.ico-app .a-t2{left:8px;top:8px}.ico-app .a-t3{left:2px;top:15px}.ico-app .a-t4{left:8px;top:15px}
 .ico-app .a-t.on{background:var(--gold);transform:scale(1.2);box-shadow:0 0 7px rgba(245,189,53,.75)}
-/* combined website + app (home card) */
+
 .ico-combo .ico-web{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(.82)}
 .ico-combo .ico-app{position:absolute;right:-1px;bottom:-1px;transform-origin:100% 100%;transform:scale(.6)}
 .ico-combo .ico-app .a-body{box-shadow:0 0 0 3px var(--bg)}
@@ -187,9 +187,9 @@ footer{max-width:1000px;margin:0 auto;padding:22px 20px 35px;color:#777181;font-
 @keyframes icoShimmer{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.ico,.ico *,.ico *::before,.ico *::after{animation:none!important;transition:none!important}}
 
-/* tap feedback: no default blue flash on clickable cards */
+
 *{-webkit-tap-highlight-color:transparent}
-/* page transition: logo overlay */
+
 .page-curtain{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;pointer-events:none;visibility:hidden;opacity:0;background:radial-gradient(circle at 50% 46%,#2a1646 0,#0d0916 46%,#08070c 100%)}
 .curtain-logo{position:relative;width:132px;height:132px;display:grid;place-items:center}
 .curtain-logo img{width:100px;height:100px;object-fit:cover;border-radius:50%;background:#000;box-shadow:0 0 28px rgba(154,107,255,.5),0 0 0 2px rgba(245,189,53,.35)}
@@ -197,7 +197,7 @@ footer{max-width:1000px;margin:0 auto;padding:22px 20px 35px;color:#777181;font-
 .page-curtain.on .curtain-logo img{animation:curtainPop .45s cubic-bezier(.16,1,.3,1) both}
 @keyframes curtainSpin{to{transform:rotate(360deg)}}
 @keyframes curtainPop{0%{opacity:0;transform:scale(.55) rotate(-12deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
-/* service icons on the video page */
+
 .icon{--tile:#241535;width:46px;height:46px;border-radius:14px;background:var(--tile);border:1px solid #50306c;color:var(--gold);display:grid;place-items:center;margin-bottom:14px}
 .sv{position:relative;display:block;width:26px;height:26px}
 .sv i{position:absolute;display:block}
@@ -235,7 +235,7 @@ footer{max-width:1000px;margin:0 auto;padding:22px 20px 35px;color:#777181;font-
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .nav-actions{flex:none}.brand-title{min-width:0;overflow:hidden;text-overflow:ellipsis}
 
-/* ===== ART STYLE / NEXT LEVEL VISUAL SYSTEM ===== */
+
 :root{
  --bg:#05060a;--panel:#0b0e15;--panel2:#101522;--line:rgba(177,195,226,.14);
  --gold:#62eaff;--gold2:#427dff;--muted:#a0a8b8;--text:#f5f7fb;
@@ -268,7 +268,7 @@ footer{border-top-color:rgba(164,187,226,.13);color:#778397}
 .social-links a{border-color:rgba(164,187,226,.17)}
 .social-links a:hover{border-color:var(--mmd-cyan);color:#a6f3ff}
 
-/* Shared creative page shell */
+
 .creative-page{max-width:1120px;padding-top:24px}
 .creative-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:38px}
 .creative-topbar .back-btn{margin:0}
@@ -380,7 +380,7 @@ footer{border-top-color:rgba(164,187,226,.13);color:#778397}
 .creative-join-card{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:35px;padding:30px;border:1px solid rgba(114,167,255,.22);border-radius:17px;background:linear-gradient(110deg,rgba(34,76,135,.18),rgba(120,63,159,.1),rgba(14,18,28,.7))}
 .creative-join-card h2{font-size:25px;line-height:1.1;letter-spacing:-.05em;margin:14px 0 8px}.creative-join-card p{font-size:11px;max-width:430px}
 
-/* Story archive */
+
 .story-edition{color:#77869d;font:8px monospace;letter-spacing:.15em}
 .story-hero{position:relative;padding:25px 0 22px;border-bottom:1px solid var(--line)}
 .story-hero .page-title{margin:22px 0 15px}
@@ -474,7 +474,7 @@ footer{border-top-color:rgba(164,187,226,.13);color:#778397}
 }
 
 
-/* ===== v4: calm, app-like, mobile-light ===== */
+
 :root{--gold:#f5bd35;--gold2:#ff9b38;--flow:linear-gradient(100deg,#ffe38f 0%,#f5bd35 16%,#ff9b38 30%,#e8559e 46%,#9a6bff 62%,#4d93ff 80%,#5beeff 100%)}
 nav{backdrop-filter:blur(10px);padding:10px 16px}
 .nav-left{display:flex;align-items:center;gap:10px;min-width:0}
@@ -482,16 +482,16 @@ nav{backdrop-filter:blur(10px);padding:10px 16px}
 .nav-back.show{display:grid}.nav-back:active{background:rgba(245,189,53,.15);color:#ffd77a}
 .nav-back svg,.back-btn svg,.close-modal svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .logo-mark{border:1.5px solid var(--gold);box-shadow:0 0 14px rgba(245,189,53,.3);animation:none}
-/* slow colour spread */
+
 .flowtext,.brand-title,.hero h1,.creative-page .page-title em,.creative-section-head h2 em,.workspace-heading h2 em,.video-about h2 em,.story-note p em,.story-empty-state h3 em{background-image:var(--flow);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:spread 22s ease-in-out infinite alternate}
 @keyframes spread{from{background-position:0 0}to{background-position:100% 0}}
 .brand-title{transition:opacity .18s}.brand-title.swap{opacity:0}
-/* page open: plain app-style fade, no slide / blur / cascade */
+
 .page-view,.page-view.active-page{will-change:auto}
 .page-view.active-page,.page-view.active-page.page-back-anim{animation:appOpen .2s ease-out backwards}
 .page-view.active-page .back-btn,.page-view.active-page .page-title,.page-view.active-page .hero,.page-view.active-page .card-grid .card:nth-child(n),.page-view.active-page .contact-banner,.page-view.active-page .embedded-as-section{animation:none}
 @keyframes appOpen{from{opacity:0;transform:scale(.992)}}
-/* splash (first load only, pure CSS, self-hiding) */
+
 .page-curtain{visibility:visible;opacity:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#07060d;animation:splashOut .45s ease 1.15s forwards}
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
 .curtain-logo{width:120px;height:120px}.curtain-logo img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 40px rgba(245,189,53,.25);animation:curtainPop .5s cubic-bezier(.16,1,.3,1) both}
@@ -500,7 +500,7 @@ nav{backdrop-filter:blur(10px);padding:10px 16px}
 @keyframes cpRipple{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.5);opacity:0}}
 .curtain-word{font:800 14px Cinzel,serif;letter-spacing:.5em;padding-left:.5em;background:var(--flow);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordIn .6s .2s ease-out both}
 @keyframes wordIn{from{opacity:0}}
-/* buttons */
+
 .btn-gold,.btn-spectrum,.action-btn.gold{background:linear-gradient(110deg,#ffd45f,#f5a623 60%,#ff8d2b);color:#1a1002;text-shadow:none;box-shadow:0 6px 20px rgba(245,166,35,.18)}
 .btn-gold:hover,.btn-spectrum:hover{box-shadow:0 10px 26px rgba(245,166,35,.3)}
 .btn-quiet,.btn-outline{background:rgba(255,255,255,.03);border:1px solid rgba(164,187,226,.22);color:#dbe3f1}
@@ -515,7 +515,7 @@ nav{backdrop-filter:blur(10px);padding:10px 16px}
 .capability-card:hover,.portfolio-tile:hover,.story-library-grid .story-card:hover{border-color:rgba(245,189,53,.4)}
 .capability-featured{background:linear-gradient(130deg,rgba(32,38,58,.8),#0b101a 72%)}
 .card:hover{border-color:rgba(245,189,53,.4);box-shadow:0 14px 36px rgba(0,0,0,.35)}
-/* home in the new editorial style */
+
 .hero{position:relative;text-align:left;padding:30px 0 44px}
 .hero::before,.hero::after{content:"";position:absolute;pointer-events:none;border-radius:50%;border:1px solid rgba(245,189,53,.22);width:360px;height:130px;right:-150px;top:10px;transform:rotate(-24deg);animation:orbit-drift 48s linear infinite}
 .hero::after{border-color:rgba(122,140,255,.2);width:300px;height:200px;top:30px;transform:rotate(40deg);animation-direction:reverse}
@@ -535,7 +535,7 @@ nav{backdrop-filter:blur(10px);padding:10px 16px}
 .workspace-foot,.story-hero-footer,.video-hero-index,.video-proofline,.video-about-bottom,.workspace-toolbar{flex-wrap:wrap;gap:6px 14px}
 .capability-card p,.creative-section-head>p,.creative-join-card p,.video-about>p,.story-hero>p,.story-library-grid .story-card p{font-size:13px}
 .timeline-cursor{animation:scrub 10s linear infinite}@keyframes scrub{from{left:3%}to{left:97%}}
-/* web & app mock (no logo) */
+
 .web-stage{display:grid;place-items:center}
 .mock-browser{position:relative;z-index:2;width:290px;border:1px solid rgba(164,187,226,.25);border-radius:14px;background:#0a0f1a;box-shadow:0 26px 60px rgba(0,0,0,.5);animation:core-float 8s ease-in-out infinite}
 .mb-bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(164,187,226,.14)}.mb-bar i{width:8px;height:8px;border-radius:50%;background:#536176}.mb-bar i:first-child{background:#ff7a7a}.mb-bar i:nth-child(2){background:#f5bd35}.mb-bar i:nth-child(3){background:#55d6ad}
@@ -546,7 +546,7 @@ nav{backdrop-filter:blur(10px);padding:10px 16px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:30px 0 70px}
 .step{padding:20px 16px;border:1px solid rgba(164,187,226,.14);border-radius:15px;background:#0c1019}
 .step b{display:block;font:800 26px "Plus Jakarta Sans",sans-serif;color:var(--gold);margin-bottom:8px}.step span{font-size:13px;color:#a0aabc;line-height:1.6}
-/* close + back buttons */
+
 .close-modal{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;padding:0;font-size:0;line-height:0;color:#cfd6e4;background:rgba(255,255,255,.05);border:1px solid rgba(164,187,226,.2);transition:background .2s,color .2s;z-index:3}
 .close-modal:hover,.close-modal:active{background:rgba(245,189,53,.14);color:#ffd77a}
 .back-btn.icon-back{width:38px;height:38px;border-radius:12px;padding:0!important;margin:0!important;display:inline-grid;place-items:center;font-size:0!important;line-height:0;background:rgba(255,255,255,.05);border:1px solid rgba(164,187,226,.2);color:#e6ebf5;box-shadow:none}
@@ -554,7 +554,7 @@ nav{backdrop-filter:blur(10px);padding:10px 16px}
 .modalbox .back-btn.icon-back{position:absolute;top:14px;left:14px;z-index:3}
 .modalbox:has(.back-btn){padding-top:66px}.modalbox h2{padding-right:44px}
 .side-drawer{padding-top:66px}.side-drawer .close-modal{position:absolute!important;top:14px!important;right:14px!important;margin:0!important}
-/* modals */
+
 .modal.show{display:flex}.modal{backdrop-filter:blur(4px)}
 .modalbox{margin:auto;overflow:hidden;background:linear-gradient(150deg,#12172a,#0a0c14);border:1px solid rgba(164,187,226,.2);box-shadow:inset 0 1px 0 rgba(245,189,53,.35),0 24px 80px rgba(0,0,0,.6)}
 .modal.show .modalbox{animation:mbIn .22s ease-out both}
@@ -565,13 +565,13 @@ nav{backdrop-filter:blur(10px);padding:10px 16px}
 @media(max-width:760px){.steps{grid-template-columns:1fr 1fr}.mock-browser{width:230px}.mock-phone{right:6%;width:70px;height:132px}.stage-glow{filter:none;opacity:.16}nav{backdrop-filter:none;background:rgba(5,6,10,.97)}.hero::before,.hero::after{display:none}}
 @media(prefers-reduced-motion:reduce){.flowtext,.brand-title,.hero h1,em,.hero::before,.hero::after,.mock-browser,.mock-phone,.timeline-cursor{animation:none!important}}
 
-/* ===== v5: colour grading back — spreading gradients on text, buttons, borders ===== */
+
 :root{--spec:linear-gradient(100deg,#2fd0ff 0%,#3d7bff 24%,#8f5bff 46%,#e34bdb 66%,#ff9b38 84%,#f5bd35 100%);--flow:linear-gradient(100deg,#5beeff 0%,#3d86ff 22%,#8f5bff 44%,#e34bdb 64%,#ff9b38 82%,#f5bd35 100%);--btn:linear-gradient(110deg,#2f86ff 0%,#7a5cff 34%,#e8559e 68%,#ff9b38 100%)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px 420px at 8% 4%,rgba(47,134,255,.18),transparent 70%),radial-gradient(460px 380px at 96% 22%,rgba(255,155,56,.11),transparent 70%),radial-gradient(520px 420px at 30% 100%,rgba(143,91,255,.14),transparent 70%)}
 body{position:relative;isolation:isolate}
 .flowtext,.brand-title,.hero h1,.creative-page .page-title em,.creative-section-head h2 em,.workspace-heading h2 em,.video-about h2 em,.story-note p em,.story-empty-state h3 em{animation-duration:13s}
 nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--spec);opacity:.55}
-/* buttons: colour keeps spreading */
+
 .btn-gold,.btn-spectrum,.action-btn.gold{background:var(--btn);background-size:300% 100%;color:#fff;font-weight:800;text-shadow:0 1px 3px rgba(0,0,30,.45);border:0;box-shadow:0 8px 24px rgba(91,92,255,.28);animation:spread 9s ease-in-out infinite alternate}
 .btn-gold:hover,.btn-spectrum:hover,.action-btn.gold:hover{box-shadow:0 12px 30px rgba(143,91,255,.4);filter:saturate(1.15)}
 .btn-quiet,.btn-outline{color:#fff;border:1px solid transparent;background:linear-gradient(#0d111b,#0d111b) padding-box,var(--spec) border-box;background-size:auto,300% 100%;animation:spreadB 12s ease-in-out infinite alternate}
@@ -579,7 +579,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .card-grid .card .btn{background:linear-gradient(#0d111b,#0d111b) padding-box,var(--spec) border-box;background-size:auto,300% 100%;border:1px solid transparent;color:#fff;border-radius:999px;padding:11px 18px;animation:spreadB 12s ease-in-out infinite alternate;box-shadow:none}
 .card-grid .card:hover .btn,.card-grid .card .btn:hover{background:var(--btn);background-size:300% 100%;color:#fff;text-shadow:0 1px 3px rgba(0,0,30,.4);animation:spread 9s ease-in-out infinite alternate;border-color:transparent}
 .capability-link{color:#fff}.capability-link span{background:var(--spec);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
-/* cards, labels, borders */
+
 .section-label{background:var(--spec);-webkit-background-clip:text;background-clip:text;color:transparent}
 .creative-kicker{color:#c3cfe8}.creative-kicker>span{background:var(--spec)}
 .eyebrow{color:#eaf0ff;border:1px solid transparent;background:linear-gradient(#10131d,#10131d) padding-box,var(--spec) border-box}
@@ -599,18 +599,18 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .mock-phone{border-color:#8f5bff}.mock-phone i:last-child{background:#ff9b38}
 @media(prefers-reduced-motion:reduce){.btn-gold,.btn-spectrum,.action-btn.gold,.btn-quiet,.btn-outline,.card-grid .card .btn{animation:none!important}}
 
-/* v6: one-line title + logo inside mock screens */
+
 .hero h1{white-space:nowrap;font-size:clamp(22px,7.6vw,84px);letter-spacing:-.05em}
 .mb-hero{display:grid;place-items:center}.mb-hero img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.35),0 8px 22px rgba(0,0,0,.35)}
 .mock-phone span{display:grid;place-items:center;height:40px}.mock-phone span img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}
 @media(max-width:760px){.mb-hero img{width:52px;height:52px}.mock-phone span{height:36px}.mock-phone span img{width:26px;height:26px}}
 
-/* v7: title in the original serif structure (centered, one line, white-gold-lavender) */
+
 .hero{text-align:center}
 .hero h1{font-family:Cinzel,serif;font-weight:900;letter-spacing:-.5px;line-height:1.13;white-space:nowrap;font-size:clamp(22px,8.2vw,64px);background-image:linear-gradient(100deg,#fff 0%,#f5bd35 30%,#ffd98a 46%,#b58aff 72%,#fff 100%);background-size:300% 100%}
 .hero p{margin:18px auto 0}.hero-actions{justify-content:center}
 
-/* ART STYLE categorized portfolio */
+
 .stage-logo{position:absolute;z-index:4;width:88px;height:88px;object-fit:contain;border-radius:50%;transform:rotate(-28deg);filter:drop-shadow(0 0 16px rgba(255,255,255,.35));animation:stage-logo-float 5s ease-in-out infinite}
 @keyframes stage-logo-float{0%,100%{translate:0 0;scale:1}50%{translate:0 -7px;scale:1.04}}
 .media-category-tabs,.public-media-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
@@ -638,7 +638,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 @media(max-width:600px){.capability-actions{gap:7px}.capability-portfolio{padding:0 10px;min-height:32px}.public-media-grid{grid-template-columns:1fr}.media-category-tabs,.public-media-tabs{display:grid;grid-template-columns:1fr 1fr}.media-category-btn,.public-media-tab{min-height:42px}.video-portfolio-modal{width:calc(100vw - 18px);max-height:94vh;padding:16px!important}.video-portfolio-modal .public-media-tabs{top:-16px}}
 
 
-/* ART Style hosting plans — responsive two-card layout */
+
 .hosting-page{max-width:1040px}
 .hosting-hero{position:relative;overflow:hidden;padding:34px 30px 28px;border:1px solid rgba(245,189,53,.23);border-radius:26px;background:radial-gradient(ellipse at 95% 0%,rgba(154,107,255,.17),transparent 42%),linear-gradient(145deg,#1a1225,#0d0b14 75%);text-align:left}
 .hosting-hero .creative-kicker{margin-bottom:16px}
@@ -650,11 +650,11 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .hosting-overline{font-size:10px;letter-spacing:1.8px;font-weight:900;color:var(--gold)}
 .hosting-plan-heading h2,.hosting-terms-head h2{font-family:Cinzel,serif;font-size:clamp(23px,4vw,32px);margin-top:5px}
 .hosting-plan-heading h2 em,.hosting-terms-head h2 em{color:var(--gold);font-style:normal}
-.hosting-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hosting-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hosting-plan-grid.is-single,.hosting-plan-grid .hosting-plan-card:last-child:nth-child(odd){grid-template-columns:1fr}.hosting-plan-grid.is-single{grid-template-columns:1fr}.hosting-plan-grid .hosting-plan-card:last-child:nth-child(odd){grid-column:1/-1}
 .hosting-plan-card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:20px;border-radius:20px;border:1px solid #352842;background:linear-gradient(150deg,#191222,#0e0b14 76%);box-shadow:inset 0 1px rgba(255,255,255,.035);transition:transform .22s,border-color .22s,box-shadow .22s}
 .hosting-plan-card:hover{transform:translateY(-3px);border-color:#876438;box-shadow:0 15px 35px #0005}
 .hosting-plan-card.is-popular{border-color:rgba(245,189,53,.7);background:radial-gradient(ellipse at 100% 0%,rgba(245,189,53,.13),transparent 50%),linear-gradient(150deg,#21172a,#100c16 78%);box-shadow:0 0 0 1px rgba(245,189,53,.12),0 15px 35px #0004}
-.hosting-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;min-height:25px}
+.hosting-card-top{flex-wrap:wrap;display:flex;align-items:flex-start;justify-content:space-between;gap:7px;min-height:25px}
 .hosting-plan-type{font-size:9px;letter-spacing:1.3px;font-weight:900;color:#b9a8d0;text-transform:uppercase}
 .hosting-plan-badge{display:inline-flex;align-items:center;max-width:100%;font-size:8px;line-height:1.35;font-weight:900;letter-spacing:.55px;text-align:right;color:#f5d98e;background:rgba(245,189,53,.1);border:1px solid rgba(245,189,53,.3);border-radius:999px;padding:5px 7px}
 .hosting-plan-card h3{font-size:clamp(14px,2.3vw,19px);line-height:1.3;margin:11px 0 8px;overflow-wrap:anywhere}
@@ -674,8 +674,6 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .hosting-terms-grid article{padding:14px;border:1px solid #33273e;border-radius:14px;background:#120e19}
 .hosting-terms-grid b{font-size:12px;color:#f1d28a}
 .hosting-terms-grid p{font-size:11px;line-height:1.7;color:var(--muted);margin-top:6px}
-.hosting-manual-note{display:flex;align-items:flex-start;gap:9px;margin-top:17px;padding:12px 13px;border:1px solid rgba(37,211,102,.24);border-radius:12px;background:rgba(37,211,102,.055);font-size:10px;line-height:1.65;color:#c6e9d3}
-.hosting-manual-note span{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#25d366;margin-top:4px;box-shadow:0 0 10px #25d366}
 .hosting-modal{z-index:2100}
 .hosting-modalbox{width:min(520px,100%);max-height:88dvh;overflow:auto;padding:26px}
 .hosting-modal-kicker{font-size:9px;letter-spacing:1.8px;font-weight:900;color:var(--gold);margin-bottom:10px}
@@ -734,7 +732,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .as-video-player{background:#03060b}.as-video-player video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#03060b}.as-video-controls{padding:10px 11px 11px;background:linear-gradient(100deg,#0c1524,#111126 55%,#1b1025);border-top:1px solid rgba(120,160,255,.16)}.as-video-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.as-video-play,.as-video-full{border:1px solid rgba(127,160,255,.24);border-radius:8px;background:#111c2c;color:#d9f7ff;padding:6px 9px;font-size:10px;font-weight:900}.as-video-time{font:10px ui-monospace,monospace;color:#a9bbd5;font-variant-numeric:tabular-nums}.as-video-seek{display:block;width:100%;height:8px;margin:0;border-radius:99px;appearance:none;-webkit-appearance:none;outline:none;background:linear-gradient(90deg,#54efff 0%,#4388ff 32%,#a66aff 62%,#e34bdb 82%,#ff9b52 100%);box-shadow:0 0 13px rgba(100,130,255,.16);cursor:pointer}.as-video-seek::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #8c78ff;box-shadow:0 0 0 3px rgba(86,239,255,.15)}.as-video-seek::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid #8c78ff;box-shadow:0 0 0 3px rgba(86,239,255,.15)}.as-video-controls-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
 </style>
 <style id="artStyleLogoAndUploadPolish">
-/* ===== Logo placements (every animated slot) ===== */
+
 .stage-core .stage-logo{top:50%;left:50%;width:104px;height:104px;margin:-52px 0 0 -52px;object-fit:cover;background:#0a0f1a;border:2px solid rgba(245,189,53,.85);box-shadow:0 0 0 7px rgba(255,255,255,.07),0 0 34px rgba(245,189,53,.45),0 0 64px rgba(120,100,255,.35)}
 .canvas-logo{position:absolute;z-index:3;left:50%;top:44%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;object-fit:cover;background:#0a0f1a;border:2px solid rgba(245,189,53,.8);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 0 30px rgba(245,189,53,.4);animation:stage-logo-float 5s ease-in-out infinite}
 .portfolio-logo{position:absolute;z-index:3;left:13px;top:11px;width:34px;height:34px;border-radius:50%;object-fit:cover;background:#0a0f1a;border:1.5px solid rgba(245,189,53,.75);box-shadow:0 0 14px rgba(245,189,53,.35)}
@@ -748,7 +746,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
  .canvas-logo{width:66px;height:66px;margin:-33px 0 0 -33px}
  .frame-front>.story-logo{width:80px;height:80px}
 }
-/* ===== Owner workspace: section cards + easy upload ===== */
+
 .owner-steps{display:flex;align-items:center;gap:8px;margin:4px 0 12px;font-size:11px;color:#9eacc1;flex-wrap:wrap}
 .owner-steps span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .owner-steps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(110deg,#58eaff,#4388ff 55%,#a66aff);color:#061018;font-size:11px}
@@ -783,14 +781,13 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .sel-meta small{font-size:10.5px;color:#8f9db3}
 .sel-remove{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,141,141,.35);background:rgba(255,141,141,.1);color:#ff9d9d;font-size:18px;line-height:1}
 @media(max-width:560px){.owner-tab-panel .media-section-cards{grid-template-columns:1fr 1fr}}
-/* ===== Scroll reveal (added by JS only) ===== */
+
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.canvas-logo{animation:none}}
 </style>
 
 
-<!-- Set this to the exact Render service URL after deployment. Keep secrets out of this file. -->
 <script>window.ART_STYLE_API_BASE = 'https://art-style-fref.onrender.com';</script>
 <style id="artStyleCustomPortfolioPlayer">
 .public-media-art{position:relative;display:block;width:100%;min-height:0;max-height:none;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(84,239,255,.08),transparent 55%),#050912}
@@ -830,7 +827,6 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .hosting-card-actions .hosting-buy,.hosting-modal-actions .btn-gold{background:linear-gradient(110deg,#4d7cff,#a36bff 52%,#f05bc7);color:#fff;box-shadow:0 7px 20px rgba(163,107,255,.2)}
 .hosting-setup-hint b{color:#8eeaff}.hosting-terms{border-color:rgba(163,107,255,.25);background:radial-gradient(ellipse at 0 0,rgba(77,124,255,.11),transparent 55%),#11111e}
 .hosting-terms-grid article{border-color:rgba(132,120,204,.24);background:rgba(17,17,34,.8)}.hosting-terms-grid b{color:#c7a8ff}
-.hosting-manual-note{border-color:rgba(82,230,255,.2);background:rgba(82,230,255,.045);color:#c9eefa}.hosting-manual-note span{background:#52e6ff;box-shadow:0 0 10px #52e6ff}
 .hosting-search{position:relative;overflow:hidden;margin:0 0 17px;padding:17px;border:1px solid rgba(163,107,255,.3);border-radius:19px;background:radial-gradient(ellipse at 0 0,rgba(77,124,255,.14),transparent 55%),linear-gradient(135deg,#15152a,#171126)}
 .hosting-search-copy{display:flex;align-items:center;gap:13px;margin-bottom:14px}.hosting-search-copy b{font-size:13px;color:#fff}.hosting-search-copy p{font-size:10px;line-height:1.55;color:#b9b7d0;margin-top:4px}
 .hosting-search-orbit{position:relative;display:block;flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#a36bff 0 18%,rgba(77,124,255,.3) 20% 45%,transparent 48%);box-shadow:0 0 22px rgba(163,107,255,.24);animation:hostCorePulse 3s ease-in-out infinite}
@@ -838,9 +834,9 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .hosting-search-orbit i:nth-child(2){border-color:rgba(240,91,199,.8);transform:rotate(-45deg) scaleY(.38);animation-direction:reverse}.hosting-search-orbit i:nth-child(3){inset:0;border-color:rgba(255,255,255,.35);transform:rotate(90deg) scaleY(.42);animation-duration:7s}
 .hosting-search-control{display:flex;gap:8px;align-items:stretch}.hosting-search-field{display:flex;align-items:center;gap:9px;flex:1;min-width:0;padding:0 10px;border:1px solid rgba(132,120,204,.42);border-radius:12px;background:#0e1020}
 .hosting-search-field:focus-within{border-color:#52e6ff;box-shadow:0 0 0 3px rgba(82,230,255,.09)}
-.hosting-search-field svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#8eeaff;stroke-width:1.8;stroke-linecap:round}
-.hosting-search-field input{width:100%;min-width:0;height:44px;border:0;outline:0;background:transparent;color:#fff;font-size:12px}.hosting-search-field input::placeholder{color:#8988a6}
-.hosting-search-field button{width:25px;height:25px;flex:0 0 25px;border:0;border-radius:50%;background:rgba(255,255,255,.09);color:#fff;font-size:19px;line-height:1}
+.hosting-search-field.has-value button{display:grid}.hosting-search-field svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#8eeaff;stroke-width:1.8;stroke-linecap:round}
+.hosting-search-field input[type=search]{-webkit-appearance:none;appearance:none}.hosting-search-field input::-webkit-search-cancel-button,.hosting-search-field input::-webkit-search-decoration{-webkit-appearance:none;display:none}.hosting-search-field input{width:100%;min-width:0;height:44px;border:0;outline:0;background:transparent;color:#fff;font-size:12px}.hosting-search-field input::placeholder{color:#8988a6}
+.hosting-search-field button{display:none;place-items:center;width:25px;height:25px;flex:0 0 25px;border:0;border-radius:50%;background:rgba(255,255,255,.09);color:#fff;font-size:19px;line-height:1}
 .hosting-search-submit{padding:0 15px;border:0;border-radius:12px;background:linear-gradient(110deg,#4d7cff,#a36bff 55%,#f05bc7);color:white;font-size:10px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
 .hosting-search-feedback{font-size:10px;line-height:1.5;color:#a9b9d7;margin-top:10px}
 .hosting-plan-card.is-search-match{border-color:#52e6ff;box-shadow:0 0 0 1px rgba(82,230,255,.22),0 12px 30px rgba(82,230,255,.08)}
@@ -850,9 +846,6 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .hosting-modal-kicker{color:#8eeaff}.hosting-modal-title{color:#fff}.hosting-modal-price{background:linear-gradient(100deg,#fff,#8eeaff,#d7a1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hosting-detail-row{border-color:rgba(132,120,204,.22)}.hosting-detail-row b{color:#c7a8ff}.hosting-detail-row span{color:#d3d2e6}
 .hosting-total-box{border-color:rgba(163,107,255,.34);background:linear-gradient(135deg,rgba(77,124,255,.09),rgba(240,91,199,.07))}.hosting-total-line.total{border-color:rgba(82,230,255,.3);color:#8eeaff}
-.hosting-close{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(163,107,255,.45);border-radius:12px;background:rgba(132,120,204,.13);color:#fff;padding:0;z-index:5;font-size:25px;line-height:1}
-.hosting-close::after{content:"×";display:block}.hosting-close{font-size:0}.hosting-close::after{font-size:27px;line-height:1}
-.hosting-close:hover{background:rgba(240,91,199,.22);border-color:#f05bc7;transform:rotate(90deg)}
 @keyframes hostOrbit{to{rotate:360deg}}@keyframes hostCorePulse{0%,100%{filter:brightness(1);scale:1}50%{filter:brightness(1.35);scale:1.06}}
 @media(max-width:480px){.hosting-search{padding:13px}.hosting-search-control{gap:6px}.hosting-search-submit{padding:0 10px;font-size:9px}.hosting-search-field input{font-size:11px}.hosting-plan-card.is-search-match{transform:translateY(-1px)}}
 @media(prefers-reduced-motion:reduce){.hosting-search-orbit,.hosting-search-orbit i{animation:none}}
@@ -1004,25 +997,24 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <article class="capability-card"><div class="capability-top"><span>02 / APP</span><span class="ico ico-app" aria-hidden="true"><i class="a-body"><i class="a-t a-t1"></i><i class="a-t a-t2"></i><i class="a-t a-t3"></i><i class="a-t a-t4"></i></i></span></div><h3>App Creation</h3><p>Custom app concepts and user-friendly app interfaces tailored to your project needs.</p><button class="capability-link" onclick="openModal('clientOrdersModal')" type="button">Order an App <span>&nearrow;</span></button></article></div></section>
 <div class="steps" id="webProcess"><div class="step"><b>01</b><span>Brief &amp; goals</span></div><div class="step"><b>02</b><span>Design &amp; preview</span></div><div class="step"><b>03</b><span>Build &amp; test</span></div><div class="step"><b>04</b><span>Launch &amp; support</span></div></div>
 <section class="owner-public-work public-project-directory" aria-labelledby="publicProjectDirectoryTitle"><div class="published-work-head"><div><div class="creative-kicker"><span></span> PROJECT DIRECTORY</div><h3 id="publicProjectDirectoryTitle">Websites &amp; <em>apps.</em></h3><p>Explore projects published by ART Style.</p></div></div><div class="published-video-grid" id="publicProjectLinks"><div class="published-empty">Published projects will appear here.</div></div></section>
-<article class="creative-join-card"><div><div class="creative-kicker"><span></span> DIGITAL PROJECT</div><h2>Have a digital project in mind?</h2><p>Contact ART Style to discuss your website or app requirements.</p></div><div class="webapp-cta-actions" style="max-width:360px"><button class="btn btn-gold" onclick="openModal('clientOrdersModal')" type="button">Client Order &nearrow;</button><button class="btn btn-quiet" onclick="openModal('webAppJoinModal')" type="button">Join as Developer &#8599;</button></div></article>
-</section></div>
+<article class="creative-join-card"><div><div class="creative-kicker"><span></span> DIGITAL PROJECT</div><h2>Have a digital project in mind?</h2><p>Contact ART Style to discuss your website or app requirements.</p></div><div class="webapp-cta-actions" style="max-width:360px"><button class="btn btn-gold" onclick="openModal('clientOrdersModal')" type="button">Client Order &nearrow;</button><button class="btn btn-quiet" onclick="openModal('webAppJoinModal')" type="button">Join as Developer &#8599;</button></div></article></section></div>
 <div class="page-view" id="hostingPage">
 <section class="page-wrap creative-page hosting-page">
   <header class="hosting-hero">
     <div class="creative-kicker"><span></span> ART STYLE / WEBSITE HOSTING</div>
     <h1 class="page-title">Hosting that<br><em>keeps you live.</em></h1>
-    <p>Choose a hosting and website-care plan that fits your needs. Select a plan, review its details, and send a manual recharge request directly to our team.</p>
+    <p>Pick a hosting or website-care plan, check what it includes, and send your request to us on WhatsApp.</p>
     <div class="hosting-hero-meta"><span>01 / CHOOSE A PLAN</span><span>02 / REVIEW DETAILS</span><span>03 / SEND REQUEST</span></div>
   </header>
   <div class="hosting-plan-heading"><div><span class="hosting-overline">FLEXIBLE HOSTING</span><h2>Find your <em>plan.</em></h2></div><span class="hosting-count">09 PLANS</span></div>
   <section class="hosting-search" aria-label="Search hosting plans">
-    <div class="hosting-search-copy"><span class="hosting-search-orbit"><i></i><i></i><i></i></span><div><b>Looking for a particular plan?</b><p>Search by plan name or enter your budget to find the closest price.</p></div></div>
-    <div class="hosting-search-control"><label class="hosting-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="hostingPlanSearch" type="search" inputmode="search" autocomplete="off" placeholder="Search plans or enter a price (e.g. 98)" aria-label="Search plans or enter a price"><button id="hostingSearchClear" type="button" aria-label="Clear search">×</button></label><button class="hosting-search-submit" id="hostingSearchButton" type="button">SEARCH <span>↗</span></button></div>
+    <div class="hosting-search-copy"><span class="hosting-search-orbit"><i></i><i></i><i></i></span><div><b>Looking for a particular plan?</b><p>Type a plan name, or your budget to see the closest plan.</p></div></div>
+    <div class="hosting-search-control"><label class="hosting-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="hostingPlanSearch" maxlength="30" type="search" inputmode="search" autocomplete="off" placeholder="Search plans or enter a price (e.g. 98)" aria-label="Search plans or enter a price"><button id="hostingSearchClear" type="button" aria-label="Clear search">×</button></label><button class="hosting-search-submit" id="hostingSearchButton" type="button">SEARCH <span>↗</span></button></div>
     <p class="hosting-search-feedback" id="hostingSearchFeedback" aria-live="polite">Try “Monthly Pro”, “Yearly” or a budget like ₹98.</p>
   </section>
   <div class="hosting-plan-grid" id="hostingPlanGrid" aria-live="polite"></div>
   <section class="hosting-terms">
-    <div class="hosting-terms-head"><span class="hosting-overline">PLEASE READ</span><h2>Plan terms &amp; <em>add-ons.</em></h2><p>Clear pricing and service boundaries, before you send a request.</p></div>
+    <div class="hosting-terms-head"><span class="hosting-overline">PLEASE READ</span><h2>Plan terms &amp; <em>add-ons.</em></h2><p>What is included, what costs extra, and what we quote separately.</p></div>
     <div class="hosting-terms-grid">
       <article><b>Extra updates</b><p>₹70 for one update on Host-Only plans. Active Care plans can add 3 updates for ₹149.</p></article>
       <article><b>One-time setup</b><p>₹29 is charged only on the first activation of a Care / Plus update plan for repository and auto-deployment setup. It is not charged again on renewals.</p></article>
@@ -1031,7 +1023,6 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
       <article><b>Renewal &amp; expiry</b><p>Renew before expiry to keep the website live. If not renewed, the live website link will be paused until recharge is arranged.</p></article>
       <article><b>Refund policy</b><p>All hosting and management recharges are non-refundable once activated.</p></article>
     </div>
-    <p class="hosting-manual-note"><span></span> MANUAL RECHARGE REQUESTS · No online payment or automatic activation. Our team will review your WhatsApp request and confirm the next steps.</p>
   </section>
   <div aria-modal="true" class="modal hosting-modal" id="hostingPlanModal" role="dialog" aria-labelledby="hostingModalTitle">
     <div class="modalbox hosting-modalbox">
@@ -1143,9 +1134,9 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <button type="button" class="owner-tab-btn" data-owner-tab="links" onclick="switchOwnerTab('links')">Website &amp; App Links</button>
 <button type="button" class="owner-tab-btn" data-owner-tab="hosting" onclick="switchOwnerTab('hosting')">Website Hosting</button>
 </nav>
-<section class="owner-tab-panel active" id="ownerTabStory"><div class="owner-panel-heading"><span>01 / FIREBASE</span><h3>Story Publishing</h3><p>This is your existing Story system. It remains connected to Firebase and is not moved to Cloudinary.</p></div>
+<section class="owner-tab-panel active" id="ownerTabStory"><div class="owner-panel-heading"><span>01 / FIREBASE</span><h3>Story Publishing</h3><p>Publish and manage story episodes here. Stories are saved in Firebase.</p></div>
 <form id="publishForm" method="post" onsubmit="event.preventDefault()"><input class="form-input" id="storyTitle" maxlength="100" placeholder="Story Episode Title" required="" type="text"/><textarea class="form-input" id="storyDesc" maxlength="1200" placeholder="Story Description / Brief" required="" rows="4"></textarea><button class="action-btn gold" style="justify-content:center" type="submit">Publish Story Episode</button></form><div id="ownerMsg" role="status" style="font-size:12px;margin-top:10px"></div></section>
-<section class="owner-tab-panel" id="ownerTabWebsite"><div class="owner-panel-heading"><span>02 / WEBSITE</span><h3>Website Management</h3><p>Your live website continues to be hosted through Vercel and connected to GitHub. This panel does not change hosting or deployment settings.</p></div><div class="owner-info-card"><b>Live Website</b><span>ART Style Agency</span><a href="https://artstyleagency.vercel.app/" target="_blank" rel="noopener noreferrer">Open live website ↗</a></div><div class="owner-info-card"><b>Content Storage</b><span>New media and project records are managed through the ART STYLE backend and Cloudinary. Existing Story data remains in Firebase.</span></div></section>
+<section class="owner-tab-panel" id="ownerTabWebsite"><div class="owner-panel-heading"><span>02 / WEBSITE</span><h3>Website Management</h3><p>The live site runs on Vercel and deploys from GitHub.</p></div><div class="owner-info-card"><b>Live Website</b><span>ART Style Agency</span><a href="https://artstyleagency.vercel.app/" target="_blank" rel="noopener noreferrer">Open live website ↗</a></div><div class="owner-info-card"><b>Content Storage</b><span>Videos, images and project links are stored on Cloudinary. Stories stay in Firebase.</span></div></section>
 <section class="owner-tab-panel" id="ownerTabVideo">
 <div class="owner-panel-heading"><span>03 / MEDIA STUDIO</span><h3>Portfolio Publishing</h3><p>Choose a service, select up to ten files, and publish them together. Existing portfolio items stay online when you add more.</p></div>
 <div class="owner-steps"><span><b>1</b> Choose section</span><i></i><span><b>2</b> Add files</span><i></i><span><b>3</b> Publish</span></div>
@@ -1187,7 +1178,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <div class="owner-library-head"><div><span>PUBLIC DIRECTORY</span><h4 id="ownerProjectLibraryTitle">Website Portfolio</h4></div><button type="button" class="owner-refresh-btn" id="refreshProjectLinksButton">Refresh</button></div>
 <div class="owner-links-library" id="ownerProjectLinks"><div class="owner-library-empty">No project links loaded.</div></div>
 </section>
-<section class="owner-tab-panel" id="ownerTabHosting"><div class="owner-panel-heading"><span>05 / FUTURE SERVICE</span><h3>Website Hosting</h3><p>Hosting management is intentionally not being changed in this release.</p></div><div class="owner-hosting-coming"><span>COMING SOON</span><b>Hosting controls are not active yet.</b><p>We will design this section separately after the media and project publishing system is stable.</p></div></section>
+<section class="owner-tab-panel" id="ownerTabHosting"><div class="owner-panel-heading"><span>05 / HOSTING</span><h3>Website Hosting</h3><p>Hosting plan management will come here.</p></div><div class="owner-hosting-coming"><span>COMING SOON</span><b>Not available yet.</b><p>For now, hosting requests come in on WhatsApp.</p></div></section>
 </div></div><div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div><div class="side-drawer" id="storyDrawer"><button aria-label="Close" class="close-modal" onclick="closeDrawer()" style="position:relative;top:0;right:0;margin-bottom:15px" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="drawerTitle" style="font-family:Cinzel,serif;color:var(--gold);font-size:22px;margin-bottom:12px">Story Title</h2><p id="drawerDesc" style="color:var(--muted);line-height:1.7;font-size:14px;margin-bottom:25px">Story Description</p><a class="action-btn green" href="#" id="buyStoryBtn" rel="noopener" style="justify-content:center;font-size:14px" target="_blank">Buy Story Episode &nearrow;</a></div>
 <script>
 function switchOwnerTab(tab){
@@ -1354,7 +1345,6 @@ onSnapshot(q,snapshot=>{lastSnapshot=snapshot;renderStories(snapshot)},err=>{con
 $('publishForm').addEventListener('submit',async e=>{e.preventDefault();if(!isOwner(currentUser)){$('ownerMsg').textContent='Owner access required.';$('ownerMsg').style.color='#ff8d8d';return}const sendBtn=e.target.querySelector('[type="submit"]');sendBtn.disabled=true;try{await addDoc(collection(db,'stories'),{title:$('storyTitle').value.trim(),description:$('storyDesc').value.trim(),createdAt:serverTimestamp(),createdBy:currentUser.email});$('publishForm').reset();$('ownerMsg').textContent='Story published successfully.';$('ownerMsg').style.color='#a7f3c2'}catch(err){$('ownerMsg').textContent='Could not publish the story. Please try again.';$('ownerMsg').style.color='#ff8d8d'}finally{sendBtn.disabled=false}});
 
 
-/* Categorized media upload and public portfolio */
 (function(){
 const categories={
  'video-editing':{label:'Video Editing',desc:'Professional video edits, reels, shorts and motion work.',accept:'video/mp4,video/webm,video/quicktime,video/x-m4v',resource:'video',hint:'Select up to ten video files.'},
@@ -2006,8 +1996,7 @@ const I18N_PLACEHOLDERS = {
     storyTitle: "स्टोरी एपिसोड शीर्षक",
     storyDesc: "स्टोरी विवरण / संक्षिप्त जानकारी"
   },
-  or: {
-    loginEmail: "ଓନର୍ ଇମେଲ୍ ଠିକଣା",
+  or: {    loginEmail: "ଓନର୍ ଇମେଲ୍ ଠିକଣା",
     loginPass: "ପାସୱାର୍ଡ",
     storyTitle: "ଷ୍ଟୋରୀ ଏପିସୋଡ୍ ଶୀର୍ଷକ",
     storyDesc: "ଷ୍ଟୋରୀ ବିବରଣୀ / ସଂକ୍ଷିପ୍ତ ସୂଚନା"
@@ -2161,11 +2150,10 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
 </script>
 <script>
-/* v4 runtime: app-like navigation + Android back button support */
 (function(){
 var $=function(i){return document.getElementById(i)};
 var curPage='homePage',depth=0,histModal=false,histDrawer=false,ignorePop=0,lastEl=null;
-var BRAND={homePage:'ART Style',videoPage:'AS Editz',storyPage:'AS Stories',webAppPage:'AS Web & App',hostingPage:'ART Intelligence'};
+var BRAND={homePage:'ART Style',videoPage:'AS Editz',storyPage:'AS Stories',webAppPage:'AS Web & App',hostingPage:'ART Style'};
 var HOME=['Home Dashboard',function(){showPage('homePage')}];
 function jump(id){return function(){closeAllModals();setTimeout(function(){var e=$(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},80)}}
 function go(p){return function(){showPage(p)}}
@@ -2240,7 +2228,6 @@ try{history.replaceState({p:'homePage'},'')}catch(e){}
 </script>
 
 <script>
-/* scroll-reveal polish */
 (function(){
  if(!('IntersectionObserver' in window))return;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
@@ -2262,21 +2249,26 @@ const plans=[
 {id:'yearly-pro',group:'YEARLY · 365 DAYS',name:'Yearly Pro Care',price:2999,period:'/ Year',validity:'365 Days (1 Full Year)',badge:'85 UPDATES · PRIORITY SUPPORT',updates:'85 normal content updates across the year (about 7 per month on average), plus priority support',setup:29,extra:'₹149 for 3 additional updates',best:'Growing brands and agencies needing consistent year-round website management.',live:'Live website hosting for 12 months.',note:'Normal content and image updates only. Full UI redesigns are billed separately. Non-refundable.'},
 {id:'yearly-plus',group:'YEARLY · 365 DAYS',name:'Yearly Plus',price:4499,period:'/ Year',validity:'365 Days (1 Full Year)',badge:'180 UPDATES · VIP SUPPORT',updates:'180 normal content updates across the year (about 15 per month on average), plus VIP priority handling',setup:29,extra:'₹149 for 3 additional updates',best:'High-activity businesses requiring frequent content updates all year without monthly renewal hassle.',live:'Live website hosting for 12 months.',note:'Normal updates only. Major UI or code changes are charged separately. Non-refundable.'}
 ];
-const grid=document.getElementById('hostingPlanGrid'),modalContent=document.getElementById('hostingModalContent'),search=document.getElementById('hostingPlanSearch'),feedback=document.getElementById('hostingSearchFeedback'),clear=document.getElementById('hostingSearchClear');
+const grid=document.getElementById('hostingPlanGrid'),modalContent=document.getElementById('hostingModalContent'),search=document.getElementById('hostingPlanSearch'),feedback=document.getElementById('hostingSearchFeedback'),clear=document.getElementById('hostingSearchClear'),searchBox=search?search.closest('.hosting-search-field'):null;
 if(!grid||!modalContent)return;
 const money=n=>'₹'+Number(n).toLocaleString('en-IN');
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function card(p,match){return '<article class="hosting-plan-card '+(p.popular?'is-popular ':'')+(match?'is-search-match':'')+'"><div class="hosting-card-top"><span class="hosting-plan-type">'+p.group+'</span><span class="hosting-plan-badge">'+(p.popular?'MOST POPULAR':p.badge)+'</span></div><h3>'+p.name+'</h3><div class="hosting-price"><strong>'+money(p.price)+'</strong><span>'+p.period+'</span></div><div class="hosting-duration">'+p.validity+'</div><div class="hosting-card-actions"><button class="hosting-view" type="button" data-details="'+p.id+'">VIEW DETAILS</button><button class="hosting-buy" type="button" data-buy="'+p.id+'">BUY ↗</button></div><p class="hosting-setup-hint">'+(p.setup?'<b>First activation:</b> '+money(p.price+p.setup)+' incl. ₹29 setup':'<b>No setup fee.</b>')+'</p></article>'}
 function render(value){
 const q=String(value||'').trim().toLowerCase();let list=plans.slice(),nearestId=null;
+if(searchBox)searchBox.classList.toggle('has-value',q.length>0);
 if(q){
-const n=q.replace(/[₹,\s]/g,'');
-if(/^\d+(\.\d+)?$/.test(n)){
-const amount=Number(n);list.sort((a,b)=>Math.abs(a.price-amount)-Math.abs(b.price-amount));const gap=Math.abs(list[0].price-amount);list=list.filter(p=>Math.abs(p.price-amount)===gap);nearestId=list[0]&&list[0].id;
-feedback.textContent=list.length===1?'Closest plan to '+money(amount)+': '+list[0].name+' at '+money(list[0].price)+'.':'Closest matching plans for '+money(amount)+'.';
-}else{list=list.filter(p=>(p.name+' '+p.group+' '+p.badge+' '+p.validity).toLowerCase().includes(q));feedback.textContent=list.length?list.length+' matching plan'+(list.length===1?'':'s')+' found.':'No exact plan name found. Try another name or enter a budget.'}
+const m=q.match(/^(?:₹|rs\.?|inr)?\s*(\d[\d,]*(?:\.\d+)?)\s*(?:₹|rs\.?|rupees?|inr|\/-|only)?$/);
+if(m){
+const amount=Number(m[1].replace(/,/g,''));
+list.sort((a,b)=>Math.abs(a.price-amount)-Math.abs(b.price-amount)||a.price-b.price);
+const exact=list[0].price===amount;
+list=[list[0]];nearestId=list[0].id;
+feedback.textContent=exact?money(amount)+' plan: '+list[0].name+'.':'No plan at exactly '+money(amount)+'. Closest is '+list[0].name+' at '+money(list[0].price)+'.';
+}else{list=list.filter(p=>(p.name+' '+p.group+' '+p.badge+' '+p.validity).toLowerCase().includes(q));feedback.textContent=list.length?list.length+' matching plan'+(list.length===1?'':'s')+' found.':'No plan with that name. Try another word or type a price.'}
 }else{feedback.textContent='Try “Monthly Pro”, “Yearly” or a budget like ₹98.'}
-grid.innerHTML=list.length?list.map(p=>card(p,p.id===nearestId)).join(''):'<div class="hosting-no-results"><b>No matching plan found</b>Try another plan name or enter a budget. Clear the search to browse all nine plans.</div>';
+grid.classList.toggle('is-single',list.length===1);
+grid.innerHTML=list.length?list.map(p=>card(p,p.id===nearestId)).join(''):'<div class="hosting-no-results"><b>No matching plan found</b>Try another name or type a price. Clear the search to see all nine plans.</div>';
 }
 function detailRows(p){return [['Validity',p.validity],['Live website link',p.live],['Included updates',p.updates],['First-time setup',p.setup?'₹29 one-time repository and auto-deployment setup fee':'₹0 — no setup charge'],['Extra updates',p.extra],['Best for',p.best],['Important note',p.note]].map(x=>'<div class="hosting-detail-row"><b>'+x[0]+'</b><span>'+safe(x[1])+'</span></div>').join('')}
 function openDetails(id){
