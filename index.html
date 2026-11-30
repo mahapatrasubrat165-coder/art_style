@@ -857,6 +857,11 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 @media(max-width:480px){.hosting-search{padding:13px}.hosting-search-control{gap:6px}.hosting-search-submit{padding:0 10px;font-size:9px}.hosting-search-field input{font-size:11px}.hosting-plan-card.is-search-match{transform:translateY(-1px)}}
 @media(prefers-reduced-motion:reduce){.hosting-search-orbit,.hosting-search-orbit i{animation:none}}
 </style>
+<style id="hostingCloseControl">
+.hosting-close{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(163,107,255,.45);border-radius:12px;background:rgba(132,120,204,.13);color:#fff;padding:0;z-index:5;font-size:0;line-height:1}
+.hosting-close svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.hosting-close:hover{background:rgba(240,91,199,.22);border-color:#f05bc7;transform:rotate(90deg)}
+</style>
 </head>
 <body>
 <nav aria-label="Main navigation"><div class="navin"><div class="nav-left"><button aria-label="Back" class="nav-back" id="navBack" onclick="goBack()" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="ART Style Home" class="logo-btn" onclick="showPage('homePage')" type="button">
@@ -1030,7 +1035,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
   </section>
   <div aria-modal="true" class="modal hosting-modal" id="hostingPlanModal" role="dialog" aria-labelledby="hostingModalTitle">
     <div class="modalbox hosting-modalbox">
-      <button aria-label="Close" class="close-modal" onclick="closeModal('hostingPlanModal')" type="button">×</button>
+      <button aria-label="Close" class="close-modal hosting-close" onclick="closeModal('hostingPlanModal')" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div id="hostingModalContent"></div>
     </div>
   </div>
