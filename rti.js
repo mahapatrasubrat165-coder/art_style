@@ -119,6 +119,9 @@ function createRtiController(options) {
   function rtiBusyReply() {
     return 'सर, अभी ART Style पर बहुत ज़्यादा ट्रैफिक है और AI सहायता सीमित है। कृपया अपना सवाल/अपॉइंटमेंट नोट कर लें और सुबह 7 बजे के बाद टीम से सीधे बात करें। अभी मैं जवाब नहीं दे पाऊँगा।';
   }
+  function rtiTemporaryReply() {
+    return 'सर, AI सहायता अभी कुछ समय के लिए उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर से कोशिश करें या एजेंसी के संपर्क समय में टीम से बात करें।';
+  }
 
   async function identifyOwner(req) {
     if (!options.admin || !options.admin.apps || !options.admin.apps.length) return null;
@@ -274,9 +277,13 @@ function createRtiController(options) {
 
     const blocked = PROVIDER_KEYS.every(key => !providers[key] || !providers[key].key || isProviderBlocked(key));
     if (blocked) {
-      const allQuota = PROVIDER_KEYS.every(key => state.blockedReason[key] === 'provider-quota' || state.blockedReason[key] === 'daily-token-budget');
-      if (allQuota) state.overloadUntil = nextIstSevenAm();
-      return res.json({ reply: rtiBusyReply(), mode: 'rti', agent: 'Art AI' });
+      const allQuota = PROVIDER_KEYS.every(key => !providers[key] || !providers[key].key ||
+        state.blockedReason[key] === 'provider-quota' || state.blockedReason[key] === 'daily-token-budget');
+      if (allQuota && PROVIDER_KEYS.some(key => state.blockedReason[key] === 'provider-quota' || state.blockedReason[key] === 'daily-token-budget')) {
+        state.overloadUntil = nextIstSevenAm();
+        return res.json({ reply: rtiBusyReply(), mode: 'rti', agent: 'Art AI' });
+      }
+      return res.json({ reply: rtiTemporaryReply(), mode: 'rti', agent: 'Art AI' });
     }
 
     state.inFlight++;
@@ -299,12 +306,14 @@ function createRtiController(options) {
           // One attempt per provider; rotate to the next configured source.
         }
       }
-      const allQuota = PROVIDER_KEYS.every(key =>
-        state.blockedReason[key] === 'provider-quota' || state.blockedReason[key] === 'daily-token-budget' ||
-        !providers[key] || !providers[key].key
-      );
-      if (allQuota) state.overloadUntil = nextIstSevenAm();
-      return res.json({ reply: rtiBusyReply(), mode: 'rti', agent: 'Art AI' });
+      const allQuota = PROVIDER_KEYS.every(key => !providers[key] || !providers[key].key ||
+        state.blockedReason[key] === 'provider-quota' || state.blockedReason[key] === 'daily-token-budget') &&
+        PROVIDER_KEYS.some(key => state.blockedReason[key] === 'provider-quota' || state.blockedReason[key] === 'daily-token-budget');
+      if (allQuota) {
+        state.overloadUntil = nextIstSevenAm();
+        return res.json({ reply: rtiBusyReply(), mode: 'rti', agent: 'Art AI' });
+      }
+      return res.json({ reply: rtiTemporaryReply(), mode: 'rti', agent: 'Art AI' });
     } finally {
       state.inFlight = Math.max(0, state.inFlight - 1);
     }
