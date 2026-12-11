@@ -485,7 +485,7 @@ const AI_PROVIDER = String(process.env.AI_PROVIDER || 'openrouter').trim().toLow
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || '';
 const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || 'openrouter/free';
 const GROK_API_KEY = process.env.GROK_API_KEY || '';
-const GROK_MODEL = process.env.GROK_MODEL || 'grok-3-mini';
+const GROK_MODEL = process.env.GROK_MODEL || 'grok-4.7';
 const aiChatLimiter = rateLimit({ windowMs: 60 * 1000, limit: 10, standardHeaders: 'draft-7', legacyHeaders: false });
 
 app.post('/api/ai/chat', requireOwner, aiChatLimiter, async (req, res) => {
