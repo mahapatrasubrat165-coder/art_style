@@ -2,7 +2,7 @@ name: RAI syntax check
 
 on:
   push:
-    branches: [rti-rule-system]
+    branches: [rai-rule-system]
   pull_request:
     branches: [main]
 
