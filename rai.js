@@ -350,17 +350,18 @@ function createRaiController(options) {
       const prompt = makeMessages(clean, knowledge, owner);
       const order = PROVIDER_KEYS.slice(state.nextProvider).concat(PROVIDER_KEYS.slice(0, state.nextProvider));
       state.nextProvider = (state.nextProvider + 1) % PROVIDER_KEYS.length;
-      for (const key of order) {
-        if (!providers[key] || !providers[key].key || isProviderBlocked(key)) continue;
+      const selected = order.find(key => providers[key] && providers[key].key && !isProviderBlocked(key));
+      if (selected) {
         try {
-          const reply = await callProvider(key, prompt);
+          const reply = await callProvider(selected, prompt);
           if (reply) {
             const publicReply = reply.replace(/\b(Gemini|GroqCloud|Groq|OpenRouter|Grok|OpenAI|GPT(?:-[\w.]+)?)\b/gi, 'RAI');
             res.set('Cache-Control', 'no-store');
             return res.json({ reply: publicReply, mode: 'assisted', agent: 'RAI' });
           }
         } catch (_) {
-          // One attempt per provider; rotate to the next configured source.
+          // Do not make a second paid call for the same message. The next
+          // incoming message rotates to another available internal source.
         }
       }
       const allQuota = PROVIDER_KEYS.every(key => !providers[key] || !providers[key].key ||
