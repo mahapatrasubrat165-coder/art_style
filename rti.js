@@ -266,9 +266,14 @@ function createRtiController(options) {
     const fixed = ruleReply(lastMessage, { owner });
     if (fixed) return res.json({ reply: fixed, mode: 'rules', agent: 'Art AI' });
 
+    const arrivalTime = Date.now();
+    state.requestTimes.push(arrivalTime);
+    state.requestTimes = state.requestTimes.filter(t => arrivalTime - t < 60000);
+    // Brief admission window lets a simultaneous burst be detected before any
+    // of that burst is sent to a paid provider.
+    await new Promise(resolve => setTimeout(resolve, 300));
+    refreshDailyState();
     const now = Date.now();
-    state.requestTimes.push(now);
-    state.requestTimes = state.requestTimes.filter(t => now - t < 60000);
     if (state.overloadUntil > now) return res.json({ reply: rtiBusyReply(), mode: 'rti', agent: 'Art AI' });
     if (state.requestTimes.length >= trafficLimit || state.inFlight >= concurrencyLimit) {
       state.overloadUntil = nextIstSevenAm();
