@@ -167,10 +167,10 @@ function createRaiController(options) {
     state.requestTimes = state.requestTimes.filter(t => now - t < 60000);
   }
 
-  function rtiBusyReply() {
+  function raiBusyReply() {
     return 'सर, अभी ART Style पर बहुत ज़्यादा ट्रैफिक है और AI सहायता सीमित है। कृपया अपना सवाल/अपॉइंटमेंट नोट कर लें और सुबह 7 बजे के बाद टीम से सीधे बात करें। अभी मैं जवाब नहीं दे पाऊँगा।';
   }
-  function rtiTemporaryReply() {
+  function raiTemporaryReply() {
     return 'सर, AI सहायता अभी कुछ समय के लिए उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर से कोशिश करें या एजेंसी के संपर्क समय में टीम से बात करें।';
   }
 
@@ -326,10 +326,10 @@ function createRaiController(options) {
     await new Promise(resolve => setTimeout(resolve, 300));
     refreshDailyState();
     const now = Date.now();
-    if (state.overloadUntil > now) return res.json({ reply: rtiBusyReply(), mode: 'rti', agent: 'RAI' });
+    if (state.overloadUntil > now) return res.json({ reply: raiBusyReply(), mode: 'rai', agent: 'RAI' });
     if (state.requestTimes.length >= trafficLimit || state.inFlight >= concurrencyLimit) {
       state.overloadUntil = nextIstSevenAm();
-      return res.json({ reply: rtiBusyReply(), mode: 'rti', agent: 'RAI' });
+      return res.json({ reply: raiBusyReply(), mode: 'rai', agent: 'RAI' });
     }
 
     const blocked = PROVIDER_KEYS.every(key => !providers[key] || !providers[key].key || isProviderBlocked(key));
@@ -338,9 +338,9 @@ function createRaiController(options) {
         state.blockedReason[key] === 'provider-quota' || state.blockedReason[key] === 'daily-token-budget');
       if (allQuota && PROVIDER_KEYS.some(key => state.blockedReason[key] === 'provider-quota' || state.blockedReason[key] === 'daily-token-budget')) {
         state.overloadUntil = nextIstSevenAm();
-        return res.json({ reply: rtiBusyReply(), mode: 'rti', agent: 'RAI' });
+        return res.json({ reply: raiBusyReply(), mode: 'rai', agent: 'RAI' });
       }
-      return res.json({ reply: rtiTemporaryReply(), mode: 'rti', agent: 'RAI' });
+      return res.json({ reply: raiTemporaryReply(), mode: 'rai', agent: 'RAI' });
     }
 
     state.inFlight++;
@@ -368,9 +368,9 @@ function createRaiController(options) {
         PROVIDER_KEYS.some(key => state.blockedReason[key] === 'provider-quota' || state.blockedReason[key] === 'daily-token-budget');
       if (allQuota) {
         state.overloadUntil = nextIstSevenAm();
-        return res.json({ reply: rtiBusyReply(), mode: 'rti', agent: 'RAI' });
+        return res.json({ reply: raiBusyReply(), mode: 'rai', agent: 'RAI' });
       }
-      return res.json({ reply: rtiTemporaryReply(), mode: 'rti', agent: 'RAI' });
+      return res.json({ reply: raiTemporaryReply(), mode: 'rai', agent: 'RAI' });
     } finally {
       state.inFlight = Math.max(0, state.inFlight - 1);
     }
