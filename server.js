@@ -614,7 +614,7 @@ app.post('/api/ai/chat', requireOwner, aiChatLimiter, async (req, res) => {
 });
 
 
-const raiChatLimiter = rateLimit({ windowMs: 60 * 1000, limit: 12, standardHeaders: 'draft-7', legacyHeaders: false });
+const raiChatLimiter = rateLimit({ windowMs: 60 * 1000, limit: 60, standardHeaders: 'draft-7', legacyHeaders: false });
 let raiKnowledgeCache = { at: 0, value: '' };
 async function getRaiKnowledge() {
   if (raiKnowledgeCache.value && Date.now() - raiKnowledgeCache.at < 60000) return raiKnowledgeCache.value;
