@@ -89,11 +89,7 @@ function createRaiController(options) {
   const providers = options.providers || {};
   const ownerEmails = (options.ownerEmails || []).map(v => String(v).toLowerCase());
   const getKnowledge = options.getKnowledge || (async () => 'ART Style is an online creative agency.');
-  const limits = {
-    gemini: Math.max(0, Number(process.env.RAI_GEMINI_DAILY_TOKEN_LIMIT || 0)),
-    groq: Math.max(0, Number(process.env.RAI_GROQ_DAILY_TOKEN_LIMIT || 0)),
-    openrouter: Math.max(0, Number(process.env.RAI_OPENROUTER_DAILY_TOKEN_LIMIT || 0))
-  };
+  const dailyTokenLimit = Math.max(0, Number(process.env.RAI_DAILY_TOKEN_LIMIT || 0));
   const trafficLimit = Math.max(10, Number(process.env.RAI_TRAFFIC_REQUESTS_PER_MINUTE || 50));
   const concurrencyLimit = Math.max(5, Number(process.env.RAI_MAX_CONCURRENT_REQUESTS || 25));
   const state = {
@@ -164,7 +160,8 @@ function createRaiController(options) {
 
   function isProviderBlocked(key) {
     if (state.blockedUntil[key] > Date.now()) return true;
-    if (limits[key] > 0 && state.usage[key] >= limits[key]) {
+    const totalUsed = PROVIDER_KEYS.reduce((sum, name) => sum + state.usage[name], 0);
+    if (dailyTokenLimit > 0 && totalUsed >= dailyTokenLimit) {
       state.blockedUntil[key] = nextIstMidnight();
       state.blockedReason[key] = 'daily-token-budget';
       return true;
@@ -303,7 +300,7 @@ function createRaiController(options) {
         try {
           const reply = await callProvider(key, prompt);
           if (reply) {
-            const publicReply = reply.replace(/\b(Gemini|GroqCloud|Groq|OpenRouter|Grok)\b/gi, 'RAI');
+            const publicReply = reply.replace(/\b(Gemini|GroqCloud|Groq|OpenRouter|Grok|OpenAI|GPT(?:-[\w.]+)?)\b/gi, 'RAI');
             res.set('Cache-Control', 'no-store');
             return res.json({ reply: publicReply, mode: 'assisted', agent: 'RAI' });
           }
@@ -338,7 +335,7 @@ function createRaiController(options) {
       concurrencyLimit,
       connectedSources: PROVIDER_KEYS.filter(key => providers[key] && providers[key].key).length,
       totalTokensUsedToday: PROVIDER_KEYS.reduce((sum, key) => sum + state.usage[key], 0),
-      totalDailyTokenBudget: Object.values(limits).reduce((sum, value) => sum + value, 0) || null
+      totalDailyTokenBudget: dailyTokenLimit || null
     };
   }
 
