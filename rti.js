@@ -203,12 +203,8 @@ function createRtiController(options) {
     }
 
     const endpoint = cfg.endpoint;
-    const payload = {
-      model: cfg.model,
-      messages,
-      temperature: 0.25,
-      max_tokens: 192
-    };
+    const payload = { model: cfg.model, messages, temperature: 0.25 };
+    payload[cfg.tokenField || 'max_tokens'] = 192;
     response = await fetch(endpoint, {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + cfg.key, 'Content-Type': 'application/json' },
