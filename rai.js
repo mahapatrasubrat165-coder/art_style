@@ -251,9 +251,9 @@ function createRaiController(options) {
       });
       data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        if (response.status === 429 || response.status === 401 || response.status === 403) {
+        if (response.status === 429 || response.status === 402 || response.status === 401 || response.status === 403) {
           const detail = JSON.stringify(data || {}).toLowerCase();
-          const exhausted = response.status === 429 && /quota|billing|daily limit|resource_exhausted|insufficient|credits exhausted/.test(detail);
+          const exhausted = response.status === 402 || (response.status === 429 && /quota|billing|daily limit|resource_exhausted|insufficient|credits exhausted/.test(detail));
           state.blockedUntil[key] = exhausted || response.status === 401 || response.status === 403
             ? nextIstMidnight() : Date.now() + 60000;
           state.blockedReason[key] = exhausted ? 'provider-quota' :
@@ -279,9 +279,9 @@ function createRaiController(options) {
     });
     data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      if (response.status === 429 || response.status === 401 || response.status === 403) {
+      if (response.status === 429 || response.status === 402 || response.status === 401 || response.status === 403) {
         const detail = JSON.stringify(data || {}).toLowerCase();
-        const exhausted = response.status === 429 && /quota|billing|daily limit|resource_exhausted|insufficient|credits exhausted/.test(detail);
+        const exhausted = response.status === 402 || (response.status === 429 && /quota|billing|daily limit|resource_exhausted|insufficient|credits exhausted/.test(detail));
         state.blockedUntil[key] = exhausted || response.status === 401 || response.status === 403
           ? nextIstMidnight() : Date.now() + 60000;
         state.blockedReason[key] = exhausted ? 'provider-quota' :
