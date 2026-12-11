@@ -533,7 +533,16 @@ app.post('/api/ai/chat', requireOwner, aiChatLimiter, async (req, res) => {
     });
     const data = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      console.error(provider + ' request failed:', upstream.status);
+      const upstreamError = data && data.error;
+      const upstreamMessage = typeof upstreamError === 'string' ? upstreamError :
+        upstreamError && typeof upstreamError.message === 'string' ? upstreamError.message :
+        upstreamError && typeof upstreamError.code === 'string' ? upstreamError.code : null;
+      console.error(provider + ' request failed:', JSON.stringify({
+        status: upstream.status,
+        errorType: upstreamError && typeof upstreamError.type === 'string' ? upstreamError.type : null,
+        errorCode: upstreamError && typeof upstreamError.code === 'string' ? upstreamError.code : null,
+        message: upstreamMessage
+      }));
       const status = upstream.status === 429 ? 429 : 502;
       const error = upstream.status === 429
         ? provider + ' rate limit or capacity reached. Try again later.'
