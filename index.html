@@ -1160,6 +1160,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <button type="button" class="owner-tab-btn" data-owner-tab="video" onclick="switchOwnerTab('video')">Video Editing Publish</button>
 <button type="button" class="owner-tab-btn" data-owner-tab="links" onclick="switchOwnerTab('links')">Website &amp; App Links</button>
 <button type="button" class="owner-tab-btn" data-owner-tab="hosting" onclick="switchOwnerTab('hosting')">Website Hosting</button>
+<button type="button" class="owner-tab-btn" data-owner-tab="rti" onclick="switchOwnerTab('rti')">RTI / Art AI</button>
 </nav>
 <section class="owner-tab-panel active" id="ownerTabStory"><div class="owner-panel-heading"><span>01 / FIREBASE</span><h3>Story Publishing</h3><p>Publish and manage story episodes here. Stories are saved in Firebase.</p></div>
 <form id="publishForm" method="post" onsubmit="event.preventDefault()"><input class="form-input" id="storyTitle" maxlength="100" placeholder="Story Episode Title" required="" type="text"/><textarea class="form-input" id="storyDesc" maxlength="1200" placeholder="Story Description / Brief" required="" rows="4"></textarea><button class="action-btn gold" style="justify-content:center" type="submit">Publish Story Episode</button></form><div id="ownerMsg" role="status" style="font-size:12px;margin-top:10px"></div></section>
@@ -1206,6 +1207,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <div class="owner-links-library" id="ownerProjectLinks"><div class="owner-library-empty">No project links loaded.</div></div>
 </section>
 <section class="owner-tab-panel" id="ownerTabHosting"><div class="owner-panel-heading"><span>05 / HOSTING</span><h3>Website Hosting</h3><p>Hosting plan management will come here.</p></div><div class="owner-hosting-coming"><span>COMING SOON</span><b>Not available yet.</b><p>For now, hosting requests come in on WhatsApp.</p></div></section>
+<section class="owner-tab-panel" id="ownerTabRti"><div class="owner-panel-heading"><span>06 / RULE CONTROLLER</span><h3>RTI &amp; <em>Art AI.</em></h3><p>Monitor the rule-first assistant, provider availability, daily token budgets and traffic protection. Provider names and usage are visible only in this owner workspace.</p></div><div class="owner-info-card"><b>RTI control policy</b><span>Report requests are handled by fixed rules without calling an AI provider. Normal customer questions use concise replies and the configured provider pool. Customer-facing replies identify only as Art AI.</span></div><div class="owner-info-card"><b>Traffic protection</b><span>Default protection: 50 non-rule requests per minute or 25 concurrent AI requests. When tripped, RTI holds AI until 7:00 AM IST. Normal AI availability is 24/7; operator contact hours remain 7:00 AM–10:30 PM IST.</span></div><div class="owner-library-head"><div><span>LIVE SYSTEM STATUS</span><h4>Provider &amp; traffic usage</h4></div><button type="button" class="owner-refresh-btn" id="rtiRefreshStatus">Refresh</button></div><div id="rtiStatusCards" class="owner-links-library"><div class="owner-library-empty">Open this tab and refresh to load RTI status.</div></div><div class="owner-feedback" id="rtiStatusMessage" role="status" aria-live="polite"></div><div class="owner-info-card"><b>Daily token budget setup</b><span>Set RTI_GEMINI_DAILY_TOKEN_LIMIT, RTI_GROQ_DAILY_TOKEN_LIMIT and RTI_OPENROUTER_DAILY_TOKEN_LIMIT in the backend environment to enforce your own daily token caps. A value of 0 means no internal cap; provider quota errors are still detected. Counters currently live in the running backend process.</span></div><div class="owner-info-card"><b>Google review connection</b><span>The Google review destination is not configured yet. Add the exact Google Maps “Write a review” link after confirming the official ART Style listing; the generic Maps search link cannot guarantee that a review will open on the correct listing.</span></div></section>
 </div></div><div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div><div class="side-drawer" id="storyDrawer"><button aria-label="Close" class="close-modal" onclick="closeDrawer()" style="position:relative;top:0;right:0;margin-bottom:15px" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="drawerTitle" style="font-family:Cinzel,serif;color:var(--gold);font-size:22px;margin-bottom:12px">Story Title</h2><p id="drawerDesc" style="color:var(--muted);line-height:1.7;font-size:14px;margin-bottom:25px">Story Description</p><a class="action-btn green" href="#" id="buyStoryBtn" rel="noopener" style="justify-content:center;font-size:14px" target="_blank">Buy Story Episode &nearrow;</a></div>
 
 <div class="owner-ai-chat" id="ownerAiChat" hidden>
@@ -1228,6 +1230,7 @@ function switchOwnerTab(tab){
   document.querySelectorAll('.owner-tab-panel').forEach(function(panel){panel.classList.toggle('active',panel.id==='ownerTab'+tab.charAt(0).toUpperCase()+tab.slice(1))});
   if(tab==='video'&&window.__artStyleLoadOwnerPortfolio){window.__artStyleLoadOwnerPortfolio();if(window.__artStyleLoadOwnerCounts)window.__artStyleLoadOwnerCounts();}
   if(tab==='links'&&window.__artStyleLoadOwnerLinks)window.__artStyleLoadOwnerLinks();
+  if(tab==='rti'&&window.__artStyleLoadRtiStatus)window.__artStyleLoadRtiStatus();
 }
 </script>
 <script>
@@ -1308,6 +1311,25 @@ async function ownerApi(path,options={}){
  if(!response.ok)throw new Error(data.error||'The request could not be completed. Please try again.');
  return data;
 }
+
+async function loadRtiStatus(){
+ const root=$('rtiStatusCards'),msg=$('rtiStatusMessage');if(!root)return;
+ root.innerHTML='<div class="owner-library-empty">Loading RTI status…</div>';if(msg)msg.textContent='';
+ try{
+  const data=await ownerApi('/api/rti/status');
+  const cards=[];
+  cards.push({title:'RTI controller',body:'Art AI · '+data.dateIST+' IST',detail:'Requests/minute: '+data.trafficRequestsLastMinute+'/'+data.trafficRequestLimit+' · In flight: '+data.inFlight+'/'+data.concurrencyLimit});
+  cards.push({title:'Overload protection',body:data.overloadUntil?'Paused until '+new Date(data.overloadUntil).toLocaleString():'Not active',detail:'Agency operator hours: '+data.agencyHoursIST+' IST'});
+  Object.entries(data.providers||{}).forEach(([key,p])=>{
+   cards.push({title:key==='gemini'?'Gemini':key==='groq'?'GroqCloud':'OpenRouter',body:p.configured?'Configured':'API key not configured',detail:'Tokens today: '+p.tokensUsedToday+(p.dailyTokenLimit?' / '+p.dailyTokenLimit:' / no internal cap')+' · '+(p.blockedReason||'Available')});
+  });
+  root.replaceChildren();
+  cards.forEach(item=>{const card=document.createElement('article');card.className='owner-link-item';const title=document.createElement('b');title.textContent=item.title;const body=document.createElement('p');body.textContent=item.body;const detail=document.createElement('p');detail.textContent=item.detail;card.append(title,body,detail);root.append(card)});
+  if(msg)msg.textContent='Status updated. These counters are in-process and reset if the backend restarts.';
+ }catch(error){root.innerHTML='<div class="owner-library-empty">Could not load RTI status.</div>';if(msg)msg.textContent=error.message||'Status unavailable.'}
+}
+window.__artStyleLoadRtiStatus=loadRtiStatus;
+$('rtiRefreshStatus')?.addEventListener('click',loadRtiStatus);
 
 function isOwner(u){return !!u&&OWNER_EMAILS.includes((u.email||'').toLowerCase())}
 function closeAccount(){const p=$('accountPopover');p.classList.remove('show');p.setAttribute('aria-hidden','true')}
