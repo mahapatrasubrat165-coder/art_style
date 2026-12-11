@@ -621,7 +621,7 @@ async function getRaiKnowledge() {
   const sections = [
     'ART Style is an online creative agency founded by Subrat and Amit.',
     'Services: professional video editing, reels, shorts, AI video and visuals, photo and graphic design, ads and banners, website design, app creation, website hosting, editor and developer collaboration.',
-    'Agency operator contact hours: 07:00–22:30 IST. RAI can normally answer 24/7 unless RTI traffic/quota protection is active.',
+    'Agency operator contact hours: 07:00–22:30 IST. RAI can normally answer 24/7 unless RAI traffic/quota protection is active.',
     'Official Instagram: https://www.instagram.com/_art_style_agency_',
     'Official YouTube: https://youtube.com/@artstyleofficial-328',
     'Google Maps search: https://www.google.com/maps/search/?api=1&query=ART+Style+Agency',
@@ -671,7 +671,7 @@ async function getRaiKnowledge() {
   raiKnowledgeCache = { at: Date.now(), value: sections.join('\n') };
   return raiKnowledgeCache.value;
 }
-const raiController = createRtiController({
+const raiController = createRaiController({
   admin,
   ownerEmails: OWNER_EMAILS,
   providers: {
