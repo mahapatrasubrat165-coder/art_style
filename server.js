@@ -5,6 +5,7 @@ const rateLimit = require('express-rate-limit');
 const admin = require('firebase-admin');
 const cloudinary = require('cloudinary').v2;
 const crypto = require('crypto');
+const { createRaiController } = require('./rai');
 
 const app = express();
 app.disable('x-powered-by');
@@ -610,6 +611,80 @@ app.post('/api/ai/chat', requireOwner, aiChatLimiter, async (req, res) => {
     console.error(provider.name + ' request error:', error && error.name === 'TimeoutError' ? 'timeout' : 'network error');
     return res.status(502).json({ error: 'Could not reach ' + provider.name + '. Please try again.' });
   }
+});
+
+
+const raiChatLimiter = rateLimit({ windowMs: 60 * 1000, limit: 60, standardHeaders: 'draft-7', legacyHeaders: false });
+let raiKnowledgeCache = { at: 0, value: '' };
+async function getRaiKnowledge() {
+  if (raiKnowledgeCache.value && Date.now() - raiKnowledgeCache.at < 60000) return raiKnowledgeCache.value;
+  const sections = [
+    'ART Style is an online creative agency founded by Subrat and Amit.',
+    'Services: professional video editing, reels, shorts, AI video and visuals, photo and graphic design, ads and banners, website design, app creation, website hosting, editor and developer collaboration.',
+    'Agency operator contact hours: 07:00–22:30 IST. RAI can normally answer 24/7 unless RAI traffic/quota protection is active.',
+    'Official Instagram: https://www.instagram.com/_art_style_agency_',
+    'Official YouTube: https://youtube.com/@artstyleofficial-328',
+    'Google Maps search: https://www.google.com/maps/search/?api=1&query=ART+Style+Agency',
+    'Story expiry dates are not recorded as guaranteed dates. If no expiry date exists, say it is unconfirmed.',
+    'Hosting plans (INR): Weekly Starter ₹49/7 days; Monthly Host-Only ₹99/30 days; Monthly Basic Care ₹199/30 days; Monthly Pro Care ₹299/30 days; Monthly Plus ₹449/30 days; Yearly Host-Only ₹999/365 days; Yearly Basic Care ₹1,999/365 days; Yearly Pro Care ₹2,999/365 days; Yearly Plus ₹4,499/365 days. Most care plans have a one-time ₹29 setup fee on first activation. Refer clients to the Hosting page for full inclusions and terms.'
+  ];
+  if (CLOUD_NAME && CLOUD_KEY && CLOUD_SECRET) {
+    const mediaResults = await Promise.allSettled(Array.from(MEDIA_CATEGORIES).map(async category => ({
+      category,
+      items: await listCategoryMedia(category, 'video').then(async videos => {
+        const images = await listCategoryMedia(category, 'image');
+        return videos.concat(images);
+      })
+    })));
+    mediaResults.forEach(result => {
+      if (result.status !== 'fulfilled') return;
+      const label = result.value.category;
+      const items = result.value.items;
+      sections.push('Published portfolio ' + label + ': ' + (items.length
+        ? items.map((item, index) => (index + 1) + '. ' + (item.title || 'Portfolio item') + ' (' + item.resource_type + ')').join('; ')
+        : 'No published items currently available.'));
+    });
+    try {
+      const links = await readProjectLinks();
+      sections.push('Published website/app projects: ' + (links.length
+        ? links.map(item => (item.title || item.type || 'Project') + ' [' + (item.type || 'Website') + '] ' + item.url).join('; ')
+        : 'No published website/app links currently available.'));
+    } catch (_) {
+      sections.push('Website/app project directory could not be refreshed; do not guess its current contents.');
+    }
+  } else {
+    sections.push('Portfolio and project directory are not currently connected; do not guess current published items.');
+  }
+  if (firebaseReady) {
+    try {
+      const snapshot = await admin.firestore().collection('stories').orderBy('createdAt', 'desc').limit(30).get();
+      const stories = snapshot.docs.map(docSnap => {
+        const data = docSnap.data() || {};
+        const created = data.createdAt && typeof data.createdAt.toDate === 'function' ? data.createdAt.toDate().toISOString() : null;
+        return { title: String(data.title || 'Untitled Story').slice(0, 100), description: String(data.description || '').slice(0, 240), publishedAt: created, expiry: 'Not specified' };
+      });
+      sections.push('Published stories: ' + (stories.length ? JSON.stringify(stories) : 'No published stories currently available.'));
+    } catch (_) {
+      sections.push('Story archive could not be refreshed; do not guess current stories.');
+    }
+  }
+  raiKnowledgeCache = { at: Date.now(), value: sections.join('\n') };
+  return raiKnowledgeCache.value;
+}
+const raiController = createRaiController({
+  admin,
+  ownerEmails: OWNER_EMAILS,
+  providers: {
+    gemini: { key: GEMINI_API_KEY, model: GEMINI_MODEL },
+    groq: { key: GROQ_API_KEY, model: GROQ_MODEL, endpoint: 'https://api.groq.com/openai/v1/chat/completions', tokenField: 'max_completion_tokens' },
+    openrouter: { key: OPENROUTER_API_KEY, model: OPENROUTER_MODEL, endpoint: 'https://openrouter.ai/api/v1/chat/completions', tokenField: 'max_tokens' }
+  },
+  getKnowledge: getRaiKnowledge
+});
+app.post('/api/rai/chat', raiChatLimiter, raiController.chat);
+app.get('/api/rai/status', requireOwner, (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json(raiController.getStatus());
 });
 
 app.use((error, req, res, next) => {

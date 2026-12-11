@@ -1160,6 +1160,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <button type="button" class="owner-tab-btn" data-owner-tab="video" onclick="switchOwnerTab('video')">Video Editing Publish</button>
 <button type="button" class="owner-tab-btn" data-owner-tab="links" onclick="switchOwnerTab('links')">Website &amp; App Links</button>
 <button type="button" class="owner-tab-btn" data-owner-tab="hosting" onclick="switchOwnerTab('hosting')">Website Hosting</button>
+<button type="button" class="owner-tab-btn" data-owner-tab="rai" onclick="switchOwnerTab('rai')">RAI Control</button>
 </nav>
 <section class="owner-tab-panel active" id="ownerTabStory"><div class="owner-panel-heading"><span>01 / FIREBASE</span><h3>Story Publishing</h3><p>Publish and manage story episodes here. Stories are saved in Firebase.</p></div>
 <form id="publishForm" method="post" onsubmit="event.preventDefault()"><input class="form-input" id="storyTitle" maxlength="100" placeholder="Story Episode Title" required="" type="text"/><textarea class="form-input" id="storyDesc" maxlength="1200" placeholder="Story Description / Brief" required="" rows="4"></textarea><button class="action-btn gold" style="justify-content:center" type="submit">Publish Story Episode</button></form><div id="ownerMsg" role="status" style="font-size:12px;margin-top:10px"></div></section>
@@ -1206,20 +1207,15 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <div class="owner-links-library" id="ownerProjectLinks"><div class="owner-library-empty">No project links loaded.</div></div>
 </section>
 <section class="owner-tab-panel" id="ownerTabHosting"><div class="owner-panel-heading"><span>05 / HOSTING</span><h3>Website Hosting</h3><p>Hosting plan management will come here.</p></div><div class="owner-hosting-coming"><span>COMING SOON</span><b>Not available yet.</b><p>For now, hosting requests come in on WhatsApp.</p></div></section>
+<section class="owner-tab-panel" id="ownerTabRai"><div class="owner-panel-heading"><span>06 / RAI CONTROL</span><h3><em>RAI.</em> Assistant Control</h3><p>Monitor the rule-first assistant, daily usage and traffic protection. All customer conversations see one assistant identity: RAI.</p></div><div class="owner-info-card"><b>RAI rules</b><span>Reports and complaints are answered by fixed rules without using any language model. Normal ART Style questions use the private assistant system. Customers are never shown the names of the underlying services.</span></div><div class="owner-info-card"><b>Traffic protection</b><span>Default protection: 50 non-rule requests per minute or 25 concurrent AI requests. When tripped, RAI pauses assisted answers until 7:00 AM IST. Normal availability is 24/7; operator contact hours remain 7:00 AM–10:30 PM IST.</span></div><div class="owner-library-head"><div><span>LIVE SYSTEM STATUS</span><h4>RAI usage &amp; traffic</h4></div><button type="button" class="owner-refresh-btn" id="raiRefreshStatus">Refresh</button></div><div id="raiStatusCards" class="owner-links-library"><div class="owner-library-empty">Open this tab and refresh to load RAI status.</div></div><div class="owner-feedback" id="raiStatusMessage" role="status" aria-live="polite"></div><div class="owner-info-card"><b>Daily usage limit</b><span>Set RAI_DAILY_TOKEN_LIMIT in the backend environment to apply one shared daily token budget across the private assistant system. A value of 0 means no internal cap; usage counters currently reset if the backend process restarts.</span></div></section>
 </div></div><div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div><div class="side-drawer" id="storyDrawer"><button aria-label="Close" class="close-modal" onclick="closeDrawer()" style="position:relative;top:0;right:0;margin-bottom:15px" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="drawerTitle" style="font-family:Cinzel,serif;color:var(--gold);font-size:22px;margin-bottom:12px">Story Title</h2><p id="drawerDesc" style="color:var(--muted);line-height:1.7;font-size:14px;margin-bottom:25px">Story Description</p><a class="action-btn green" href="#" id="buyStoryBtn" rel="noopener" style="justify-content:center;font-size:14px" target="_blank">Buy Story Episode &nearrow;</a></div>
 
 <div class="owner-ai-chat" id="ownerAiChat" hidden>
-  <button class="owner-ai-launcher" id="ownerAiLauncher" type="button" aria-expanded="false" aria-controls="ownerAiPanel"><b>AI</b><span>Chat now</span></button>
-  <section class="owner-ai-panel" id="ownerAiPanel" aria-label="Private owner AI assistant" hidden>
-    <header class="owner-ai-head"><div><strong>ART Style AI Assistant</strong><small id="ownerAiProviderLabel">Gemini · Default</small></div><div style="display:flex;align-items:center;gap:7px"><button class="owner-ai-menu-btn" id="ownerAiMenuBtn" type="button" aria-label="Choose AI model" aria-expanded="false" aria-haspopup="true" title="Change AI model">⋮</button><button class="owner-ai-close" id="ownerAiClose" type="button" aria-label="Close assistant">×</button></div></header>
-    <div class="owner-ai-model-popover" id="ownerAiModelPopover" role="menu" aria-label="Choose AI model" hidden>
-      <button class="lang-opt active" type="button" data-ai-provider="gemini" role="menuitemradio" aria-checked="true"><span>Gemini <small>Default</small></span><span class="lang-check">✓</span></button>
-      <button class="lang-opt" type="button" data-ai-provider="groq" role="menuitemradio" aria-checked="false"><span>GroqCloud</span><span class="lang-check">✓</span></button>
-      <button class="lang-opt" type="button" data-ai-provider="openrouter" role="menuitemradio" aria-checked="false"><span>OpenRouter</span><span class="lang-check">✓</span></button>
-      <small class="owner-ai-note">Messages go only to the selected provider. No automatic fallback.</small>
-    </div>
+  <button class="owner-ai-launcher" id="ownerAiLauncher" type="button" aria-expanded="false" aria-controls="ownerAiPanel"><b>R</b><span>RAI</span></button>
+  <section class="owner-ai-panel" id="ownerAiPanel" aria-label="Private RAI assistant" hidden>
+    <header class="owner-ai-head"><div><strong>RAI · ART Style</strong><small id="ownerAiAgentLabel">Your agency assistant</small></div><button class="owner-ai-close" id="ownerAiClose" type="button" aria-label="Close assistant">×</button></header>
     <div class="owner-ai-messages" id="ownerAiMessages" aria-live="polite"></div>
-    <form class="owner-ai-form" id="ownerAiForm"><label for="ownerAiInput" class="owner-ai-note" style="display:block;margin-bottom:6px">Message the selected assistant</label><textarea id="ownerAiInput" maxlength="1600" placeholder="Type a message…" required></textarea><div class="owner-ai-form-row"><small class="owner-ai-note">Owner-only test. Don’t enter passwords or API keys.</small><button class="owner-ai-send" id="ownerAiSend" type="submit">Send ↗</button></div></form>
+    <form class="owner-ai-form" id="ownerAiForm"><label for="ownerAiInput" class="owner-ai-note" style="display:block;margin-bottom:6px">Message RAI</label><textarea id="ownerAiInput" maxlength="1200" placeholder="Type a message…" required></textarea><div class="owner-ai-form-row"><small class="owner-ai-note">Owner-only assistant. Don’t enter passwords or API keys.</small><button class="owner-ai-send" id="ownerAiSend" type="submit">Send ↗</button></div></form>
   </section>
 </div>
 <script>
@@ -1228,6 +1224,7 @@ function switchOwnerTab(tab){
   document.querySelectorAll('.owner-tab-panel').forEach(function(panel){panel.classList.toggle('active',panel.id==='ownerTab'+tab.charAt(0).toUpperCase()+tab.slice(1))});
   if(tab==='video'&&window.__artStyleLoadOwnerPortfolio){window.__artStyleLoadOwnerPortfolio();if(window.__artStyleLoadOwnerCounts)window.__artStyleLoadOwnerCounts();}
   if(tab==='links'&&window.__artStyleLoadOwnerLinks)window.__artStyleLoadOwnerLinks();
+  if(tab==='rai'&&window.__artStyleLoadRaiStatus)window.__artStyleLoadRaiStatus();
 }
 </script>
 <script>
@@ -1309,6 +1306,24 @@ async function ownerApi(path,options={}){
  return data;
 }
 
+async function loadRaiStatus(){
+ const root=$('raiStatusCards'),msg=$('raiStatusMessage');if(!root)return;
+ root.innerHTML='<div class="owner-library-empty">Loading RAI status…</div>';if(msg)msg.textContent='';
+ try{
+  const data=await ownerApi('/api/rai/status');
+  const cards=[
+   {title:'RAI assistant',body:'Online status · '+data.dateIST+' IST',detail:'Connected internal sources: '+data.connectedSources+' · Tokens used today: '+data.totalTokensUsedToday+(data.totalDailyTokenBudget?' / '+data.totalDailyTokenBudget:' / no internal cap')},
+   {title:'Traffic protection',body:data.overloadUntil?'Paused until '+new Date(data.overloadUntil).toLocaleString():'Not active',detail:'Requests/minute: '+data.trafficRequestsLastMinute+'/'+data.trafficRequestLimit+' · In flight: '+data.inFlight+'/'+data.concurrencyLimit},
+   {title:'Agency contact hours',body:data.agencyHoursIST+' IST',detail:'RAI is normally available 24/7 unless traffic or quota protection is active.'}
+  ];
+  root.replaceChildren();
+  cards.forEach(item=>{const card=document.createElement('article');card.className='owner-link-item';const title=document.createElement('b');title.textContent=item.title;const body=document.createElement('p');body.textContent=item.body;const detail=document.createElement('p');detail.textContent=item.detail;card.append(title,body,detail);root.append(card)});
+  if(msg)msg.textContent='Status updated. Usage counters are in-process and reset if the backend restarts.';
+ }catch(error){root.innerHTML='<div class="owner-library-empty">Could not load RAI status.</div>';if(msg)msg.textContent=error.message||'Status unavailable.'}
+}
+window.__artStyleLoadRaiStatus=loadRaiStatus;
+$('raiRefreshStatus')?.addEventListener('click',loadRaiStatus);
+
 function isOwner(u){return !!u&&OWNER_EMAILS.includes((u.email||'').toLowerCase())}
 function closeAccount(){const p=$('accountPopover');p.classList.remove('show');p.setAttribute('aria-hidden','true')}
 function renderAccount(user){
@@ -1379,16 +1394,7 @@ document.addEventListener('keydown',e=>{
 
  const aiRoot=$('ownerAiChat'), aiLauncher=$('ownerAiLauncher'), aiPanel=$('ownerAiPanel');
  const aiMessages=$('ownerAiMessages'), aiForm=$('ownerAiForm'), aiInput=$('ownerAiInput'), aiSend=$('ownerAiSend');
- const aiProviderLabel=$('ownerAiProviderLabel'), aiMenuBtn=$('ownerAiMenuBtn'), aiModelPopover=$('ownerAiModelPopover');
- let aiHistory=[], aiBusy=false, selectedAiProvider='gemini';
- const aiProviderNames={gemini:'Gemini',groq:'GroqCloud',openrouter:'OpenRouter'};
- function syncAiModelMenu(){
-  aiProviderLabel.textContent=aiProviderNames[selectedAiProvider]+' · '+(selectedAiProvider==='gemini'?'Default':'Selected');
-  document.querySelectorAll('#ownerAiModelPopover [data-ai-provider]').forEach(button=>{
-   const active=button.dataset.aiProvider===selectedAiProvider;
-   button.classList.toggle('active',active);button.setAttribute('aria-checked',String(active));
-  });
- }
+ let aiHistory=[], aiBusy=false;
  function syncOwnerAiVisibility(user){
   const allowed=isOwner(user); if(aiRoot)aiRoot.hidden=!allowed;
   if(!allowed){aiHistory=[];if(aiPanel)aiPanel.hidden=true;if(aiLauncher)aiLauncher.setAttribute('aria-expanded','false');}
@@ -1397,38 +1403,24 @@ document.addEventListener('keydown',e=>{
   const bubble=document.createElement('div');bubble.className='owner-ai-bubble '+role+(isError?' error':'');bubble.textContent=text;
   aiMessages.appendChild(bubble);aiMessages.scrollTop=aiMessages.scrollHeight;return bubble;
  }
- function chooseAiProvider(provider){
-  if(!aiProviderNames[provider]||aiBusy)return;
-  const changed=selectedAiProvider!==provider;selectedAiProvider=provider;
-  if(changed){aiHistory=[];aiMessages.replaceChildren();addAiBubble('assistant','You are now chatting with '+aiProviderNames[provider]+'.');}
-  aiModelPopover.hidden=true;aiMenuBtn.setAttribute('aria-expanded','false');syncAiModelMenu();aiInput.focus();
- }
  if(aiLauncher)aiLauncher.addEventListener('click',()=>{
   if(!isOwner(currentUser))return;
   aiPanel.hidden=!aiPanel.hidden;aiLauncher.setAttribute('aria-expanded',String(!aiPanel.hidden));
-  if(!aiPanel.hidden){syncAiModelMenu();aiInput.focus();}
+  if(!aiPanel.hidden)aiInput.focus();
  });
- aiMenuBtn.addEventListener('click',e=>{
-  e.stopPropagation();const show=aiModelPopover.hidden;aiModelPopover.hidden=!show;
-  aiMenuBtn.setAttribute('aria-expanded',String(show));
- });
- aiModelPopover.addEventListener('click',e=>{const button=e.target.closest('[data-ai-provider]');if(button)chooseAiProvider(button.dataset.aiProvider);});
- document.addEventListener('click',e=>{if(!e.target.closest('#ownerAiModelPopover')&&!e.target.closest('#ownerAiMenuBtn')){aiModelPopover.hidden=true;aiMenuBtn.setAttribute('aria-expanded','false');}});
- $('ownerAiClose').addEventListener('click',()=>{aiPanel.hidden=true;aiModelPopover.hidden=true;aiMenuBtn.setAttribute('aria-expanded','false');aiLauncher.setAttribute('aria-expanded','false')});
- syncAiModelMenu();
+ $('ownerAiClose').addEventListener('click',()=>{aiPanel.hidden=true;aiLauncher.setAttribute('aria-expanded','false')});
  aiForm.addEventListener('submit',async event=>{
   event.preventDefault();
-  if(aiBusy||!isOwner(currentUser)||!selectedAiProvider)return;
+  if(aiBusy||!isOwner(currentUser))return;
   const prompt=aiInput.value.trim();if(!prompt)return;
   aiHistory.push({role:'user',content:prompt});addAiBubble('user',prompt);aiInput.value='';
   aiBusy=true;aiSend.disabled=true;aiSend.textContent='Thinking…';
-  const pending=addAiBubble('assistant','Connecting to '+aiProviderNames[selectedAiProvider]+'…');
+  const pending=addAiBubble('assistant','RAI is thinking…');
   try{
-   const result=await ownerApi('/api/ai/chat',{method:'POST',body:JSON.stringify({provider:selectedAiProvider,messages:aiHistory.slice(-6)})});
+   const result=await ownerApi('/api/rai/chat',{method:'POST',body:JSON.stringify({messages:aiHistory.slice(-4)})});
    pending.textContent=result.reply||'No response received.';
-   aiHistory.push({role:'assistant',content:pending.textContent});aiHistory=aiHistory.slice(-6);
-   if(result.model)pending.title='Provider: '+result.provider+' · Model: '+result.model;
-  }catch(error){pending.textContent=error.message||'The assistant is temporarily unavailable.';pending.classList.add('error');aiHistory.pop();}
+   aiHistory.push({role:'assistant',content:pending.textContent});aiHistory=aiHistory.slice(-4);
+  }catch(error){pending.textContent=error.message||'RAI is temporarily unavailable.';pending.classList.add('error');aiHistory.pop();}
   finally{aiBusy=false;aiSend.disabled=false;aiSend.textContent='Send ↗';aiInput.focus();}
  });
 
