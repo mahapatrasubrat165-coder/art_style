@@ -676,8 +676,8 @@ const rtiController = createRtiController({
   ownerEmails: OWNER_EMAILS,
   providers: {
     gemini: { key: GEMINI_API_KEY, model: GEMINI_MODEL },
-    groq: { key: GROQ_API_KEY, model: GROQ_MODEL, endpoint: 'https://api.groq.com/openai/v1/chat/completions' },
-    openrouter: { key: OPENROUTER_API_KEY, model: OPENROUTER_MODEL, endpoint: 'https://openrouter.ai/api/v1/chat/completions' }
+    groq: { key: GROQ_API_KEY, model: GROQ_MODEL, endpoint: 'https://api.groq.com/openai/v1/chat/completions', tokenField: 'max_completion_tokens' },
+    openrouter: { key: OPENROUTER_API_KEY, model: OPENROUTER_MODEL, endpoint: 'https://openrouter.ai/api/v1/chat/completions', tokenField: 'max_tokens' }
   },
   getKnowledge: getRtiKnowledge
 });
