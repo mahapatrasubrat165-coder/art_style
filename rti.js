@@ -53,6 +53,13 @@ function ruleReply(message, context) {
       return 'मैं ART Style का Art AI एजेंट हूँ, ' + ownerName + '। मैं एजेंसी की जानकारी, क्लाइंट ऑर्डर और टीम से जुड़ी सहायता के लिए हूँ।';
     }
   }
+  if (/don't like|do not like|dislike|hate|problem with|पसंद नहीं|नापसंद|दिक्कत|परेशानी/i.test(text) &&
+      /subrat|amit|सुब्रत|अमित|founder|फाउंडर/i.test(text)) {
+    return 'जी सर, अगर आपको सुब्रत सर, अमित सर या टीम से कोई परेशानी हुई है, तो आप “Report” लिखकर अपनी बात बता सकते हैं। मैं शांतिपूर्वक सही प्रक्रिया बताऊँगा।';
+  }
+  if (/no problem|no issue|nothing wrong|कोई दिक्कत नहीं|कोई परेशानी नहीं|ऐसा कुछ नहीं/i.test(text)) {
+    return 'ठीक है सर, धन्यवाद। अगर आपको ART Style की सेवाओं, ऑर्डर, पोर्टफोलियो, होस्टिंग या टीम में जुड़ने की जानकारी चाहिए, तो मैं मदद कर सकता हूँ। 😊';
+  }
   if (/कौन.*(founder|founders)|founder|founders|स्थापक/i.test(text)) {
     return 'ART Style Agency के फाउंडर्स सुब्रत और अमित हैं। दोनों एजेंसी के संचालन और फैसलों में साथ काम करते हैं।';
   }
@@ -190,8 +197,12 @@ function createRtiController(options) {
       data = await response.json().catch(() => ({}));
       if (!response.ok) {
         if (response.status === 429 || response.status === 401 || response.status === 403) {
-          state.blockedUntil[key] = nextIstMidnight();
-          state.blockedReason[key] = response.status === 429 ? 'provider-quota' : 'provider-auth';
+          const detail = JSON.stringify(data || {}).toLowerCase();
+          const exhausted = response.status === 429 && /quota|billing|daily limit|resource_exhausted|insufficient|credits exhausted/.test(detail);
+          state.blockedUntil[key] = exhausted || response.status === 401 || response.status === 403
+            ? nextIstMidnight() : Date.now() + 60000;
+          state.blockedReason[key] = exhausted ? 'provider-quota' :
+            response.status === 429 ? 'provider-rate-limit' : 'provider-auth';
         }
         return null;
       }
@@ -214,8 +225,12 @@ function createRtiController(options) {
     data = await response.json().catch(() => ({}));
     if (!response.ok) {
       if (response.status === 429 || response.status === 401 || response.status === 403) {
-        state.blockedUntil[key] = nextIstMidnight();
-        state.blockedReason[key] = response.status === 429 ? 'provider-quota' : 'provider-auth';
+        const detail = JSON.stringify(data || {}).toLowerCase();
+        const exhausted = response.status === 429 && /quota|billing|daily limit|resource_exhausted|insufficient|credits exhausted/.test(detail);
+        state.blockedUntil[key] = exhausted || response.status === 401 || response.status === 403
+          ? nextIstMidnight() : Date.now() + 60000;
+        state.blockedReason[key] = exhausted ? 'provider-quota' :
+          response.status === 429 ? 'provider-rate-limit' : 'provider-auth';
       }
       return null;
     }
@@ -276,8 +291,9 @@ function createRtiController(options) {
         try {
           const reply = await callProvider(key, prompt);
           if (reply) {
+            const publicReply = reply.replace(/\b(Gemini|GroqCloud|Groq|OpenRouter|Grok)\b/gi, 'Art AI');
             res.set('Cache-Control', 'no-store');
-            return res.json({ reply, mode: 'assisted', agent: 'Art AI' });
+            return res.json({ reply: publicReply, mode: 'assisted', agent: 'Art AI' });
           }
         } catch (_) {
           // One attempt per provider; rotate to the next configured source.
