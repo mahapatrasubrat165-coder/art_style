@@ -1392,7 +1392,7 @@ document.addEventListener('keydown',e=>{
   const prompt=aiInput.value.trim();if(!prompt)return;
   aiHistory.push({role:'user',content:prompt});addAiBubble('user',prompt);aiInput.value='';
   aiBusy=true;aiSend.disabled=true;aiSend.textContent='Thinking…';
-  const pending=addAiBubble('assistant','Connecting to OpenRouter…');
+  const pending=addAiBubble('assistant','Connecting to Grok…');
   try{
    const result=await ownerApi('/api/ai/chat',{method:'POST',body:JSON.stringify({messages:aiHistory.slice(-12)})});
    pending.textContent=result.reply||'No response received.';
