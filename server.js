@@ -5,7 +5,7 @@ const rateLimit = require('express-rate-limit');
 const admin = require('firebase-admin');
 const cloudinary = require('cloudinary').v2;
 const crypto = require('crypto');
-const { createRtiController } = require('./rti');
+const { createRaiController } = require('./rai');
 
 const app = express();
 app.disable('x-powered-by');
@@ -614,14 +614,14 @@ app.post('/api/ai/chat', requireOwner, aiChatLimiter, async (req, res) => {
 });
 
 
-const rtiChatLimiter = rateLimit({ windowMs: 60 * 1000, limit: 12, standardHeaders: 'draft-7', legacyHeaders: false });
-let rtiKnowledgeCache = { at: 0, value: '' };
-async function getRtiKnowledge() {
-  if (rtiKnowledgeCache.value && Date.now() - rtiKnowledgeCache.at < 60000) return rtiKnowledgeCache.value;
+const raiChatLimiter = rateLimit({ windowMs: 60 * 1000, limit: 12, standardHeaders: 'draft-7', legacyHeaders: false });
+let raiKnowledgeCache = { at: 0, value: '' };
+async function getRaiKnowledge() {
+  if (raiKnowledgeCache.value && Date.now() - raiKnowledgeCache.at < 60000) return raiKnowledgeCache.value;
   const sections = [
     'ART Style is an online creative agency founded by Subrat and Amit.',
     'Services: professional video editing, reels, shorts, AI video and visuals, photo and graphic design, ads and banners, website design, app creation, website hosting, editor and developer collaboration.',
-    'Agency operator contact hours: 07:00–22:30 IST. Art AI can normally answer 24/7 unless RTI traffic/quota protection is active.',
+    'Agency operator contact hours: 07:00–22:30 IST. RAI can normally answer 24/7 unless RTI traffic/quota protection is active.',
     'Official Instagram: https://www.instagram.com/_art_style_agency_',
     'Official YouTube: https://youtube.com/@artstyleofficial-328',
     'Google Maps search: https://www.google.com/maps/search/?api=1&query=ART+Style+Agency',
@@ -668,10 +668,10 @@ async function getRtiKnowledge() {
       sections.push('Story archive could not be refreshed; do not guess current stories.');
     }
   }
-  rtiKnowledgeCache = { at: Date.now(), value: sections.join('\n') };
-  return rtiKnowledgeCache.value;
+  raiKnowledgeCache = { at: Date.now(), value: sections.join('\n') };
+  return raiKnowledgeCache.value;
 }
-const rtiController = createRtiController({
+const raiController = createRtiController({
   admin,
   ownerEmails: OWNER_EMAILS,
   providers: {
@@ -679,12 +679,12 @@ const rtiController = createRtiController({
     groq: { key: GROQ_API_KEY, model: GROQ_MODEL, endpoint: 'https://api.groq.com/openai/v1/chat/completions', tokenField: 'max_completion_tokens' },
     openrouter: { key: OPENROUTER_API_KEY, model: OPENROUTER_MODEL, endpoint: 'https://openrouter.ai/api/v1/chat/completions', tokenField: 'max_tokens' }
   },
-  getKnowledge: getRtiKnowledge
+  getKnowledge: getRaiKnowledge
 });
-app.post('/api/rti/chat', rtiChatLimiter, rtiController.chat);
-app.get('/api/rti/status', requireOwner, (req, res) => {
+app.post('/api/rai/chat', raiChatLimiter, raiController.chat);
+app.get('/api/rai/status', requireOwner, (req, res) => {
   res.set('Cache-Control', 'no-store');
-  res.json(rtiController.getStatus());
+  res.json(raiController.getStatus());
 });
 
 app.use((error, req, res, next) => {
