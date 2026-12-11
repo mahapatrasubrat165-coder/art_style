@@ -481,20 +481,18 @@ app.delete('/api/links/:id', requireCloudinary, requireOwner, async (req, res) =
 });
 
 
-const AI_PROVIDER = String(process.env.AI_PROVIDER || 'openrouter').trim().toLowerCase();
-const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || '';
-const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || 'openrouter/free';
-const GROK_API_KEY = process.env.GROK_API_KEY || '';
-const GROK_MODEL = process.env.GROK_MODEL || 'grok-4.7';
+const AI_PROVIDER = String(process.env.AI_PROVIDER || 'groq').trim().toLowerCase();
+const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
+const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
 const aiChatLimiter = rateLimit({ windowMs: 60 * 1000, limit: 10, standardHeaders: 'draft-7', legacyHeaders: false });
 
 app.post('/api/ai/chat', requireOwner, aiChatLimiter, async (req, res) => {
-  const useGrok = AI_PROVIDER === 'grok';
-  const provider = useGrok ? 'Grok' : 'OpenRouter';
-  const apiKey = useGrok ? GROK_API_KEY : OPENROUTER_API_KEY;
-  const model = useGrok ? GROK_MODEL : OPENROUTER_MODEL;
-  const endpoint = useGrok ? 'https://api.x.ai/v1/chat/completions' : 'https://openrouter.ai/api/v1/chat/completions';
-  if (!apiKey) return res.status(503).json({ error: provider + ' is not configured on the backend yet. Add its API key in Render Environment Variables.' });
+  const provider = 'GroqCloud';
+  const apiKey = GROQ_API_KEY;
+  const model = GROQ_MODEL;
+  const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
+  if (AI_PROVIDER !== 'groq') return res.status(503).json({ error: 'The configured AI provider is not enabled.' });
+  if (!apiKey) return res.status(503).json({ error: 'GroqCloud is not configured on the backend yet. Add GROQ_API_KEY in Render Environment Variables.' });
 
   const incoming = Array.isArray(req.body && req.body.messages) ? req.body.messages : [];
   if (!incoming.length || incoming.length > 12) return res.status(400).json({ error: 'Send between 1 and 12 recent chat messages.' });
@@ -517,8 +515,7 @@ app.post('/api/ai/chat', requireOwner, aiChatLimiter, async (req, res) => {
       method: 'POST',
       headers: {
         'Authorization': 'Bearer ' + apiKey,
-        'Content-Type': 'application/json',
-        ...(useGrok ? {} : { 'HTTP-Referer': 'https://artstyleagency.vercel.app/', 'X-Title': 'ART Style Owner AI Test' })
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         model,
@@ -527,7 +524,7 @@ app.post('/api/ai/chat', requireOwner, aiChatLimiter, async (req, res) => {
           ...messages
         ],
         temperature: 0.5,
-        max_tokens: 700
+        max_completion_tokens: 700
       }),
       signal: AbortSignal.timeout(45000)
     });
@@ -545,19 +542,19 @@ app.post('/api/ai/chat', requireOwner, aiChatLimiter, async (req, res) => {
       }));
       const status = upstream.status === 429 ? 429 : 502;
       const error = upstream.status === 429
-        ? provider + ' rate limit or capacity reached. Try again later.'
+        ? 'GroqCloud free-tier rate limit or capacity reached. Try again later.'
         : upstream.status === 401 || upstream.status === 403
-          ? provider + ' rejected the server key. Check the Render environment variable.'
-          : provider + ' is temporarily unavailable. Please try again.';
+          ? 'GroqCloud rejected the server key. Check GROQ_API_KEY in Render.'
+          : 'GroqCloud is temporarily unavailable. Please try again.';
       return res.status(status).json({ error });
     }
     const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-    if (typeof reply !== 'string' || !reply.trim()) return res.status(502).json({ error: provider + ' returned an empty response. Try again.' });
+    if (typeof reply !== 'string' || !reply.trim()) return res.status(502).json({ error: 'GroqCloud returned an empty response. Try again.' });
     res.set('Cache-Control', 'no-store');
     return res.json({ reply: reply.trim(), model: data.model || model, provider });
   } catch (error) {
     console.error(provider + ' request error:', error && error.name === 'TimeoutError' ? 'timeout' : 'network error');
-    return res.status(502).json({ error: 'Could not reach ' + provider + '. Please try again shortly.' });
+    return res.status(502).json({ error: 'Could not reach GroqCloud. Please try again shortly.' });
   }
 });
 
