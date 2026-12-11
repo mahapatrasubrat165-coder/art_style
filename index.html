@@ -1219,7 +1219,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
       <small class="owner-ai-note">Messages go only to the selected provider. No automatic fallback.</small>
     </div>
     <div class="owner-ai-messages" id="ownerAiMessages" aria-live="polite"></div>
-    <form class="owner-ai-form" id="ownerAiForm"><label for="ownerAiInput" class="owner-ai-note" style="display:block;margin-bottom:6px">Message the selected assistant</label><textarea id="ownerAiInput" maxlength="3000" placeholder="Type a message…" required></textarea><div class="owner-ai-form-row"><small class="owner-ai-note">Owner-only test. Don’t enter passwords or API keys.</small><button class="owner-ai-send" id="ownerAiSend" type="submit">Send ↗</button></div></form>
+    <form class="owner-ai-form" id="ownerAiForm"><label for="ownerAiInput" class="owner-ai-note" style="display:block;margin-bottom:6px">Message the selected assistant</label><textarea id="ownerAiInput" maxlength="1600" placeholder="Type a message…" required></textarea><div class="owner-ai-form-row"><small class="owner-ai-note">Owner-only test. Don’t enter passwords or API keys.</small><button class="owner-ai-send" id="ownerAiSend" type="submit">Send ↗</button></div></form>
   </section>
 </div>
 <script>
@@ -1424,9 +1424,9 @@ document.addEventListener('keydown',e=>{
   aiBusy=true;aiSend.disabled=true;aiSend.textContent='Thinking…';
   const pending=addAiBubble('assistant','Connecting to '+aiProviderNames[selectedAiProvider]+'…');
   try{
-   const result=await ownerApi('/api/ai/chat',{method:'POST',body:JSON.stringify({provider:selectedAiProvider,messages:aiHistory.slice(-12)})});
+   const result=await ownerApi('/api/ai/chat',{method:'POST',body:JSON.stringify({provider:selectedAiProvider,messages:aiHistory.slice(-6)})});
    pending.textContent=result.reply||'No response received.';
-   aiHistory.push({role:'assistant',content:pending.textContent});aiHistory=aiHistory.slice(-12);
+   aiHistory.push({role:'assistant',content:pending.textContent});aiHistory=aiHistory.slice(-6);
    if(result.model)pending.title='Provider: '+result.provider+' · Model: '+result.model;
   }catch(error){pending.textContent=error.message||'The assistant is temporarily unavailable.';pending.classList.add('error');aiHistory.pop();}
   finally{aiBusy=false;aiSend.disabled=false;aiSend.textContent='Send ↗';aiInput.focus();}
