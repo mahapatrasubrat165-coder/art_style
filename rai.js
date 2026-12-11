@@ -39,48 +39,103 @@ function isReportMessage(value) {
 }
 
 function ruleReply(message, context) {
-  const text = String(message || '').toLowerCase();
+  const raw = String(message || '');
+  const text = raw.toLowerCase();
+  const hindi = /[\u0900-\u097F]/.test(raw);
+  const say = (hi, en) => hindi ? hi : en;
   const owner = context && context.owner;
-  const ownerName = owner === 'subrat' ? 'सुब्रत सर' : owner === 'amit' ? 'अमित सर' : '';
-  if (isReportMessage(text)) {
-    return 'जी सर, आपकी बात महत्वपूर्ण है। रिपोर्ट के लिए कृपया समस्या और संबंधित सेवा/ऑर्डर का संक्षिप्त विवरण बताइए। पासवर्ड, OTP या कार्ड की जानकारी साझा न करें। मैं आपको सही संपर्क प्रक्रिया बताऊँगा।';
+  const ownerNameHi = owner === 'subrat' ? 'सुब्रत सर' : owner === 'amit' ? 'अमित सर' : 'सर';
+  const ownerNameEn = owner === 'subrat' ? 'Subrat Sir' : owner === 'amit' ? 'Amit Sir' : 'Sir';
+
+  if (/\b(no|don't|do not|not interested|decline|won't)\b.{0,35}\b(report|complaint)\b|\b(no report|don't want to report|do not want to report)\b|रिपोर्ट नहीं|शिकायत नहीं करना|रिपोर्ट नहीं करवाना/i.test(text)) {
+    return say(
+      'ठीक है सर, कोई बात नहीं। अगर आपको ART Style की सेवाओं, ऑर्डर, पोर्टफोलियो, होस्टिंग या टीम में जुड़ने की जानकारी चाहिए, तो मैं मदद कर सकता हूँ। 😊',
+      'No problem, Sir. If you need information about ART Style services, orders, portfolio, hosting or joining the team, I can help. 😊'
+    );
   }
+  if (isReportMessage(raw)) {
+    return say(
+      'जी सर, आपकी बात महत्वपूर्ण है। रिपोर्ट के लिए कृपया समस्या और संबंधित सेवा/ऑर्डर का संक्षिप्त विवरण बताइए। पासवर्ड, OTP या कार्ड की जानकारी साझा न करें। मैं आपको सही संपर्क प्रक्रिया बताऊँगा।',
+      'Of course, Sir. Please briefly describe the issue and the related service or order. Do not share passwords, OTPs or card details. I can guide you to the appropriate contact process.'
+    );
+  }
+
   if (owner) {
     if (/\b(hi|hello|hey)\b|नमस्ते|हेलो|कैसे हो|ठीक हो/i.test(text)) {
-      return 'नमस्ते ' + ownerName + '। मैं ठीक हूँ। ART Style के क्लाइंट्स और वेबसाइट से जुड़े सवाल संभालने के लिए तैयार हूँ। 😊';
+      return say(
+        'नमस्ते ' + ownerNameHi + '। मैं ठीक हूँ। ART Style के क्लाइंट्स और वेबसाइट से जुड़े सवाल संभालने के लिए तैयार हूँ। 😊',
+        'Hello ' + ownerNameEn + '. I am doing well and ready to help with ART Style clients and website-related questions. 😊'
+      );
     }
     if (/तुम कौन|कौन हो|who are you|what are you/i.test(text)) {
-      return 'मैं ART Style का RAI एजेंट हूँ, ' + ownerName + '। मैं एजेंसी की जानकारी, क्लाइंट ऑर्डर और टीम से जुड़ी सहायता के लिए हूँ।';
+      return say(
+        'मैं ART Style का RAI एजेंट हूँ, ' + ownerNameHi + '। मैं एजेंसी की जानकारी, क्लाइंट ऑर्डर और टीम से जुड़ी सहायता के लिए हूँ।',
+        'I am RAI, ART Style’s agency assistant, ' + ownerNameEn + '. I help with agency information, client orders and team support.'
+      );
     }
   }
+
   if (/don't like|do not like|dislike|hate|problem with|पसंद नहीं|नापसंद|दिक्कत|परेशानी/i.test(text) &&
       /subrat|amit|सुब्रत|अमित|founder|फाउंडर/i.test(text)) {
-    return 'जी सर, अगर आपको सुब्रत सर, अमित सर या टीम से कोई परेशानी हुई है, तो आप “Report” लिखकर अपनी बात बता सकते हैं। मैं शांतिपूर्वक सही प्रक्रिया बताऊँगा।';
+    return say(
+      'जी सर, अगर आपको सुब्रत सर, अमित सर या टीम से कोई परेशानी हुई है, तो आप “Report” लिखकर अपनी बात बता सकते हैं। मैं शांतिपूर्वक सही प्रक्रिया बताऊँगा।',
+      'I understand, Sir. If you have had an issue with Subrat Sir, Amit Sir or the team, you can type “Report” and I will guide you through the appropriate process.'
+    );
   }
   if (/no problem|no issue|nothing wrong|कोई दिक्कत नहीं|कोई परेशानी नहीं|ऐसा कुछ नहीं/i.test(text)) {
-    return 'ठीक है सर, धन्यवाद। अगर आपको ART Style की सेवाओं, ऑर्डर, पोर्टफोलियो, होस्टिंग या टीम में जुड़ने की जानकारी चाहिए, तो मैं मदद कर सकता हूँ। 😊';
+    return say(
+      'ठीक है सर, धन्यवाद। अगर आपको ART Style की सेवाओं, ऑर्डर, पोर्टफोलियो, होस्टिंग या टीम में जुड़ने की जानकारी चाहिए, तो मैं मदद कर सकता हूँ। 😊',
+      'That is fine, Sir. If you need information about ART Style services, orders, portfolio, hosting or joining the team, I can help. 😊'
+    );
+  }
+  if (/based on|built on|powered by|what are you based|किस पर आधारित|किस पर बने|किसके आधार पर|किसने बनाया/i.test(text)) {
+    return say(
+      'सर, मैं RAI हूँ और ART Style की अपनी जानकारी, सेवाओं और सहायता के नियमों पर आधारित हूँ।',
+      'Sir, I am RAI, built around ART Style’s own agency information, services and support rules.'
+    );
   }
   if (/कौन.*(founder|founders)|founder|founders|स्थापक/i.test(text)) {
-    return 'ART Style Agency के फाउंडर्स सुब्रत और अमित हैं। दोनों एजेंसी के संचालन और फैसलों में साथ काम करते हैं।';
+    return say(
+      'ART Style Agency के फाउंडर्स सुब्रत और अमित हैं। दोनों एजेंसी के संचालन और फैसलों में साथ काम करते हैं।',
+      'ART Style Agency was founded by Subrat and Amit. Both work together on the agency’s operations and decisions.'
+    );
   }
   if (/तुम कौन|कौन हो|who are you|what are you|are you an agent|agent ho/i.test(text)) {
-    return 'हाँ सर, मैं ART Style का अपना AI एजेंट RAI हूँ। मैं एजेंसी की सेवाओं, ऑर्डर, पोर्टफोलियो, होस्टिंग और टीम से जुड़ी जानकारी देने के लिए हूँ।';
+    return say(
+      'हाँ सर, मैं ART Style का अपना AI एजेंट RAI हूँ। मैं एजेंसी की सेवाओं, ऑर्डर, पोर्टफोलियो, होस्टिंग और टीम से जुड़ी जानकारी देने के लिए हूँ।',
+      'Yes, Sir. I am RAI, ART Style’s own agency assistant. I help with services, orders, portfolio, hosting and team information.'
+    );
   }
   if (/number|नंबर|फोन|phone|mobile|मोबाइल|call me|कॉल/i.test(text)) {
-    return 'जी सर, सुरक्षा के लिए मैं फोन नंबर चैट में नहीं लिखता। वेबसाइट के Contact या Call विकल्प से टीम से संपर्क कर सकते हैं।';
+    return say(
+      'जी सर, सुरक्षा के लिए मैं फोन नंबर चैट में नहीं लिखता। वेबसाइट के Contact या Call विकल्प से टीम से संपर्क कर सकते हैं।',
+      'For privacy, Sir, I do not post phone numbers in chat. Please use the website’s Contact or Call option to reach the team.'
+    );
   }
   if (/open|active|available|24.?7|बंद|खुला|एक्टिव|समय|timing|hours/i.test(text) &&
       /agency|office|team|operator|एजेंसी|ऑफिस|टीम|ऑपरेटर|काम/i.test(text)) {
-    return 'जी सर, एजेंसी की टीम का संपर्क समय सुबह 7:00 बजे से रात 10:30 बजे तक (IST) है। RAI सामान्य ट्रैफिक में 24 घंटे उपलब्ध रहता है।';
+    return say(
+      'जी सर, एजेंसी की टीम का संपर्क समय सुबह 7:00 बजे से रात 10:30 बजे तक (IST) है। RAI सामान्य ट्रैफिक में 24 घंटे उपलब्ध रहता है।',
+      'The agency team can be contacted from 7:00 AM to 10:30 PM IST, Sir. RAI is normally available 24 hours a day when traffic protection is inactive.'
+    );
   }
   if (/editor|developer|join|जॉइन|एडिटर|डेवलपर|टीम में/i.test(text)) {
-    return 'जी सर, ART Style में Editor या Developer के रूप में जुड़ने के लिए वेबसाइट के “Join the Team” सेक्शन में अपनी भूमिका चुनें। वहाँ आवेदन के संपर्क विकल्प मिलेंगे।';
+    return say(
+      'जी सर, ART Style में Editor या Developer के रूप में जुड़ने के लिए वेबसाइट के “Join the Team” सेक्शन में अपनी भूमिका चुनें। वहाँ आवेदन के संपर्क विकल्प मिलेंगे।',
+      'Sir, to join ART Style as an Editor or Developer, choose your role in the website’s “Join the Team” section and use the application contact options there.'
+    );
   }
   if (/story|stories|episode|स्टोरी|कहानी|एपिसोड/i.test(text) && context && context.storyCount === 0) {
-    return 'जी सर, इस समय वेबसाइट के Story Archive में कोई प्रकाशित स्टोरी उपलब्ध नहीं है। नई स्टोरी प्रकाशित होने पर वह वहीं दिखाई देगी।';
+    return say(
+      'जी सर, इस समय वेबसाइट के Story Archive में कोई प्रकाशित स्टोरी उपलब्ध नहीं है। नई स्टोरी प्रकाशित होने पर वह वहीं दिखाई देगी।',
+      'Sir, there are currently no published stories in the website’s Story Archive. New stories will appear there when published.'
+    );
   }
   if (/chat|बातचीत|बात करने|personal|मजाक|joke|दोस्ती|friend/i.test(text)) {
-    return 'जी सर, मैं ART Style के क्लाइंट ऑर्डर, सेवाओं, पोर्टफोलियो, होस्टिंग और टीम से जुड़ी मदद के लिए हूँ। इन विषयों में जो जानकारी चाहिए, पूछ सकते हैं।';
+    return say(
+      'जी सर, मैं ART Style के क्लाइंट ऑर्डर, सेवाओं, पोर्टफोलियो, होस्टिंग और टीम से जुड़ी मदद के लिए हूँ। इन विषयों में जो जानकारी चाहिए, पूछ सकते हैं।',
+      'Sir, I am here to help with ART Style client orders, services, portfolio, hosting and team information. Please ask if you need help with any of these.'
+    );
   }
   return null;
 }
