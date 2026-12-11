@@ -862,7 +862,10 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .owner-ai-launcher b{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:linear-gradient(135deg,#f5bd35,#ff8d2b);color:#171006;font-size:11px}
 .owner-ai-panel{position:absolute;right:0;bottom:58px;width:min(360px,calc(100vw - 28px));height:min(500px,calc(100dvh - 110px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #49365e;border-radius:20px;background:linear-gradient(155deg,#171022,#0b0910);box-shadow:0 22px 75px #000c}
 .owner-ai-panel[hidden],.owner-ai-chat[hidden]{display:none!important}
-.owner-ai-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border-bottom:1px solid #34263f;background:#1a1225}
+.owner-ai-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border-bottom:1px solid #34263f;background:#1a1225;position:relative}
+.owner-ai-menu-btn{width:32px;height:32px;border:1px solid #49365e;border-radius:10px;background:#251a31;color:#fff;font-size:23px;line-height:1;display:grid;place-items:center}
+.owner-ai-model-popover{position:absolute;z-index:5;right:54px;top:58px;width:205px;padding:10px;border:1px solid #463454;border-radius:16px;background:linear-gradient(145deg,#191122,#0d0b12);box-shadow:0 24px 70px #000b}
+.owner-ai-model-popover[hidden]{display:none!important}.owner-ai-model-popover .lang-opt{margin-bottom:4px}.owner-ai-model-popover .lang-opt small{display:block;margin-top:3px;color:#c5ad82;font-size:9px}.owner-ai-model-popover>.owner-ai-note{display:block;padding:7px 9px}
 .owner-ai-head strong{display:block;font-size:13px}.owner-ai-head small{display:block;margin-top:3px;color:#b6a9c7;font-size:10px}
 .owner-ai-close{width:32px;height:32px;border:1px solid #49365e;border-radius:10px;background:#251a31;color:#fff;font-size:20px}
 .owner-ai-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -1208,17 +1211,15 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 <div class="owner-ai-chat" id="ownerAiChat" hidden>
   <button class="owner-ai-launcher" id="ownerAiLauncher" type="button" aria-expanded="false" aria-controls="ownerAiPanel"><b>AI</b><span>Chat now</span></button>
   <section class="owner-ai-panel" id="ownerAiPanel" aria-label="Private owner AI assistant" hidden>
-    <header class="owner-ai-head"><div><strong>ART Style AI Assistant</strong><small id="ownerAiProviderLabel">Choose an AI to start</small></div><button class="owner-ai-close" id="ownerAiClose" type="button" aria-label="Close assistant">×</button></header>
-    <div id="ownerAiPicker" style="padding:16px;display:grid;gap:10px">
-      <strong style="font-size:14px">Who would you like to chat with?</strong>
-      <button type="button" class="action-btn gold" data-ai-provider="gemini">Gemini <span>Choose ↗</span></button>
-      <button type="button" class="action-btn" data-ai-provider="groq">GroqCloud <span>Choose ↗</span></button>
-      <button type="button" class="action-btn" data-ai-provider="openrouter">OpenRouter <span>Choose ↗</span></button>
-      <small class="owner-ai-note">Each message goes only to the AI you select. No automatic provider switching.</small>
+    <header class="owner-ai-head"><div><strong>ART Style AI Assistant</strong><small id="ownerAiProviderLabel">Gemini · Default</small></div><div style="display:flex;align-items:center;gap:7px"><button class="owner-ai-menu-btn" id="ownerAiMenuBtn" type="button" aria-label="Choose AI model" aria-expanded="false" aria-haspopup="true" title="Change AI model">⋮</button><button class="owner-ai-close" id="ownerAiClose" type="button" aria-label="Close assistant">×</button></div></header>
+    <div class="owner-ai-model-popover" id="ownerAiModelPopover" role="menu" aria-label="Choose AI model" hidden>
+      <button class="lang-opt active" type="button" data-ai-provider="gemini" role="menuitemradio" aria-checked="true"><span>Gemini <small>Default</small></span><span class="lang-check">✓</span></button>
+      <button class="lang-opt" type="button" data-ai-provider="groq" role="menuitemradio" aria-checked="false"><span>GroqCloud</span><span class="lang-check">✓</span></button>
+      <button class="lang-opt" type="button" data-ai-provider="openrouter" role="menuitemradio" aria-checked="false"><span>OpenRouter</span><span class="lang-check">✓</span></button>
+      <small class="owner-ai-note">Messages go only to the selected provider. No automatic fallback.</small>
     </div>
-    <div class="owner-ai-messages" id="ownerAiMessages" aria-live="polite" hidden></div>
-    <form class="owner-ai-form" id="ownerAiForm" hidden><label for="ownerAiInput" class="owner-ai-note" style="display:block;margin-bottom:6px">Message the selected assistant</label><textarea id="ownerAiInput" maxlength="3000" placeholder="Type a message…" required></textarea><div class="owner-ai-form-row"><small class="owner-ai-note">Owner-only test. Don’t enter passwords or API keys.</small><button class="owner-ai-send" id="ownerAiSend" type="submit">Send ↗</button></div></form>
-    <button type="button" id="ownerAiChangeProvider" class="action-btn" style="margin:10px 16px 16px;width:calc(100% - 32px)">Change AI</button>
+    <div class="owner-ai-messages" id="ownerAiMessages" aria-live="polite"></div>
+    <form class="owner-ai-form" id="ownerAiForm"><label for="ownerAiInput" class="owner-ai-note" style="display:block;margin-bottom:6px">Message the selected assistant</label><textarea id="ownerAiInput" maxlength="3000" placeholder="Type a message…" required></textarea><div class="owner-ai-form-row"><small class="owner-ai-note">Owner-only test. Don’t enter passwords or API keys.</small><button class="owner-ai-send" id="ownerAiSend" type="submit">Send ↗</button></div></form>
   </section>
 </div>
 <script>
@@ -1378,34 +1379,43 @@ document.addEventListener('keydown',e=>{
 
  const aiRoot=$('ownerAiChat'), aiLauncher=$('ownerAiLauncher'), aiPanel=$('ownerAiPanel');
  const aiMessages=$('ownerAiMessages'), aiForm=$('ownerAiForm'), aiInput=$('ownerAiInput'), aiSend=$('ownerAiSend');
- const aiPicker=$('ownerAiPicker'), aiProviderLabel=$('ownerAiProviderLabel'), aiChange=$('ownerAiChangeProvider');
- let aiHistory=[], aiBusy=false, selectedAiProvider='';
+ const aiProviderLabel=$('ownerAiProviderLabel'), aiMenuBtn=$('ownerAiMenuBtn'), aiModelPopover=$('ownerAiModelPopover');
+ let aiHistory=[], aiBusy=false, selectedAiProvider='gemini';
  const aiProviderNames={gemini:'Gemini',groq:'GroqCloud',openrouter:'OpenRouter'};
+ function syncAiModelMenu(){
+  aiProviderLabel.textContent=aiProviderNames[selectedAiProvider]+' · '+(selectedAiProvider==='gemini'?'Default':'Selected');
+  document.querySelectorAll('#ownerAiModelPopover [data-ai-provider]').forEach(button=>{
+   const active=button.dataset.aiProvider===selectedAiProvider;
+   button.classList.toggle('active',active);button.setAttribute('aria-checked',String(active));
+  });
+ }
  function syncOwnerAiVisibility(user){
   const allowed=isOwner(user); if(aiRoot)aiRoot.hidden=!allowed;
-  if(!allowed){aiHistory=[];selectedAiProvider='';if(aiPanel)aiPanel.hidden=true;if(aiLauncher)aiLauncher.setAttribute('aria-expanded','false');}
+  if(!allowed){aiHistory=[];if(aiPanel)aiPanel.hidden=true;if(aiLauncher)aiLauncher.setAttribute('aria-expanded','false');}
  }
  function addAiBubble(role,text,isError){
   const bubble=document.createElement('div');bubble.className='owner-ai-bubble '+role+(isError?' error':'');bubble.textContent=text;
   aiMessages.appendChild(bubble);aiMessages.scrollTop=aiMessages.scrollHeight;return bubble;
  }
  function chooseAiProvider(provider){
-  if(!aiProviderNames[provider])return;
-  selectedAiProvider=provider;aiHistory=[];aiMessages.replaceChildren();
-  aiPicker.hidden=true;aiMessages.hidden=false;aiForm.hidden=false;aiChange.hidden=false;
-  aiProviderLabel.textContent='Selected · '+aiProviderNames[provider];
-  addAiBubble('assistant','You are now chatting with '+aiProviderNames[provider]+'.');
-  aiInput.focus();
+  if(!aiProviderNames[provider]||aiBusy)return;
+  const changed=selectedAiProvider!==provider;selectedAiProvider=provider;
+  if(changed){aiHistory=[];aiMessages.replaceChildren();addAiBubble('assistant','You are now chatting with '+aiProviderNames[provider]+'.');}
+  aiModelPopover.hidden=true;aiMenuBtn.setAttribute('aria-expanded','false');syncAiModelMenu();aiInput.focus();
  }
  if(aiLauncher)aiLauncher.addEventListener('click',()=>{
   if(!isOwner(currentUser))return;
   aiPanel.hidden=!aiPanel.hidden;aiLauncher.setAttribute('aria-expanded',String(!aiPanel.hidden));
-  if(!aiPanel.hidden&&!selectedAiProvider){aiPicker.hidden=false;aiMessages.hidden=true;aiForm.hidden=true;aiChange.hidden=true;}
-  if(!aiPanel.hidden&&selectedAiProvider)aiInput.focus();
+  if(!aiPanel.hidden){syncAiModelMenu();aiInput.focus();}
  });
- document.querySelectorAll('[data-ai-provider]').forEach(button=>button.addEventListener('click',()=>chooseAiProvider(button.dataset.aiProvider)));
- aiChange.addEventListener('click',()=>{if(aiBusy)return;selectedAiProvider='';aiHistory=[];aiPicker.hidden=false;aiMessages.hidden=true;aiForm.hidden=true;aiChange.hidden=true;aiProviderLabel.textContent='Choose an AI to start';});
- $('ownerAiClose').addEventListener('click',()=>{aiPanel.hidden=true;aiLauncher.setAttribute('aria-expanded','false')});
+ aiMenuBtn.addEventListener('click',e=>{
+  e.stopPropagation();const show=aiModelPopover.hidden;aiModelPopover.hidden=!show;
+  aiMenuBtn.setAttribute('aria-expanded',String(show));
+ });
+ aiModelPopover.addEventListener('click',e=>{const button=e.target.closest('[data-ai-provider]');if(button)chooseAiProvider(button.dataset.aiProvider);});
+ document.addEventListener('click',e=>{if(!e.target.closest('#ownerAiModelPopover')&&!e.target.closest('#ownerAiMenuBtn')){aiModelPopover.hidden=true;aiMenuBtn.setAttribute('aria-expanded','false');}});
+ $('ownerAiClose').addEventListener('click',()=>{aiPanel.hidden=true;aiModelPopover.hidden=true;aiMenuBtn.setAttribute('aria-expanded','false');aiLauncher.setAttribute('aria-expanded','false')});
+ syncAiModelMenu();
  aiForm.addEventListener('submit',async event=>{
   event.preventDefault();
   if(aiBusy||!isOwner(currentUser)||!selectedAiProvider)return;
