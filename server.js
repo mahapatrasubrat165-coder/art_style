@@ -515,7 +515,7 @@ function safeGeminiError(data) {
   return {
     code: Number.isFinite(error.code) ? error.code : null,
     status: typeof error.status === 'string' ? error.status.slice(0, 80) : null,
-    message: typeof error.message === 'string' ? error.message.replace(/[\\r\\n]+/g, ' ').slice(0, 320) : null
+    message: typeof error.message === 'string' ? error.message.replace(/[\r\n]+/g, ' ').slice(0, 320) : null
   };
 }
 
