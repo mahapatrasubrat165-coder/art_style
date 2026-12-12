@@ -917,17 +917,20 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .aai-chip:hover{background:rgba(61,134,255,.28);border-color:rgba(120,200,255,.6);box-shadow:0 0 22px rgba(61,134,255,.3);transform:translateY(-2px)}
 .aai-messages{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:18px;padding:22px max(14px,calc((100% - 820px)/2)) 18px;pointer-events:none;scrollbar-width:thin;scrollbar-color:rgba(120,170,255,.3) transparent}
 .aai.chatting .aai-messages{pointer-events:auto}
-.aai-row{display:flex;gap:11px;max-width:100%;animation:aaiRise .42s cubic-bezier(.16,1,.3,1) both}
+.aai-row{display:flex;align-items:flex-start;gap:10px;width:100%;max-width:100%;min-width:0;animation:aaiRise .42s cubic-bezier(.16,1,.3,1) both}
 .aai-row.me{justify-content:flex-end}
-.aai-row.ai{justify-content:flex-start;align-items:flex-start}
-.aai-av{flex:none;margin-top:2px}
-.aai-msg{display:flex;flex:0 1 680px;flex-direction:column;width:min(86%,680px);min-width:0;max-width:min(86%,680px)}
+.aai-row.ai{justify-content:flex-start}
+.aai-av{flex:0 0 28px;width:28px;margin-top:3px}
+.aai-row .aai-msg{display:flex;flex:0 1 680px;flex-direction:column;width:auto;min-width:0;max-width:min(82%,680px)}
 .aai-row.me .aai-msg{align-items:flex-end}
 .aai-row.ai .aai-msg{align-items:flex-start}
-.aai-name{font-size:10px;font-weight:800;letter-spacing:.16em;color:#7fb8ff;margin:0 0 5px 2px}
-.aai-bubble{display:block;box-sizing:border-box;width:fit-content;min-width:min(100%,140px);max-width:100%;min-height:42px;padding:12px 16px;border-radius:20px;font-size:14.5px;line-height:1.72;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
-.aai-row.ai .aai-bubble{background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid rgba(140,180,255,.17);border-top-left-radius:6px;color:#eaf3ff;box-shadow:0 8px 30px rgba(0,0,0,.25)}
-.aai-row.me .aai-bubble{background:linear-gradient(135deg,#2f6bff,#3d9bff 60%,#4bc6ff);color:#fff;border-bottom-right-radius:6px;box-shadow:0 10px 28px rgba(47,107,255,.35)}
+.aai-name{font-size:10px;font-weight:800;letter-spacing:.16em;color:#9bcaff;margin:0 0 6px 3px}
+.aai-bubble{display:block;box-sizing:border-box;width:fit-content;min-width:0;max-width:100%;min-height:44px;padding:12px 16px;border:1px solid transparent;border-radius:18px;font-size:14.5px;line-height:1.65;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;box-shadow:0 8px 26px rgba(0,0,0,.25)}
+.aai-row.ai .aai-bubble{width:fit-content;max-width:100%;background:linear-gradient(145deg,#1264d9 0%,#174db8 55%,#253b9b 100%);border:1px solid rgba(116,190,255,.72);border-top-left-radius:5px;color:#fff;box-shadow:0 8px 28px rgba(20,91,210,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+.aai-row.me .aai-bubble{width:fit-content;max-width:100%;background:linear-gradient(135deg,#7d1837,#b3264d 48%,#741c54);background-size:220% 220%;border:1px solid transparent;border-image:none;color:#fff;border-bottom-right-radius:5px;box-shadow:0 8px 28px rgba(164,31,78,.3),inset 0 1px 0 rgba(255,255,255,.15);position:relative}
+.aai-row.me .aai-bubble::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:linear-gradient(120deg,#ff6b9a,#ffc06b,#b45cff,#ff6b9a);background-size:300% 300%;animation:aaiUserFrame 5s linear infinite;z-index:-1}
+@keyframes aaiUserFrame{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.aai-row.ai .aai-bubble.error{border-color:rgba(255,120,140,.65);color:#fff}
 .aai-row.ai .aai-bubble.error{border-color:rgba(255,120,140,.45);color:#ffc7d0}
 .aai-shots{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-bottom:7px}
 .aai-shots img{width:92px;height:92px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.3)}
@@ -985,7 +988,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 @keyframes aaiDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-50px) scale(1.2)}}
 @keyframes aaiPulseRing{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.35);opacity:0}}
 @keyframes aaiChipIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(max-width:560px){.aai-core{width:140px;height:140px}.aai-core .r2{inset:13px}.aai-core .r3{inset:26px}.aai-core .pl{inset:24px}.aai-core .aai-orb{--s:68px}.aai-hello{font-size:36px}.aai-msg{max-width:90%}.aai-bubble{font-size:14px}.owner-ai-chat{right:12px}}
+@media(max-width:560px){.aai-row .aai-msg{flex:0 1 84%;width:auto;max-width:84%;min-width:0}.aai-row .aai-bubble{max-width:100%;font-size:14px;padding:11px 14px}.aai-messages{padding:16px 12px 18px;gap:14px}.aai-top{grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;padding-left:12px;padding-right:12px}.aai-icon-btn{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:12px;display:grid;place-items:center}.aai-icon-btn svg{display:block;width:19px;height:19px}.aai-core{width:140px;height:140px}.aai-core .r2{inset:13px}.aai-core .r3{inset:26px}.aai-core .pl{inset:24px}.aai-core .aai-orb{--s:68px}.aai-hello{font-size:36px}.aai-msg{max-width:90%}.aai-bubble{font-size:14px}.owner-ai-chat{right:12px}}
 @media(prefers-reduced-motion:reduce){.aai *,.aai *::before,.aai *::after,.owner-ai-launcher{animation:none!important;transition-duration:.01ms!important}.aai-chip{opacity:1}}
 </style>
 </head>
