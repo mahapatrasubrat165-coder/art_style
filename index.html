@@ -921,9 +921,11 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
 .aai-row.me{justify-content:flex-end}
 .aai-row.ai{justify-content:flex-start;align-items:flex-start}
 .aai-av{flex:none;margin-top:2px}
-.aai-msg{min-width:0;max-width:min(86%,680px)}
+.aai-msg{display:flex;flex:0 1 680px;flex-direction:column;width:min(86%,680px);min-width:0;max-width:min(86%,680px)}
+.aai-row.me .aai-msg{align-items:flex-end}
+.aai-row.ai .aai-msg{align-items:flex-start}
 .aai-name{font-size:10px;font-weight:800;letter-spacing:.16em;color:#7fb8ff;margin:0 0 5px 2px}
-.aai-bubble{padding:12px 16px;border-radius:20px;font-size:14.5px;line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere}
+.aai-bubble{display:block;box-sizing:border-box;width:fit-content;min-width:min(100%,140px);max-width:100%;min-height:42px;padding:12px 16px;border-radius:20px;font-size:14.5px;line-height:1.72;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
 .aai-row.ai .aai-bubble{background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid rgba(140,180,255,.17);border-top-left-radius:6px;color:#eaf3ff;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .aai-row.me .aai-bubble{background:linear-gradient(135deg,#2f6bff,#3d9bff 60%,#4bc6ff);color:#fff;border-bottom-right-radius:6px;box-shadow:0 10px 28px rgba(47,107,255,.35)}
 .aai-row.ai .aai-bubble.error{border-color:rgba(255,120,140,.45);color:#ffc7d0}
@@ -1025,7 +1027,7 @@ nav{border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.05)}nav::after{content:
   <p>ART Style is an independent online creative agency built to bring creative talent and client projects together. We provide digital services through a coordinated network of editors, freelancers and developers. From video editing and visual design to website and app creation, every project is planned around the client's goals, scope and delivery requirements.</p>
   <p style="margin-top:10px">Our agency is open to skilled editors, creative freelancers and developers who want to collaborate on suitable projects. Client communication, project planning, creative execution and team coordination are handled through dedicated responsibilities so each assignment reaches the right specialist.</p>
   <div class="agency-tags"><span>Online Creative Services</span><span>Video &amp; Visual Production</span><span>Website &amp; App Development</span><span>Freelancer Collaboration</span></div>
-  <p class="agency-founder-note"><strong>Subrat Sir — Founder &amp; Co-Owner</strong><br/>Subrat Sir founded ART Style and leads client communication, enquiries, marketing, market relationships and the agency’s external operations.<br/><strong>Amit Sir — Co-Founder &amp; Co-Owner</strong><br/>Amit Sir joined Subrat Sir in starting ART Style and leads internal workflow, project allocation, editor coordination, developer selection and team applications.<br/>ART Style was jointly started by Subrat Sir and Amit Sir. They are partners and joint owners who share the agency’s leadership and key business decisions, with the responsibilities described above.</p>
+  <p class="agency-founder-note"><strong>Subrat Sir — Founder</strong><br/>Subrat Sir founded ART Style and leads client communication, enquiries, marketing, market relationships and the agency’s external operations.<br/><strong>Amit Sir — Co-Founder</strong><br/>Amit Sir co-founded ART Style with Subrat Sir and leads internal workflow, project allocation, editor coordination, developer selection and team applications.<br/>Subrat Sir and Amit Sir are both owners and partners of ART Style. They jointly lead the agency and share key business decisions, with the responsibilities described above.</p>
 <div class="agency-join"><button class="btn btn-gold" onclick="openModal('editorInfoModal')" type="button">Join as an Editor or Developer &rarr;</button><button class="btn btn-outline" onclick="openModal('mainContactModal')" type="button">Work With Our Agency &rarr;</button></div>
   <div class="social-links" aria-label="ART Style official profiles">
     <a href="https://www.instagram.com/_art_style_agency_" rel="noopener noreferrer" target="_blank">Instagram ↗</a>
